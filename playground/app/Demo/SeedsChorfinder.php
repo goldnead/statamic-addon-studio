@@ -3,6 +3,7 @@
 namespace App\Demo;
 
 use Goldnead\Directory\Models\DirectoryProfile;
+use Goldnead\IdentityContracts\Identity;
 use Goldnead\Teams\Models\Team;
 use Goldnead\Teams\Services\ClaimService;
 use Goldnead\Teams\Services\MembershipService;
@@ -142,15 +143,17 @@ class SeedsChorfinder
             DB::table('teams')->whereIn('id', $teams)->delete();
         }
 
-        // Meldungen der drei Typen und ihre Zustellzeilen.
+        // Meldungen der drei Typen und ihre Zustellzeilen, nur an Konten: die an
+        // Kontakte gehoeren SeedsIdentity.
         if (Schema::hasTable('notification_items')) {
             $typen = ['claim.decided', 'message.received', 'community.comment'];
-            $ids = DB::table('notification_items')->whereIn('type', $typen)->pluck('id')->all();
+            $ids = DB::table('notification_items')->whereIn('type', $typen)
+                ->where('recipient_type', '!=', Identity::TYPE_CONTACT)->pluck('id')->all();
 
             if ($ids !== [] && Schema::hasTable('notification_deliveries')) {
                 DB::table('notification_deliveries')->whereIn('notification_item_id', $ids)->delete();
             }
-            DB::table('notification_items')->whereIn('type', $typen)->delete();
+            DB::table('notification_items')->whereIn('id', $ids)->delete();
         }
 
         // Die Chorprofile; der Hook raeumt die Projektion mit ab, der Rest steht

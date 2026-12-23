@@ -366,9 +366,12 @@ class DemoSeed extends Command
             "'products' => [\n".$katalog."\n    ],",
             $inhalt,
             1,
+            $gefunden,
         );
 
-        if ($neu === null || $neu === $inhalt) {
+        // Gezaehlt, nicht verglichen: ein zweiter Lauf findet den Block und
+        // schreibt denselben Katalog noch einmal.
+        if ($neu === null || $gefunden === 0) {
             $this->error('Der products-Block in der Konfiguration war nicht zu finden.');
 
             return false;
@@ -458,7 +461,12 @@ class DemoSeed extends Command
         // Platzkontingente ebenso; blieben sie stehen, zeigte das CP Provisionen
         // auf Verkaeufe, die es nicht mehr gibt. Partner, Saetze und
         // JV-Vertraege sind Stammdaten und bleiben, der Seeder findet sie wieder.
+        //
+        // Seit 23.12.2026 dazu: die Meldungen. Ihr `dedupe_key` haelt sonst eine
+        // alte Meldung beim alten Empfaenger fest, auch wenn der Seeder sie
+        // inzwischen an jemand anderen schickt.
         foreach ([
+            'notification_deliveries', 'notification_digest_runs', 'notification_preferences', 'notification_items',
             'affiliate_commissions', 'affiliate_payouts', 'affiliate_referrals',
             'offer_seats', 'offer_seat_pools',
             'invoice_items', 'invoices', 'invoice_counters',

@@ -7,7 +7,10 @@ use Goldnead\IdentityContracts\Identity;
 use Goldnead\Leadhub\Models\Contact;
 use Goldnead\Leadhub\Support\EmailNormalizer;
 use Goldnead\Notifications\Facades\Notifications;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Statamic\Events\UserRegistering;
+use Statamic\Facades\User;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -124,6 +127,11 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->meldungsTypenRegistrieren();
 
+        // Das Demo nimmt keine fremden Konten an (Adrian, 17.11.2026). Statamics
+        // eigene Route `/!/auth/register` hat keinen Schalter; `false` bricht sie
+        // ab, bevor gespeichert wird. Die Route der App-API: config/app-api.php.
+        Event::listen(UserRegistering::class, fn () => false);
+
         // Chorfinder (directory, messaging, community): drei Meldungen ueber die
         // verzoegerte Zustellung von statamic-notifications 1.11.
         \App\Demo\ChorfinderMeldungen::typenRegistrieren();
@@ -156,11 +164,15 @@ class AppServiceProvider extends ServiceProvider
      * Jeder Typ sagt, wie er heißt (label), über welche Kanäle er voreingestellt
      * geht (defaultChannels) und wie er rendert (renderUsing). Das Wording und
      * die URL gehören dem Host, nie dem Addon — deshalb ist render ein Closure.
+     *
+     * Alle fünf gehen nur das Team an (Adrian, 23.12.2026): `appliesTo` hält sie
+     * aus der Einstellungsseite der Mitglieder heraus. Am Versand ändert es nichts.
      */
     protected function meldungsTypenRegistrieren(): void
     {
         Notifications::registerType('payment.paid', function ($type) {
             $type->label('Zahlung eingegangen')
+                ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail', 'digest'])
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Eine Zahlung ist eingegangen.',
@@ -173,6 +185,7 @@ class AppServiceProvider extends ServiceProvider
         // required() ignoriert Präferenzen — sparsam einzusetzen, hier zu Recht.
         Notifications::registerType('payment.failed', function ($type) {
             $type->label('Zahlung fehlgeschlagen')
+                ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->required()
                 ->renderUsing(fn ($item) => [
@@ -183,6 +196,7 @@ class AppServiceProvider extends ServiceProvider
 
         Notifications::registerType('funnel.completed', function ($type) {
             $type->label('Funnel abgeschlossen')
+                ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'digest'])
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Funnel wurde abgeschlossen.',
@@ -192,6 +206,7 @@ class AppServiceProvider extends ServiceProvider
 
         Notifications::registerType('subscription.cancelled', function ($type) {
             $type->label('Abo gekündigt')
+                ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Abo wurde gekündigt.',
@@ -201,11 +216,20 @@ class AppServiceProvider extends ServiceProvider
 
         Notifications::registerType('booking.requested', function ($type) {
             $type->label('Termin angefragt')
+                ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Termin wurde angefragt.',
                     'link' => $item->link ?? '/cp/bookings',
                 ]);
         });
+    }
+
+    /** Team ist, wer ins Control Panel darf. Kontakte und Mitglieder dürfen es nicht. */
+    public static function istTeam(Identity $empfaenger): bool
+    {
+        $nutzer = $empfaenger->userId === null ? null : User::find($empfaenger->userId);
+
+        return $nutzer !== null && ($nutzer->isSuper() || $nutzer->hasPermission('access cp'));
     }
 }
