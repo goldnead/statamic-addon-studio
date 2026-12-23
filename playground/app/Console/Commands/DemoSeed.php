@@ -366,9 +366,12 @@ class DemoSeed extends Command
             "'products' => [\n".$katalog."\n    ],",
             $inhalt,
             1,
+            $gefunden,
         );
 
-        if ($neu === null || $neu === $inhalt) {
+        // Gezaehlt, nicht verglichen: ein zweiter Lauf findet den Block und
+        // schreibt denselben Katalog noch einmal.
+        if ($neu === null || $gefunden === 0) {
             $this->error('Der products-Block in der Konfiguration war nicht zu finden.');
 
             return false;
