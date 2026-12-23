@@ -133,6 +133,15 @@ while read -r repo tag; do
     fi
 done < "$(dirname "$0")/tags.conf"
 
+# Kein Addon darf hier still fehlen: rollout.sh loescht es sonst per --delete.
+for addon in "$PLAYGROUND"/vendor/goldnead/*; do
+    repo=$(basename "$addon")
+    if [ ! -f "$ZIEL/vendor/goldnead/$repo/composer.json" ]; then
+        echo "ABBRUCH: $repo fehlt im Bau. Zeile in tags.conf pruefen (Umbruch am Dateiende?)." >&2
+        exit 1
+    fi
+done
+
 # 3a) Waechter: ruft ein gepinntes Addon etwas, das die gepinnte Fassung von
 #     brand-context nicht hat?
 #
