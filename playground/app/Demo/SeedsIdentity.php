@@ -183,6 +183,9 @@ class SeedsIdentity
             ['chorwerkstatt', 'a@b.de', 'community.comment', 'mail', false],
             ['halbmond', 'DOPPELT@beispiel.de', 'message.received', 'mail', false],
             ['lindhorst', 'a@b.de', 'message.received', 'mail', false],
+            // An statt aus: keine Mitglieder-Art geht von selbst in den Digest,
+            // ohne diese Wahl bekaeme kein Kontakt einen.
+            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', 'message.received', 'digest', true],
         ];
 
         $resolver = app(\Goldnead\Notifications\Preferences\PreferenceResolver::class);
