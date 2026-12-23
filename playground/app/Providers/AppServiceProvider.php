@@ -7,7 +7,9 @@ use Goldnead\IdentityContracts\Identity;
 use Goldnead\Leadhub\Models\Contact;
 use Goldnead\Leadhub\Support\EmailNormalizer;
 use Goldnead\Notifications\Facades\Notifications;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Statamic\Events\UserRegistering;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -123,6 +125,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->meldungsTypenRegistrieren();
+
+        // Das Demo nimmt keine fremden Konten an (Adrian, 17.11.2026). Statamics
+        // eigene Route `/!/auth/register` hat keinen Schalter; `false` bricht sie
+        // ab, bevor gespeichert wird. Die Route der App-API: config/app-api.php.
+        Event::listen(UserRegistering::class, fn () => false);
 
         // Chorfinder (directory, messaging, community): drei Meldungen ueber die
         // verzoegerte Zustellung von statamic-notifications 1.11.
