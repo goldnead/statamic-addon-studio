@@ -25,21 +25,22 @@ git -C "$STUDIO" archive HEAD:playground | tar -x -C "$ZIEL"
 #    - public/vendor: die mitgelieferten CP-Assets der Addons (teilweise ignoriert)
 #    - public/build: der eigene Vite-Build
 #    - composer.lock: im Repo nicht versioniert, Statamic braucht ihn (Version.php)
-#    - vendor: Grundbestand; Symlinks der Pfad-Repos werden aufgeloest (-L).
-#      Die verschachtelten Dev-Vendors der Addon-Repos bleiben draussen: sie
-#      gehoeren niemandem im Betrieb, und mindestens eines davon (testbench
-#      unter entitlements) haelt eine Symlink-Schleife, die rsync nicht
-#      ueberlebt.
-#      Ebenso `playground/` und `node_modules/` der Addon-Repos. Am 25.09.2026
-#      hatte statamic-inbox einen eigenen, ignorierten Playground, dessen
-#      vendor per Symlink auf das Addon selbst zeigt: rsync -L lief im Kreis,
-#      bis /tmp voll war. Schritt 3 ersetzt jedes Addon aus tags.conf ohnehin
-#      durch sein Tag-Archiv; was hier wegfaellt, kaeme nie auf den Server.
+#    - vendor: die fremden Pakete. Addons aus tags.conf kommen in Schritt 3 aus
+#      ihrem Tag, alle uebrigen hier aus ihrem letzten Commit. Ihre Ordner
+#      werden nie kopiert: dort liegen Links, die auf das Addon selbst zeigen
+#      (25.09.2026 statamic-inbox, 23.12.2026 in 35 Repos), und rsync -L lief
+#      jedes Mal im Kreis, bis die Platte voll war. Test: build.test.sh
 rsync -a "$PLAYGROUND/public/vendor/" "$ZIEL/public/vendor/"
 rsync -a "$PLAYGROUND/public/build/" "$ZIEL/public/build/"
 cp "$PLAYGROUND/composer.lock" "$ZIEL/composer.lock"
-rsync -aL --exclude='/goldnead/*/vendor' --exclude='/goldnead/*/playground' --exclude='/goldnead/*/node_modules' \
-    "$PLAYGROUND/vendor/" "$ZIEL/vendor/"
+rsync -aL --exclude='/goldnead' "$PLAYGROUND/vendor/" "$ZIEL/vendor/"
+for addon in "$PLAYGROUND"/vendor/goldnead/*; do
+    repo=$(basename "$addon")
+    grep -q "^$repo " "$(dirname "$0")/tags.conf" && continue
+    mkdir -p "$ZIEL/vendor/goldnead/$repo"
+    git -C "$addon" archive HEAD | tar -x -C "$ZIEL/vendor/goldnead/$repo"
+    echo "   $repo @ $(git -C "$addon" describe --tags --always) (nicht in tags.conf, letzter Commit)"
+done
 
 # 3) Addons als Release-Tags ueberschreiben. Siehe tags.conf: ein "repo tag" je Zeile.
 #
