@@ -1226,7 +1226,9 @@ class SeedsCrm
             ['halbmond', 'said@nordlicht.beispiel', 'subscription.cancelled', 'Ein Fanclub-Abo wurde gekündigt.', true],
             ['lindhorst', 'said@nordlicht.beispiel', 'booking.requested', 'Ein Erstgespräch wurde angefragt.', false],
             ['chorwerkstatt', 'mira@nordlicht.beispiel', 'payment.failed', 'Eine Zahlung über 450,00 EUR ist fehlgeschlagen.', false],
-            ['sonderzeichen', 'a@b.de', 'payment.paid', 'Müller & Söhne <Chor> „Ännchen" hat bezahlt.', false],
+            // An Mira, nicht an a@b.de: das Konto hat keine Rolle, und
+            // Zahlungsmeldungen gehen nur ans Team (AppServiceProvider::istTeam).
+            ['sonderzeichen', 'mira@nordlicht.beispiel', 'payment.paid','Müller & Söhne <Chor> „Ännchen" hat bezahlt.', false],
         ];
 
         foreach ($zeilen as $i => [$marke, $adresse, $typ, $text, $gelesen]) {

@@ -134,21 +134,22 @@ class SeedsIdentity
      *
      * Idempotent über `dedupe_key`. Der Marken-Kontext je Meldung, damit
      * `brand_id` und die Absender-Identität aus der richtigen Marke kommen.
+     *
+     * Nur Arten, die Mitglieder angehen (App\Demo\ChorfinderMeldungen). Zahlung,
+     * Funnel, Abo und Termin gehen ans Team, die legt SeedsCrm an.
      */
     protected function meldungen(): void
     {
         $zeilen = [
             // [Marke, Typ, E-Mail des Empfängers, Text, dedupe]
-            ['chorwerkstatt', 'payment.paid', 'a@b.de',
-                'Deine Zahlung für den Frühlingskurs ist eingegangen.', 'meld-payment-paid'],
-            ['chorwerkstatt', 'funnel.completed', 'BÄRBEL.Öztürk@Beispiel.DE',
-                'Du hast den Funnel „Frühlingskurs" abgeschlossen.', 'meld-funnel-completed'],
-            ['chorwerkstatt', 'payment.failed', 'BÄRBEL.Öztürk@Beispiel.DE',
-                'Deine Zahlung über 19,99 EUR ist fehlgeschlagen.', 'meld-payment-failed'],
-            ['halbmond', 'subscription.cancelled', 'DOPPELT@beispiel.de',
-                'Dein Fanclub-Abo wurde gekündigt.', 'meld-subscription-cancelled'],
-            ['lindhorst', 'booking.requested', 'a@b.de',
-                'Dein Erstgespräch wurde angefragt.', 'meld-booking-requested'],
+            ['chorwerkstatt', 'community.comment', 'a@b.de',
+                'Jemand hat deinen Beitrag zum Frühlingskurs kommentiert.', 'meld-community-comment'],
+            ['chorwerkstatt', 'message.received', 'BÄRBEL.Öztürk@Beispiel.DE',
+                'Neue Nachricht zum Frühlingskurs.', 'meld-message-chorwerkstatt'],
+            ['halbmond', 'message.received', 'DOPPELT@beispiel.de',
+                'Neue Nachricht zu deinem Fanclub-Abo.', 'meld-message-halbmond'],
+            ['lindhorst', 'message.received', 'a@b.de',
+                'Neue Nachricht zu deinem Erstgespräch.', 'meld-message-lindhorst'],
         ];
 
         foreach ($zeilen as [$marke, $typ, $email, $text, $dedupe]) {
@@ -163,7 +164,6 @@ class SeedsIdentity
 
                 Notifications::notify($empfaenger, $typ, [
                     'message' => $text,
-                    'link' => '/cp/'.explode('.', $typ)[0],
                     'dedupe_key' => $dedupe,
                 ]);
             });
@@ -180,9 +180,9 @@ class SeedsIdentity
     {
         $abweichungen = [
             // [Marke, E-Mail, Typ, Kanal, an/aus]
-            ['chorwerkstatt', 'a@b.de', 'payment.paid', 'mail', false],
-            ['halbmond', 'DOPPELT@beispiel.de', 'subscription.cancelled', 'mail', false],
-            ['lindhorst', 'a@b.de', 'booking.requested', 'mail', false],
+            ['chorwerkstatt', 'a@b.de', 'community.comment', 'mail', false],
+            ['halbmond', 'DOPPELT@beispiel.de', 'message.received', 'mail', false],
+            ['lindhorst', 'a@b.de', 'message.received', 'mail', false],
         ];
 
         $resolver = app(\Goldnead\Notifications\Preferences\PreferenceResolver::class);
