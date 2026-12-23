@@ -7,6 +7,7 @@ use Goldnead\IdentityContracts\Identity;
 use Goldnead\Leadhub\Models\Contact;
 use Goldnead\Leadhub\Support\EmailNormalizer;
 use Goldnead\Notifications\Facades\Notifications;
+use Goldnead\Notifications\Sources\LeadHubSource;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Statamic\Events\UserRegistering;
@@ -163,12 +164,16 @@ class AppServiceProvider extends ServiceProvider
      * Jeder Typ sagt, wie er heißt (label), über welche Kanäle er voreingestellt
      * geht (defaultChannels) und wie er rendert (renderUsing). Das Wording und
      * die URL gehören dem Host, nie dem Addon — deshalb ist render ein Closure.
+     *
+     * Alle fünf gehen an den Betrieb: `appliesTo` hält sie aus der
+     * Einstellungsseite normaler Mitglieder heraus. Am Versand ändert es nichts.
      */
     protected function meldungsTypenRegistrieren(): void
     {
         Notifications::registerType('payment.paid', function ($type) {
             $type->label('Zahlung eingegangen')
                 ->defaultChannels(['in_app', 'mail', 'digest'])
+                ->appliesTo(LeadHubSource::isStaff(...))
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Eine Zahlung ist eingegangen.',
                     'link' => $item->link ?? '/cp/payments',
@@ -181,6 +186,7 @@ class AppServiceProvider extends ServiceProvider
         Notifications::registerType('payment.failed', function ($type) {
             $type->label('Zahlung fehlgeschlagen')
                 ->defaultChannels(['in_app', 'mail'])
+                ->appliesTo(LeadHubSource::isStaff(...))
                 ->required()
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Eine Zahlung ist fehlgeschlagen.',
@@ -191,6 +197,7 @@ class AppServiceProvider extends ServiceProvider
         Notifications::registerType('funnel.completed', function ($type) {
             $type->label('Funnel abgeschlossen')
                 ->defaultChannels(['in_app', 'digest'])
+                ->appliesTo(LeadHubSource::isStaff(...))
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Funnel wurde abgeschlossen.',
                     'link' => $item->link ?? '/cp/funnels',
@@ -200,6 +207,7 @@ class AppServiceProvider extends ServiceProvider
         Notifications::registerType('subscription.cancelled', function ($type) {
             $type->label('Abo gekündigt')
                 ->defaultChannels(['in_app', 'mail'])
+                ->appliesTo(LeadHubSource::isStaff(...))
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Abo wurde gekündigt.',
                     'link' => $item->link ?? '/cp/payments/subscriptions',
@@ -209,6 +217,7 @@ class AppServiceProvider extends ServiceProvider
         Notifications::registerType('booking.requested', function ($type) {
             $type->label('Termin angefragt')
                 ->defaultChannels(['in_app', 'mail'])
+                ->appliesTo(LeadHubSource::isStaff(...))
                 ->renderUsing(fn ($item) => [
                     'message' => $item->message ?? 'Ein Termin wurde angefragt.',
                     'link' => $item->link ?? '/cp/bookings',
