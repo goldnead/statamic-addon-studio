@@ -66,7 +66,7 @@ class DemoImapServer implements MailboxClient
     public function fetchRaw(string $folder, int $uid): string
     {
         return $this->ordner[$folder][$uid]
-            ?? throw new \RuntimeException("Keine Mail mit UID {$uid} in {$folder}.");
+            ?? throw new \RuntimeException("No message with UID {$uid} in {$folder}.");
     }
 
     /** Nur der Header-Block einer Mail (bis zur ersten Leerzeile), ohne Body. */

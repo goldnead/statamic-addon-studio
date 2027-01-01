@@ -96,19 +96,19 @@ class SeedsCampaign
 
         $definitionen = [
             'chorwerkstatt' => [
-                ['chorbrief', 'Der Chorbrief', 'Alle zwei Wochen, mit einer Übung zum Mitnehmen.', true],
-                ['kursinfos', 'Kursinfos', 'Nur wenn ein Kurs startet.', false],
+                ['chorbrief', 'The choir letter', 'Every two weeks, with an exercise to take away.', true],
+                ['kursinfos', 'Course news', 'Only when a course starts.', false],
             ],
             'halbmond' => [
-                ['tourmail', 'Tourmail', 'Wo wir spielen, und wann Karten weggehen.', true],
+                ['tourmail', 'Tour mail', 'Where we play, and when tickets sell out.', true],
             ],
             'lindhorst' => [
-                ['praxisbrief', 'Praxisbrief', 'Einmal im Monat, ruhig.', true],
+                ['praxisbrief', 'Practice letter', 'Once a month, calm.', true],
             ],
             // Die Bösewicht-Marke hat auch eine Liste. Ohne sie taucht sie in
             // keinem Marketing-Bildschirm auf, und genau das war der Zustand.
             'sonderzeichen' => [
-                ['zeichenbrief', 'Ännchens Rundbrief', 'Mit allem, was eine Kopfzeile bricht.', false],
+                ['zeichenbrief', 'Ännchen\'s newsletter', 'With everything that breaks a header line.', false],
             ],
         ];
 
@@ -170,23 +170,23 @@ class SeedsCampaign
 
             $kampagne = $vorhanden ?? new Campaign(
                 handle: self::HANDLE,
-                name: 'Frühlingsbrief',
+                name: 'Spring letter',
             );
 
-            $kampagne->name = 'Frühlingsbrief';
-            $kampagne->subject = 'Ännchens Frühlingsbrief: drei Übungen für die nächste Probe';
+            $kampagne->name = 'Spring letter';
+            $kampagne->subject = 'Ännchen\'s spring letter: three exercises for your next rehearsal';
             // Betreff B. Damit ist die Kampagne ein A/B-Test, und der
             // VariantAssigner hat im Bericht etwas zu zeigen.
-            $kampagne->variantSubject = 'Drei Übungen, die Ihren Chor in zehn Minuten hörbar ändern';
-            $kampagne->preheader = 'Kurz, praktisch, ohne Theorie.';
+            $kampagne->variantSubject = 'Three exercises that change how your choir sounds in ten minutes';
+            $kampagne->preheader = 'Short, practical, no theory.';
             $kampagne->listHandle = 'chorbrief';
             $kampagne->status = Campaign::STATUS_DRAFT;
             $kampagne->content = implode("\n", [
-                '<p>Hallo {{ first_name }},</p>',
-                '<p>drei Übungen für den nächsten Probenabend, jede unter fünf Minuten.</p>',
-                '<p><a href="https://chorwerkstatt.beispiel/uebungen">Die drei Übungen ansehen</a></p>',
-                '<p>Bis bald,<br>Chorwerkstatt Nord</p>',
-                '<p><a href="{{ unsubscribe_url }}">Abmelden oder Einstellungen ändern</a></p>',
+                '<p>Hello {{ first_name }},</p>',
+                '<p>three exercises for your next rehearsal, each under five minutes.</p>',
+                '<p><a href="https://chorwerkstatt.beispiel/uebungen">See the three exercises</a></p>',
+                '<p>See you soon,<br>Chorwerkstatt Nord</p>',
+                '<p><a href="{{ unsubscribe_url }}">Unsubscribe or change your preferences</a></p>',
             ]);
 
             return $repository->save($kampagne);

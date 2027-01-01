@@ -89,11 +89,11 @@ class SeedsEvents
      */
     protected function halbmond(): void
     {
-        $tour = $this->ereignis('tiefdruck-tour', 'Tiefdruck, die Tour', [
+        $tour = $this->ereignis('tiefdruck-tour', 'Tiefdruck, the tour', [
             'type' => 'concert',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => "Fünf Abende zur dritten Platte.\nEinlass eine Stunde vorher; Karten an der Abendkasse nur, wenn der Vorverkauf nicht reicht.",
+            'description' => "Five nights for the third record.\nDoors open one hour before; tickets at the door only if advance sales do not sell out.",
         ]);
 
         // Der erste Abend wurde nach dem Ankündigen um eine Stunde geschoben.
@@ -133,12 +133,12 @@ class SeedsEvents
             'ends_at' => $this->zeit('2026-10-09 23:30', 'Europe/Berlin'),
             'venue_name' => 'Sonic Ballroom',
             'venue_address' => 'Oskar-Jäger-Straße 190',
-            'venue_city' => 'Köln',
+            'venue_city' => 'Cologne',
             'venue_country' => 'DE',
         ]);
 
         // Absagen, nicht löschen. Beim zweiten Lauf ein no-op.
-        $koeln->cancel('Wasserschaden im Saal. Ersatztermin am 12.02.2027, Karten behalten ihre Gültigkeit.');
+        $koeln->cancel('Water damage in the hall. Replacement date on 12 February 2027, tickets stay valid.');
 
         // Zwei Abende auf Island. Die Zeitzone steht am Termin, nicht am
         // Ereignis: eine Tour spielt an mehr als einem Ort, und 21:00 gilt dort,
@@ -158,11 +158,11 @@ class SeedsEvents
         // Ein Entwurf: steht im Control Panel, taucht auf keiner Seite und in
         // keinem Feed auf, auch nicht mit der UUID in der Hand. Der Zustand, in
         // dem ein Termin die meiste Zeit verbringt.
-        $taufe = $this->ereignis('tiefdruck-plattentaufe', 'Plattentaufe Tiefdruck', [
+        $taufe = $this->ereignis('tiefdruck-plattentaufe', 'Tiefdruck release party', [
             'type' => 'concert',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => 'Steht noch nicht. Der Saal ist angefragt, die Vorband nicht.',
+            'description' => 'Not confirmed yet. The hall has been asked, the support act has not.',
         ], veroeffentlichen: false);
 
         $this->termin($taufe, 'hm-taufe-1', [
@@ -179,11 +179,11 @@ class SeedsEvents
      */
     protected function chorwerkstatt(): void
     {
-        $kurs = $this->ereignis('stimmwerkstatt-vier-abende', 'Stimmwerkstatt an vier Abenden', [
+        $kurs = $this->ereignis('stimmwerkstatt-vier-abende', 'Voice workshop over four evenings', [
             'type' => 'workshop',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => "Vier Dienstage, jeweils 19:00 bis 21:30.\nRegisterarbeit, Einsingen als Diagnose, Korrekturen zum Mitnehmen; Noten stellen wir.",
+            'description' => "Four Tuesdays, each 19:00 to 21:30.\nRegister work, warm-up as diagnosis, corrections to take home; we provide the sheet music.",
         ]);
 
         foreach (['2026-09-15', '2026-09-22', '2026-09-29', '2026-10-06'] as $i => $tag) {
@@ -201,11 +201,11 @@ class SeedsEvents
         // §3.8.2.2): ein Wochenende Sa+So endet dort am Montag. Wer das falsch
         // rechnet, verliert im Kalender jedes Mal den letzten Tag, und zwar erst
         // beim Kunden.
-        $wochenende = $this->ereignis('probenwochenende-nordchoere', 'Probenwochenende Nordchöre', [
+        $wochenende = $this->ereignis('probenwochenende-nordchoere', 'Rehearsal weekend for northern choirs', [
             'type' => 'workshop',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => 'Anreise Freitagabend, Abschlusssingen Sonntag um 16:00.',
+            'description' => 'Arrival Friday evening, closing sing on Sunday at 16:00.',
         ]);
 
         $this->termin($wochenende, 'cw-wochenende-1', [
@@ -220,11 +220,11 @@ class SeedsEvents
         // Ungelistet: in keinem Feed, aber mit der UUID herunterladbar. Genau
         // das, was eine geschlossene Gruppe braucht, die ihren Termin per Mail
         // bekommt.
-        $kantorei = $this->ereignis('werkstatt-kantorei-st-nikolai', 'Werkstatt für die Kantorei St. Nikolai', [
+        $kantorei = $this->ereignis('werkstatt-kantorei-st-nikolai', 'Workshop for the Kantorei St. Nikolai', [
             'type' => 'workshop',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'unlisted',
-            'description' => 'Geschlossen. Der Link geht an die Kantorei, nicht an die Liste.',
+            'description' => 'Closed group. The link goes to the Kantorei, not to the list.',
         ]);
 
         $this->termin($kantorei, 'cw-kantorei-1', [
@@ -242,7 +242,7 @@ class SeedsEvents
             'type' => 'masterclass',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => "Eine Beschreibung mit allem, was im ICS maskiert werden muss: Kommas, Semikolons; Backslashes \\ und ein Zeilenumbruch.\nHier geht es weiter.",
+            'description' => "A description with everything that has to be escaped in ICS: commas, semicolons; backslashes \\ and a line break.\nIt continues here.",
         ]);
 
         // 02:30 am 28.03.2027 gibt es in Europe/Berlin nicht — die Uhr springt
@@ -272,11 +272,11 @@ class SeedsEvents
      */
     protected function lindhorst(): void
     {
-        $sprechstunde = $this->ereignis('offene-sprechstunde', 'Offene Sprechstunde, online', [
+        $sprechstunde = $this->ereignis('offene-sprechstunde', 'Open office hour, online', [
             'type' => 'other',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'public',
-            'description' => 'Eine Stunde, offener Raum, keine Anmeldung. Wer da ist, ist da.',
+            'description' => 'One hour, open room, no signup. Whoever is there is there.',
         ]);
 
         // Kein Ort, nur ein Link. Der Fall, an dem `location` und die
@@ -292,11 +292,11 @@ class SeedsEvents
 
         // Privat: bleibt im Control Panel. Nicht im Feed, nicht auf einer Seite,
         // und auch mit der UUID in der Hand nicht herunterladbar.
-        $supervision = $this->ereignis('supervision-intern', 'Supervision, intern', [
+        $supervision = $this->ereignis('supervision-intern', 'Supervision, internal', [
             'type' => 'other',
             'timezone' => 'Europe/Berlin',
             'visibility' => 'private',
-            'description' => 'Geht niemanden etwas an außer den vier Leuten im Raum.',
+            'description' => 'Nobody\'s business except the four people in the room.',
         ]);
 
         $this->termin($supervision, 'lh-supervision-1', [
@@ -328,10 +328,10 @@ class SeedsEvents
                 'starts_at' => $this->zeit('2026-12-01 19:00', 'Europe/Berlin'),
             ]);
 
-            $this->abgelehnt[] = 'FEHLER: Ein Termin ohne Saal und ohne Link wurde angelegt. '
-                .'Die Regel „jeder Termin braucht einen Ort" greift nicht.';
+            $this->abgelehnt[] = 'ERROR: A date without a venue and without a link was created. '
+                .'The rule "every date needs a location" does not apply.';
         } catch (UnlocatableOccurrence $e) {
-            $this->abgelehnt[] = 'Termin ohne Ort abgelehnt: '.$e->getMessage();
+            $this->abgelehnt[] = 'Date without a location rejected: '.$e->getMessage();
         }
 
         // 2. Ein Ende vor seinem Anfang ist ein Tippfehler, keine Dauer.
@@ -345,9 +345,9 @@ class SeedsEvents
                 'venue_city' => 'Kiel',
             ]);
 
-            $this->abgelehnt[] = 'FEHLER: Ein Termin, der vor seinem Anfang endet, wurde angelegt.';
+            $this->abgelehnt[] = 'ERROR: A date that ends before it starts was created.';
         } catch (InvalidOccurrenceWindow $e) {
-            $this->abgelehnt[] = 'Rückwärts laufender Termin abgelehnt: '.$e->getMessage();
+            $this->abgelehnt[] = 'Backwards date rejected: '.$e->getMessage();
         }
     }
 

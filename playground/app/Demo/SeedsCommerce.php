@@ -48,9 +48,9 @@ class SeedsCommerce
             // Config gewinnt — verkauft wurde also zu 24900, waehrend die
             // Tabellenzeile 25900 sagte und ihre Marke 2 nie ankam. Der Handle
             // steht jetzt nur noch in der Produkttabelle, dort zu 24900.
-            'cw-begleit-cd' => ['name' => 'Begleit-CD zum Mitsingen', 'amount_cent' => 900, 'grants' => 'begleit-cd', 'digital' => true],
-            'cw-noten' => ['name' => 'Notenpaket als PDF', 'amount_cent' => 1500, 'grants' => 'noten', 'digital' => true],
-            'cw-stimmcheck' => ['name' => 'Stimm-Check (kostenlos)', 'amount_cent' => 0, 'grants' => 'stimmcheck', 'digital' => true],
+            'cw-begleit-cd' => ['name' => 'Sing-along practice CD', 'amount_cent' => 900, 'grants' => 'begleit-cd', 'digital' => true],
+            'cw-noten' => ['name' => 'Sheet music pack (PDF)', 'amount_cent' => 1500, 'grants' => 'noten', 'digital' => true],
+            'cw-stimmcheck' => ['name' => 'Voice check (free)','amount_cent' => 0, 'grants' => 'stimmcheck', 'digital' => true],
             // Die fuenf Produkte mit `interval` sagten bis 09.09.2026 nichts
             // ueber `digital`, und ohne die Angabe schreibt statamic-invoices
             // zu Recht gar keine Rechnung: das Merkmal entscheidet den
@@ -60,7 +60,7 @@ class SeedsCommerce
             // `demo:seed` die Config aus dieser Liste schreibt, loeschte jeder
             // Lauf die Entscheidung stillschweigend wieder heraus.
             'cw-mitgliedschaft' => [
-                'name' => 'Mitgliedschaft Chorwerkstatt',
+                'name' => 'Chorwerkstatt membership',
                 'amount_cent' => 1900,
                 'interval' => '1 month',
                 'digital' => false,
@@ -77,7 +77,7 @@ class SeedsCommerce
             // (SeedsAbos), ohne Katalogeintrag. Ein Wechsel im Kundenkonto
             // braucht ein Ziel, das man kaufen kann.
             'cw-mitgliedschaft-plus' => [
-                'name' => 'Mitgliedschaft Plus',
+                'name' => 'Membership Plus',
                 'amount_cent' => 2400,
                 'interval' => '1 month',
                 'digital' => false,
@@ -88,7 +88,7 @@ class SeedsCommerce
             // P4: wer den Jahrespass kauft, beendet damit die laufende
             // Monatsmitgliedschaft, statt beide zu bezahlen.
             'cw-jahrespass' => [
-                'name' => 'Jahrespass Chorwerkstatt',
+                'name' => 'Chorwerkstatt annual pass',
                 'amount_cent' => 18000,
                 'interval' => '1 year',
                 'digital' => false,
@@ -96,7 +96,7 @@ class SeedsCommerce
                 'replaces' => ['cw-mitgliedschaft', 'cw-mitgliedschaft-plus'],
             ],
             'cw-ausbildung' => [
-                'name' => 'Chorleiter-Ausbildung, drei Raten',
+                'name' => 'Choir director training, three instalments',
                 'amount_cent' => 39900,
                 'interval' => '1 month',
                 'times' => 3,
@@ -109,11 +109,11 @@ class SeedsCommerce
             // `cw-stimmgruppe` (statamic-offers O7) Einladungen ins Leere —
             // angenommen, und niemand kam irgendwo hinein. Die CP-Liste
             // markiert genau das als Warnung.
-            'cw-workshop' => ['name' => 'Workshop-Tag vor Ort', 'amount_cent' => 45000, 'digital' => true, 'grants' => 'workshop'],
+            'cw-workshop' => ['name' => 'On-site workshop day', 'amount_cent' => 45000, 'digital' => true, 'grants' => 'workshop'],
 
             // ---- Kollektiv Halbmond -------------------------------------
-            'hm-vinyl' => ['name' => 'Halbmond, das Album auf Vinyl', 'amount_cent' => 2900, 'digital' => false],
-            'hm-ticket' => ['name' => 'Konzertticket', 'amount_cent' => 2200, 'digital' => false],
+            'hm-vinyl' => ['name' => 'Halbmond, the album on vinyl', 'amount_cent' => 2900, 'digital' => false],
+            'hm-ticket' => ['name' => 'Concert ticket', 'amount_cent' => 2200, 'digital' => false],
             // `hm-fanclub` stand hier und in `SeedsProducts`, und weil diese
             // Liste die Config schreibt, gewann sie in `Catalogue::find()` —
             // mitsamt ihrem Schweigen ueber die Marke. Zwei laufende Abos
@@ -126,9 +126,9 @@ class SeedsCommerce
             // `lh-erstgespraech` ebenso, nur ohne Preisstreit: beide sagten 0.
             // Unerreichbar war trotzdem die Marke 4 der Tabellenzeile. Steht
             // jetzt nur noch dort.
-            'lh-fuenferkarte' => ['name' => 'Fünferkarte', 'amount_cent' => 45000, 'digital' => true],
+            'lh-fuenferkarte' => ['name' => 'Five-session pass', 'amount_cent' => 45000, 'digital' => true],
             'lh-begleitung' => [
-                'name' => 'Begleitung, monatlich',
+                'name' => 'Ongoing support, monthly',
                 'amount_cent' => 14900,
                 'interval' => '1 month',
                 'trial_days' => 14,
@@ -136,7 +136,7 @@ class SeedsCommerce
                 'digital' => false,
             ],
             'lh-quartal' => [
-                'name' => 'Begleitung im Quartalsrhythmus',
+                'name' => 'Quarterly support',
                 'amount_cent' => 39900,
                 'interval' => '3 months',
                 'digital' => false,
@@ -152,9 +152,9 @@ class SeedsCommerce
             // Beides Dienstleistung, nicht digitales Produkt — dieselbe
             // Einordnung wie bei den Abos oben, und damit derselbe
             // Pflichthinweis auf der Rechnung.
-            'studio-website' => ['name' => 'Website-Paket für Chöre', 'amount_cent' => 149000, 'digital' => false],
+            'studio-website' => ['name' => 'Website package for choirs', 'amount_cent' => 149000, 'digital' => false],
             'studio-betreuung' => [
-                'name' => 'Betreuung, monatlich',
+                'name' => 'Site care, monthly',
                 'amount_cent' => 19900,
                 'interval' => '1 month',
                 'digital' => false,
@@ -163,13 +163,13 @@ class SeedsCommerce
             // ---- Was der Katalog ablehnen muss --------------------------
             // Each of these is a mistake somebody makes in a config file, and
             // each must be unsellable rather than cheap.
-            'kaputt-negativ' => ['name' => 'Negativ', 'amount_cent' => -500, 'digital' => true],
-            'kaputt-string' => ['name' => 'Als Text getippt', 'amount_cent' => '19,00', 'digital' => true],
-            'kaputt-ohne-preis' => ['name' => 'Ohne Preis', 'digital' => true],
+            'kaputt-negativ' => ['name' => 'Negative', 'amount_cent' => -500, 'digital' => true],
+            'kaputt-string' => ['name' => 'Typed as text', 'amount_cent' => '19,00', 'digital' => true],
+            'kaputt-ohne-preis' => ['name' => 'No price', 'digital' => true],
             // Legal, and a shape nobody plans for: a handle with a dot in it.
             // `Arr::get()` would walk into it as a nested key; plain array
             // access is what stops that, and this is what proves it.
-            'punkt.im.handle' => ['name' => 'Punkt im Handle', 'amount_cent' => 1234, 'digital' => true],
+            'punkt.im.handle' => ['name' => 'Dot in the handle', 'amount_cent' => 1234, 'digital' => true],
         ];
     }
 
@@ -251,9 +251,9 @@ class SeedsCommerce
         }
 
         return [
-            ['key' => 'einmalig', 'label' => 'Einmalig fürs ganze Jahr', 'amount_cent' => 180000],
-            ['key' => 'raten3', 'label' => 'In drei Raten', 'amount_cent' => 62000, 'interval' => '1 month', 'times' => 3],
-            ['key' => 'monatlich', 'label' => 'Monatlich, jederzeit kündbar', 'amount_cent' => 1900, 'interval' => '1 month', 'trial_days' => 14],
+            ['key' => 'einmalig', 'label' => 'One payment for the whole year', 'amount_cent' => 180000],
+            ['key' => 'raten3', 'label' => 'In three instalments', 'amount_cent' => 62000, 'interval' => '1 month', 'times' => 3],
+            ['key' => 'monatlich', 'label' => 'Monthly, cancel any time', 'amount_cent' => 1900, 'interval' => '1 month', 'trial_days' => 14],
         ];
     }
 
@@ -265,36 +265,36 @@ class SeedsCommerce
     {
         $definitionen = [
             // The ordinary case, with two bumps hanging off it.
-            'cw-kurs-angebot' => ['Frühlingskurs', 'cw-kurs', null, Offer::SLOT_STANDALONE, ['cw-cd-bump', 'cw-noten-bump']],
-            'cw-cd-bump' => ['Begleit-CD zum Mitsingen', 'cw-begleit-cd', 500, Offer::SLOT_BUMP, []],
-            'cw-noten-bump' => ['Das Notenpaket dazu', 'cw-noten', 900, Offer::SLOT_BUMP, []],
+            'cw-kurs-angebot' => ['Spring course', 'cw-kurs', null, Offer::SLOT_STANDALONE, ['cw-cd-bump', 'cw-noten-bump']],
+            'cw-cd-bump' => ['Sing-along practice CD', 'cw-begleit-cd', 500, Offer::SLOT_BUMP, []],
+            'cw-noten-bump' => ['Add the sheet music pack', 'cw-noten', 900, Offer::SLOT_BUMP, []],
             // A post-purchase upsell at a price of its own.
-            'cw-upsell' => ['Die Aufnahmen aller vier Abende', 'cw-noten', 1200, Offer::SLOT_POST_PURCHASE, []],
-            'hm-vinyl-angebot' => ['Die Platte, signiert', 'hm-vinyl', 3400, Offer::SLOT_STANDALONE, ['hm-shirt-bump']],
-            'hm-shirt-bump' => ['Shirt dazu', 'hm-shirt', 2500, Offer::SLOT_BUMP, []],
-            'lh-karte-angebot' => ['Fünferkarte', 'lh-fuenferkarte', 70000, Offer::SLOT_STANDALONE, []],
+            'cw-upsell' => ['Recordings of all four evenings', 'cw-noten', 1200, Offer::SLOT_POST_PURCHASE, []],
+            'hm-vinyl-angebot' => ['The record, signed', 'hm-vinyl', 3400, Offer::SLOT_STANDALONE, ['hm-shirt-bump']],
+            'hm-shirt-bump' => ['Add a shirt', 'hm-shirt', 2500, Offer::SLOT_BUMP, []],
+            'lh-karte-angebot' => ['Five-session pass','lh-fuenferkarte', 70000, Offer::SLOT_STANDALONE, []],
             // The year-long memberships the brand sites sell, each through
             // its own funnel. A funnel checkout is a one-off checkout, so the
             // sites price these by year — and the price is the one the site's
             // pricing table names, so the checkout repeats what the page said.
-            'cw-mitgliedschaft-angebot' => ['Mitgliedschaft, ein Chorjahr', 'cw-mitgliedschaft', 180000, Offer::SLOT_STANDALONE, []],
-            'hm-fanclub-angebot' => ['Fanclub Vollmond, ein Jahr', 'hm-fanclub', 10800, Offer::SLOT_STANDALONE, []],
+            'cw-mitgliedschaft-angebot' => ['Membership, one choir year', 'cw-mitgliedschaft', 180000, Offer::SLOT_STANDALONE, []],
+            'hm-fanclub-angebot' => ['Vollmond fan club, one year', 'hm-fanclub', 10800, Offer::SLOT_STANDALONE, []],
 
             // ---- Awkward on purpose ------------------------------------
             // Points at a product that is not in the catalogue. Must be
             // unsellable and must not take the funnel down with it.
-            'zeigt-ins-leere' => ['Zeigt ins Leere', 'gibt-es-nicht', 1000, Offer::SLOT_STANDALONE, []],
+            'zeigt-ins-leere' => ['Points at nothing','gibt-es-nicht', 1000, Offer::SLOT_STANDALONE, []],
             // Points at a product the catalogue refuses.
-            'zeigt-auf-kaputt' => ['Zeigt auf einen Tippfehler', 'kaputt-negativ', null, Offer::SLOT_STANDALONE, []],
+            'zeigt-auf-kaputt' => ['Points at a typo','kaputt-negativ', null, Offer::SLOT_STANDALONE, []],
             // Switched off, and listed as a bump elsewhere: the checkbox must
             // quietly stop appearing rather than refusing the whole checkout.
-            'stiller-bump' => ['Abgeschalteter Bump', 'cw-noten', 100, Offer::SLOT_BUMP, []],
+            'stiller-bump' => ['Disabled bump','cw-noten', 100, Offer::SLOT_BUMP, []],
             // A name that has to survive a page, a mail and a CSV.
             'sonderzeichen' => ['Müller & Söhne <Chor> „Ännchen"', 'cw-begleit-cd', 1, Offer::SLOT_STANDALONE, []],
             // Free. Sellable, and the provider is never asked.
-            'gratis-angebot' => ['Der Stimm-Check, kostenlos', 'cw-stimmcheck', null, Offer::SLOT_STANDALONE, []],
+            'gratis-angebot' => ['The voice check, free', 'cw-stimmcheck', null, Offer::SLOT_STANDALONE, []],
             // The handle with a dot in it, reached through an offer.
-            'punkt-angebot' => ['Punkt im Handle', 'punkt.im.handle', null, Offer::SLOT_STANDALONE, []],
+            'punkt-angebot' => ['Dot in the handle','punkt.im.handle', null, Offer::SLOT_STANDALONE, []],
         ];
 
         $angebote = [];
@@ -310,7 +310,7 @@ class SeedsCommerce
                 'slot' => $slot,
                 'bumps' => $bumps,
                 'active' => $handle !== 'stiller-bump',
-                'body' => 'Ein Satz, der erklärt, was dabei ist. Mit Umlauten: Übung, Größe, Maß.',
+                'body' => 'One sentence on what is included. With umlauts: Übung, Größe, Maß.',
             ];
 
             // Nur wenn es Marken gibt. Ein Aufruf ohne sie — von Hand, aus
@@ -340,19 +340,19 @@ class SeedsCommerce
     {
         $codes = [
             // Ordinary.
-            ['FRUEHLING25', 'Frühlingsaktion', 25, null, null, null, 50, 7],
-            ['ZEHNEURO', 'Zehn Euro Nachlass', null, 1000, null, null, null, 3],
+            ['FRUEHLING25', 'Spring offer', 25, null, null, null, 50, 7],
+            ['ZEHNEURO', 'Ten euros off', null, 1000, null, null, null, 3],
             // Every way a code can be dead.
-            ['ABGELAUFEN', 'Abgelaufen', 20, null, '2026-01-01', '2026-06-30', null, 12],
-            ['NOCHNICHT', 'Startet später', 20, null, '2099-01-01', null, null, 0],
-            ['AUFGEBRAUCHT', 'Aufgebraucht', 50, null, null, null, 5, 5],
+            ['ABGELAUFEN', 'Expired', 20, null, '2026-01-01', '2026-06-30', null, 12],
+            ['NOCHNICHT', 'Starts later', 20, null, '2099-01-01', null, null, 0],
+            ['AUFGEBRAUCHT', 'Used up', 50, null, null, null, 5, 5],
             // Typos somebody makes in the Control Panel.
-            ['UEBERHUNDERT', 'Prozentsatz über 100', 500, null, null, null, null, 0],
-            ['ZUVIEL', 'Mehr als der Warenkorb', null, 500000, null, null, null, 0],
+            ['UEBERHUNDERT', 'Percentage over 100', 500, null, null, null, null, 0],
+            ['ZUVIEL', 'More than the cart', null, 500000, null, null, null, 0],
             // Only for one offer, so it must do nothing on the others.
-            ['NURVINYL', 'Nur für die Platte', 15, null, null, null, null, 1],
+            ['NURVINYL', 'Record only', 15, null, null, null, null, 1],
             // Characters and case.
-            ['früh-ling_25', 'Mit Umlaut und Bindestrich', 10, null, null, null, null, 0],
+            ['früh-ling_25', 'With umlaut and hyphen', 10, null, null, null, null, 0],
         ];
 
         foreach ($codes as [$code, $name, $prozent, $cent, $von, $bis, $max, $benutzt]) {
@@ -402,9 +402,9 @@ class SeedsCommerce
             // fulfilled like any other.
             ['cw-stimmcheck', 0, Payment::STATUS_PAID, 'gratis@beispiel.de', '🎵 Der Taktstock', '-3 days', true],
             // The oldest one, on a date that breaks arithmetic.
-            ['cw-kurs', 24900, Payment::STATUS_PAID, 'alt@beispiel.de', 'Ein Beleg von 1999', $daten['jahrhundert'], true],
+            ['cw-kurs', 24900, Payment::STATUS_PAID, 'alt@beispiel.de', 'A receipt from 1999',$daten['jahrhundert'], true],
             // An amount nobody rounds nicely, with a discount on it.
-            ['cw-noten', 1500, Payment::STATUS_PAID, 'krumm@beispiel.de', 'Krummer Betrag', '-12 days', true],
+            ['cw-noten', 1500, Payment::STATUS_PAID, 'krumm@beispiel.de', 'Odd Amount','-12 days', true],
         ];
 
         // Ein Land je Zahlung, und zwar so gewaehlt, dass jeder Steuerfall
@@ -520,7 +520,7 @@ class SeedsCommerce
             // Bestaetigt, trifft aber nichts: die Kennung gibt es nicht.
             // Im CP steht die Zeile ohne Zahlung daneben, und das ist der
             // Fall, den ein Mensch von Hand aufloesen muss.
-            ['Ein Kunde ohne Nummer', 'kein-name@beispiel.de', 'gibt-es-nicht', true],
+            ['A customer without a number', 'kein-name@beispiel.de', 'gibt-es-nicht', true],
         ];
 
         $dienst = app(Withdrawals::class);
@@ -575,7 +575,7 @@ class SeedsCommerce
                 ->first();
 
             $kuendigung = $vorhanden ?? $kdienst->declare([
-                'name' => $abo->name ?: 'Ohne Namen',
+                'name' => $abo->name ?: 'No name',
                 'email' => $abo->email,
                 'identification' => $kennung,
                 'kind' => $art,

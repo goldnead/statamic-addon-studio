@@ -100,19 +100,19 @@ class SeedsAutomations
      */
     protected function liegengeblieben(): void
     {
-        $this->automation('chorwerkstatt', 'checkout-liegengeblieben', 'Checkout liegengeblieben', true,
-            'Ein begonnener Kauf blieb über die Wartezeit hinaus unbezahlt: Kontakt anlegen oder ergänzen und eine Notiz für einen Menschen hinterlassen.',
+        $this->automation('chorwerkstatt', 'checkout-liegengeblieben', 'Abandoned checkout', true,
+            'A purchase was started and stayed unpaid beyond the waiting time: create or update the contact and leave a note for a human.',
             [
-                $this->knoten('ausloeser', 'payments.checkout_abandoned', 'Checkout liegengeblieben', 0, 0, []),
-                $this->knoten('lead', 'leadhub.create_or_update_lead', 'Kontakt anlegen oder ergänzen', 260, 0, [
+                $this->knoten('ausloeser', 'payments.checkout_abandoned', 'Abandoned checkout', 0, 0, []),
+                $this->knoten('lead', 'leadhub.create_or_update_lead', 'Create or update contact', 260, 0, [
                     'email' => '{{ payment.email }}',
                     'first_name' => '{{ payment.name }}',
                     'source' => 'checkout-abbruch',
                 ]),
-                $this->knoten('notiz', 'leadhub.add_note', 'Notiz für einen Menschen', 520, 0, [
+                $this->knoten('notiz', 'leadhub.add_note', 'Note for a human', 520, 0, [
                     'lead_id' => '{{ lead.id }}',
-                    'body' => 'Kauf von {{ payment.product }} begonnen und nicht abgeschlossen '
-                        .'({{ payment.amount_cent }} Cent). Nachfassen nur, wenn eine Einwilligung vorliegt.',
+                    'body' => 'Purchase of {{ payment.product }} started and not completed '
+                        .'({{ payment.amount_cent }} cents). Follow up only if consent has been given.',
                 ]),
             ],
             [
@@ -134,37 +134,37 @@ class SeedsAutomations
      */
     protected function kursBezahlt(): void
     {
-        $this->automation('chorwerkstatt', 'kurs-bezahlt', 'Kurs bezahlt', true,
-            'Zahlung für cw-kurs bestätigt: Mail an die Käuferin, Kontakt im CRM anlegen oder ergänzen, Etikett und Notiz setzen.',
+        $this->automation('chorwerkstatt', 'kurs-bezahlt', 'Course paid', true,
+            'Payment for cw-kurs confirmed: email the buyer, create or update the contact in the CRM, add a tag and a note.',
             [
-                $this->knoten('ausloeser', 'payments.paid', 'Zahlung bestätigt', 0, 0, [
+                $this->knoten('ausloeser', 'payments.paid', 'Payment confirmed', 0, 0, [
                     'product' => 'cw-kurs',
                 ]),
-                $this->knoten('mail', 'send_email', 'Zugang schicken', 260, 0, [
+                $this->knoten('mail', 'send_email', 'Send access', 260, 0, [
                     'to' => '{{ payment.email }}',
-                    'subject' => 'Dein Platz im Frühlingskurs steht',
-                    'body' => "Hallo {{ payment.name }},\n\n"
-                        ."deine Zahlung über {{ payment.amount_cent }} Cent ({{ payment.currency }}) ist angekommen.\n"
-                        ."Produkt: {{ payment.product }}\nAnbieter: {{ payment.provider }}\n\n"
-                        .'Bis zum ersten Abend.',
+                    'subject' => 'Your place in the spring course is confirmed',
+                    'body' => "Hello {{ payment.name }},\n\n"
+                        ."your payment of {{ payment.amount_cent }} cents ({{ payment.currency }}) has arrived.\n"
+                        ."Product: {{ payment.product }}\nProvider: {{ payment.provider }}\n\n"
+                        .'See you on the first evening.',
                     'reply_to' => 'antwort@chorwerkstatt.beispiel',
                     // Ohne Schlüssel schickt ein zweiter Lauf dieselbe Mail
                     // noch einmal. Der Anbieter liefert seinen Webhook gern
                     // dreimal.
                     'dedupe' => 'kurs-zugang',
                 ]),
-                $this->knoten('kontakt', 'leadhub.create_or_update_lead', 'Kontakt anlegen', 520, 0, [
+                $this->knoten('kontakt', 'leadhub.create_or_update_lead', 'Create contact', 520, 0, [
                     'email' => '{{ payment.email }}',
                     'first_name' => '{{ payment.name }}',
-                    'source' => 'Zahlung',
+                    'source' => 'Payment',
                 ]),
-                $this->knoten('etikett', 'leadhub.add_tag', 'Etikett dran', 780, 0, [
+                $this->knoten('etikett', 'leadhub.add_tag', 'Add tag', 780, 0, [
                     'lead_id' => '{{ lead.id }}',
                     'tag' => 'kurs-bezahlt',
                 ]),
-                $this->knoten('notiz', 'leadhub.add_note', 'Notiz ins CRM', 1040, 0, [
+                $this->knoten('notiz', 'leadhub.add_note', 'Note in the CRM', 1040, 0, [
                     'lead_id' => '{{ lead.id }}',
-                    'body' => 'Hat {{ payment.product }} bezahlt: {{ payment.amount_cent }} Cent über {{ payment.provider }}.',
+                    'body' => 'Paid {{ payment.product }}: {{ payment.amount_cent }} cents via {{ payment.provider }}.',
                 ]),
             ],
             [
@@ -186,26 +186,26 @@ class SeedsAutomations
      */
     protected function platteNachfassen(): void
     {
-        $this->automation('halbmond', 'platte-nachfassen', 'Platte nachfassen', true,
-            'Nach dem Vinylkauf: Bestätigung sofort, zwei Tage später die Nachfrage.',
+        $this->automation('halbmond', 'platte-nachfassen', 'Record follow-up', true,
+            'After the vinyl purchase: confirmation right away, a check-in two days later.',
             [
-                $this->knoten('ausloeser', 'payments.paid', 'Vinyl bezahlt', 0, 0, [
+                $this->knoten('ausloeser', 'payments.paid', 'Vinyl paid', 0, 0, [
                     'product' => 'hm-vinyl',
                 ]),
-                $this->knoten('mail_sofort', 'send_email', 'Bestätigung', 260, 0, [
+                $this->knoten('mail_sofort', 'send_email', 'Confirmation', 260, 0, [
                     'to' => '{{ payment.email }}',
-                    'subject' => 'Deine Platte ist notiert',
-                    'body' => "Danke. Nummeriert, unterschrieben, geht raus, sobald der Stapel steht.\n\n"
-                        .'Bestellung: {{ payment.id }}',
+                    'subject' => 'Your record is reserved',
+                    'body' => "Thank you. Numbered and signed, it ships as soon as the stack is ready.\n\n"
+                        .'Order: {{ payment.id }}',
                 ]),
-                $this->knoten('pause', 'delay', 'Zwei Tage warten', 520, 0, [
+                $this->knoten('pause', 'delay', 'Wait two days', 520, 0, [
                     'amount' => 2,
                     'unit' => 'days',
                 ]),
-                $this->knoten('mail_spaeter', 'send_email', 'Nachfassen', 780, 0, [
+                $this->knoten('mail_spaeter', 'send_email', 'Follow up', 780, 0, [
                     'to' => '{{ payment.email }}',
-                    'subject' => 'Angekommen?',
-                    'body' => 'Kurze Frage: ist die Platte da, und ist sie heil? Antwort genügt.',
+                    'subject' => 'Has it arrived?',
+                    'body' => 'Quick question: is the record there, and is it in one piece? A reply is all it takes.',
                 ]),
             ],
             [
@@ -235,63 +235,63 @@ class SeedsAutomations
      */
     protected function schaukasten(): void
     {
-        $this->automation('nordlicht', 'schaukasten-logik', 'Schaukasten: Logik', true,
-            'Alle Logik-Knoten an einem Auftrag: Variablen, Doppel-Sperre, Filter, Verzweigung, Weiche, Schleife, Warten, Fächer.',
+        $this->automation('nordlicht', 'schaukasten-logik', 'Showcase: logic', true,
+            'Every logic node on one order: variables, duplicate lock, filter, branch, switch, loop, wait, fan-out.',
             [
-                $this->knoten('ausloeser', 'manual', 'Von Hand starten', 0, 0, [
+                $this->knoten('ausloeser', 'manual', 'Start by hand', 0, 0, [
                     'sample_payload' => json_encode($this->beispielAuftrag(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
                 ]),
-                $this->knoten('variablen', 'set_variable', 'Variablen setzen', 240, 0, [
+                $this->knoten('variablen', 'set_variable', 'Set variables', 240, 0, [
                     'variables' => [
                         'kanal' => '{{ auftrag.kanal }}',
                         'betrag_euro' => '{{ auftrag.betrag_cent }}',
                         'kennung' => 'nordlicht/{{ auftrag.nummer }}',
                     ],
                 ]),
-                $this->knoten('doppelsperre', 'throttle', 'Doppelt abfangen', 480, 0, [
+                $this->knoten('doppelsperre', 'throttle', 'Catch duplicates', 480, 0, [
                     // Absichtlich NICHT die Auftragsnummer: die bleibt über
                     // alle Läufe gleich, und dann hielte die Sperre schon den
                     // zweiten Lauf an, bevor irgendetwas anderes drankommt.
                     'key' => 'schaukasten/{{ lauf }}',
                     'window_minutes' => 60,
                 ]),
-                $this->knoten('filter', 'filter', 'Sechzehn Bedingungen', 720, 0, [
+                $this->knoten('filter', 'filter', 'Sixteen conditions', 720, 0, [
                     'mode' => 'all',
                     'conditions' => $this->alleOperatoren(),
                 ]),
-                $this->knoten('verzweigung', 'branch', 'Offen oder nicht', 960, 0, [
+                $this->knoten('verzweigung', 'branch', 'Open or not', 960, 0, [
                     'mode' => 'any',
                     'conditions' => [
                         ['field' => 'auftrag.status', 'operator' => 'status_is', 'value' => 'offen'],
                         ['field' => 'auftrag.status', 'operator' => 'equals', 'value' => 'wartet'],
                     ],
                 ]),
-                $this->knoten('abbruch', 'stop', 'Storniert, Ende', 1200, 220, [
-                    'reason' => 'Der Auftrag ist nicht mehr offen.',
+                $this->knoten('abbruch', 'stop', 'Cancelled, done', 1200, 220, [
+                    'reason' => 'The order is no longer open.',
                 ]),
-                $this->knoten('weiche', 'switch', 'Stufe wählen', 1200, -120, [
+                $this->knoten('weiche', 'switch', 'Choose tier', 1200, -120, [
                     'value' => '{{ auftrag.stufe }}',
                     'cases' => ['gold' => 'gold', 'silber' => 'silber'],
                 ]),
-                $this->knoten('log_silber', 'add_log_entry', 'Silber vermerken', 1440, 60, [
+                $this->knoten('log_silber', 'add_log_entry', 'Log silver', 1440, 60, [
                     'level' => 'info',
-                    'message' => 'Stufe silber für {{ vars.kennung }}',
+                    'message' => 'Silver tier for {{ vars.kennung }}',
                 ]),
-                $this->knoten('sonst', 'stop', 'Unbekannte Stufe', 1440, 200, [
-                    'reason' => 'Stufe {{ auftrag.stufe }} ist keine, die wir bedienen.',
+                $this->knoten('sonst', 'stop', 'Unknown tier', 1440, 200, [
+                    'reason' => 'Tier {{ auftrag.stufe }} is not one we serve.',
                 ]),
-                $this->knoten('schleife', 'loop', 'Je Stück', 1440, -160, [
+                $this->knoten('schleife', 'loop', 'Per piece', 1440, -160, [
                     'items' => '{{ auftrag.stuecke }}',
                     'mode' => 'inline',
                     'item_key' => 'item',
                     'max_iterations' => 25,
                 ]),
-                $this->knoten('log_stueck', 'add_log_entry', 'Stück protokollieren', 1680, -280, [
+                $this->knoten('log_stueck', 'add_log_entry', 'Log the piece', 1680, -280, [
                     'level' => 'info',
-                    'message' => 'Stück {{ loop.index }} von {{ loop.count }}: {{ item.titel }} ({{ item.dauer }}s)',
+                    'message' => 'Piece {{ loop.index }} of {{ loop.count }}: {{ item.titel }} ({{ item.dauer }}s)',
                     'context_keys' => ['vars.kennung'],
                 ]),
-                $this->knoten('warten', 'wait_until', 'Bis der Betrag passt', 1680, -80, [
+                $this->knoten('warten', 'wait_until', 'Until the amount fits', 1680, -80, [
                     'mode' => 'all',
                     'conditions' => [
                         ['field' => 'auftrag.betrag_cent', 'operator' => 'less_than_or_equal', 'value' => 999999],
@@ -299,17 +299,17 @@ class SeedsAutomations
                     ],
                     'recheck_minutes' => 15,
                 ]),
-                $this->knoten('faecher', 'parallel', 'Zwei Wege gleichzeitig', 1920, -80, [
+                $this->knoten('faecher', 'parallel', 'Two paths at once', 1920, -80, [
                     'mode' => 'inline',
-                    'branches' => ['mail' => 'Versand', 'pruef' => 'Prüfung'],
+                    'branches' => ['mail' => 'Delivery', 'pruef' => 'Check'],
                 ]),
-                $this->knoten('log_mail', 'add_log_entry', 'Versandzweig', 2160, -180, [
+                $this->knoten('log_mail', 'add_log_entry', 'Delivery branch', 2160, -180, [
                     'level' => 'notice',
-                    'message' => 'Versand angestoßen für {{ vars.kennung }}',
+                    'message' => 'Delivery started for {{ vars.kennung }}',
                 ]),
-                $this->knoten('log_pruef', 'add_log_entry', 'Prüfzweig', 2160, 20, [
+                $this->knoten('log_pruef', 'add_log_entry', 'Check branch', 2160, 20, [
                     'level' => 'notice',
-                    'message' => 'Prüfung angestoßen für {{ vars.kennung }}',
+                    'message' => 'Check started for {{ vars.kennung }}',
                 ]),
             ],
             [
@@ -342,18 +342,18 @@ class SeedsAutomations
      */
     protected function uebergabeKaputt(): void
     {
-        $this->automation('lindhorst', 'karte-uebergeben', 'Fünferkarte übergeben', true,
-            'Nach dem Kauf der Fünferkarte: Bestätigung raus, dann Übergabe an die Praxissoftware — die es nicht gibt.',
+        $this->automation('lindhorst', 'karte-uebergeben', 'Hand over five-session pass', true,
+            'After the five-session pass purchase: send the confirmation, then hand over to the practice software, which does not exist.',
             [
-                $this->knoten('ausloeser', 'payments.paid', 'Karte bezahlt', 0, 0, [
+                $this->knoten('ausloeser', 'payments.paid', 'Pass paid', 0, 0, [
                     'product' => 'lh-fuenferkarte',
                 ]),
-                $this->knoten('mail', 'send_email', 'Bestätigung', 260, 0, [
+                $this->knoten('mail', 'send_email', 'Confirmation', 260, 0, [
                     'to' => '{{ payment.email }}',
-                    'subject' => 'Fünf Termine, notiert',
-                    'body' => 'Deine Karte über {{ payment.amount_cent }} Cent ist hinterlegt.',
+                    'subject' => 'Five appointments, noted',
+                    'body' => 'Your pass for {{ payment.amount_cent }} cents is on file.',
                 ]),
-                $this->knoten('uebergabe', 'send_webhook', 'An die Praxissoftware', 520, 0, [
+                $this->knoten('uebergabe', 'send_webhook', 'To the practice software', 520, 0, [
                     // Port 9 ist der Discard-Port. Hier lauscht nichts, und
                     // genau das ist der Punkt.
                     'url' => 'http://127.0.0.1:9/praxis/karten',
@@ -362,9 +362,9 @@ class SeedsAutomations
                     'payload' => '{"karte": "{{ payment.id }}", "kunde": "{{ payment.email }}"}',
                     'timeout' => 2,
                 ]),
-                $this->knoten('nie', 'add_log_entry', 'Wird nie erreicht', 780, 0, [
+                $this->knoten('nie', 'add_log_entry', 'Never reached', 780, 0, [
                     'level' => 'info',
-                    'message' => 'Karte {{ payment.id }} übergeben.',
+                    'message' => 'Pass {{ payment.id }} handed over.',
                 ]),
             ],
             [
@@ -597,7 +597,7 @@ class SeedsAutomations
             if ($neu) {
                 app(VersionManager::class)->snapshot(
                     $automation,
-                    $vorlage ? "Aus der Vorlage „{$vorlage}“ installiert" : 'Vom Demo-Seeder angelegt',
+                    $vorlage ? "Installed from the template \"{$vorlage}\"" : 'Created by the demo seeder',
                 );
             }
 

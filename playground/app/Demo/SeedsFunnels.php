@@ -40,24 +40,24 @@ class SeedsFunnels
      */
     protected function chorwerkstatt(): void
     {
-        $funnel = $this->funnel('fruehlingskurs', 'Frühlingskurs', true);
+        $funnel = $this->funnel('fruehlingskurs', 'Spring course', true);
 
         $this->schritte($funnel, [
             // Every telling step points at an entry of the funnel_pages
             // collection: the entry IS the page, with its own text and its
             // own button. That is the pattern the addon exists for — the
             // funnel carries the walk, the entry carries the words.
-            ['entry_1', 'entry', null, 'Willkommen', [
+            ['entry_1', 'entry', null, 'Welcome', [
                 'entry' => 'e71b5ae4-897e-4729-b85e-d9c54a8be4d4',
             ]],
-            ['capture_1', 'capture', 'anmeldung', 'Anmeldung', [
+            ['capture_1', 'capture', 'anmeldung', 'Signup', [
                 'entry' => '6b750ef4-04d3-4306-b681-ff62bf5000f2',
             ]],
-            ['offer_1', 'offer', 'angebot', 'Angebot', [
+            ['offer_1', 'offer', 'angebot', 'Offer', [
                 'template' => 'funnel/chorwerkstatt',
                 'offer' => 'cw-kurs-angebot',
-                'headline' => 'Nur jetzt: der Frühlingskurs',
-                'body' => 'Vier Abende, alle Aufnahmen, unbefristet.',
+                'headline' => 'Only now: the spring course',
+                'body' => 'Four evenings, all recordings, no time limit.',
                 // A window per visitor, so the demo has a running clock in it
                 // whenever somebody opens it.
                 'countdown' => Countdown::ROLLING,
@@ -65,19 +65,19 @@ class SeedsFunnels
                 // And a split test on the same step, because that is the
                 // combination nobody tries until it is live.
                 'split_share' => 50,
-                'variant_headline' => 'Letzte Chance auf den Frühlingskurs',
-                'variant_body' => 'Vier Abende. Danach ist er weg bis zum Herbst.',
+                'variant_headline' => 'Last chance for the spring course',
+                'variant_body' => 'Four evenings. After that it is gone until autumn.',
             ]],
-            ['upsell_1', 'offer', 'dazu', 'Noch etwas dazu', [
+            ['upsell_1', 'offer', 'dazu', 'One more thing', [
                 'template' => 'funnel/chorwerkstatt',
                 'offer' => 'cw-upsell',
-                'headline' => 'Die Aufnahmen aller vier Abende',
-                'body' => 'Einmal zahlen, für immer behalten.',
+                'headline' => 'Recordings of all four evenings',
+                'body' => 'Pay once, keep them forever.',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
+            ['danke_1', 'finish', 'danke', 'Thank you', [
                 'entry' => '3e57b67a-c36e-439c-bec0-8a4e47a5bc20',
             ]],
-            ['auch-gut_1', 'page', 'auch-gut', 'Auch gut', [
+            ['auch-gut_1', 'page', 'auch-gut', 'That is fine too', [
                 'entry' => 'bf38770e-1c78-4ba5-aa41-a4c332e82628',
             ]],
         ]);
@@ -100,23 +100,23 @@ class SeedsFunnels
         // The membership year the pricing page sells, as its own short path.
         // One payment, like every funnel checkout: the membership is priced
         // by choir year, not by month.
-        $funnel = $this->funnel('mitgliedschaft', 'Mitgliedschaft', true);
+        $funnel = $this->funnel('mitgliedschaft', 'Membership', true);
 
         // The telling steps are entries again; only the checkout names the
         // Kasse template; the shipped `statamic-funnels::step` renders naked,
         // without even an html skeleton, and a checkout that looks like a
         // foreign site reads as a foreign site.
         $this->schritte($funnel, [
-            ['entry_1', 'entry', null, 'Mitgliedschaft', [
+            ['entry_1', 'entry', null, 'Membership', [
                 'entry' => 'd28a90c7-64fb-4378-abab-84f06233b60b',
             ]],
-            ['offer_1', 'offer', 'beitreten', 'Beitritt', [
+            ['offer_1', 'offer', 'beitreten', 'Join', [
                 'template' => 'funnel/chorwerkstatt',
                 'offer' => 'cw-mitgliedschaft-angebot',
-                'headline' => 'Mitgliedschaft Chor, ein Jahr',
-                'body' => 'Achtzehnhundert Euro, einmalig für ein Chorjahr.',
+                'headline' => 'Choir membership, one year',
+                'body' => 'Eighteen hundred euros, one payment for one choir year.',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
+            ['danke_1', 'finish', 'danke', 'Thank you', [
                 'entry' => '0a1f7e5e-d86d-4a0f-91ee-9bf68b7af0eb',
             ]],
         ]);
@@ -130,20 +130,20 @@ class SeedsFunnels
     /** A short one with a fixed deadline that is still ahead. */
     protected function halbmond(): void
     {
-        $funnel = $this->funnel('vinyl', 'Die Platte', true);
+        $funnel = $this->funnel('vinyl', 'The record', true);
 
         // Both buy paths of the band wear the band's clothes: dark ground,
         // poster type, the red moon. The telling steps as entries of the
         // band, the checkout as the band's Kasse.
         $this->schritte($funnel, [
-            ['entry_1', 'entry', null, 'Die Platte', [
+            ['entry_1', 'entry', null, 'The record', [
                 'entry' => '03c15d34-d804-42dc-a2fb-3c64fec0942a',
             ]],
-            ['offer_1', 'offer', 'bestellen', 'Bestellen', [
+            ['offer_1', 'offer', 'bestellen', 'Order', [
                 'template' => 'funnel/halbmond',
                 'offer' => 'hm-vinyl-angebot',
-                'headline' => 'Die Platte, signiert',
-                'body' => 'Solange sie da ist.',
+                'headline' => 'The record, signed',
+                'body' => 'While it lasts.',
                 // A deadline everybody shares, still ahead: the plate ships on
                 // 10 March 2027, so pre-orders close while there is still time
                 // to press and number the run. The brand site's only buy
@@ -151,7 +151,7 @@ class SeedsFunnels
                 'countdown' => Countdown::FIXED,
                 'countdown_until' => '2027-01-31 23:59:59',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
+            ['danke_1', 'finish', 'danke', 'Thank you', [
                 'entry' => '6d257f79-c572-4e87-8317-f3ae69a1befa',
             ]],
         ]);
@@ -164,19 +164,19 @@ class SeedsFunnels
         // The fanclub year the fan page sells. One payment: the checkout the
         // funnels have is a one-off checkout, so the site prices the club by
         // year, not by month, and the checkout repeats exactly that.
-        $funnel = $this->funnel('fanclub', 'Fanclub', true);
+        $funnel = $this->funnel('fanclub', 'Fan club', true);
 
         $this->schritte($funnel, [
-            ['entry_1', 'entry', null, 'Fanclub', [
+            ['entry_1', 'entry', null, 'Fan club', [
                 'entry' => 'be842758-5c8a-4f88-83d3-5da83182f55f',
             ]],
-            ['offer_1', 'offer', 'mitmachen', 'Mitmachen', [
+            ['offer_1', 'offer', 'mitmachen', 'Join in', [
                 'template' => 'funnel/halbmond',
                 'offer' => 'hm-fanclub-angebot',
-                'headline' => 'Stufe Vollmond, ein Jahr',
-                'body' => 'Hundertacht Euro für ein Jahr Fanclub.',
+                'headline' => 'Full moon tier, one year',
+                'body' => 'One hundred and eight euros for a year of fan club.',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
+            ['danke_1', 'finish', 'danke', 'Thank you', [
                 'entry' => '87aabd68-b9f1-416c-9a2e-ac211b6ee958',
             ]],
         ]);
@@ -190,18 +190,18 @@ class SeedsFunnels
     /** A draft, so the demo has something to preview before it goes live. */
     protected function lindhorst(): void
     {
-        $funnel = $this->funnel('erstgespraech', 'Erstgespräch', false);
+        $funnel = $this->funnel('erstgespraech', 'Intro call', false);
 
         $this->schritte($funnel, [
-            ['entry_1', 'entry', null, 'Erstgespräch', [
-                'headline' => 'Zwanzig Minuten, unverbindlich',
-                'body' => 'Wir schauen, ob es passt. Mehr nicht.',
+            ['entry_1', 'entry', null, 'Intro call', [
+                'headline' => 'Twenty minutes, no commitment',
+                'body' => 'We see whether it fits. Nothing more.',
             ]],
-            ['capture_1', 'capture', 'termin', 'Termin', [
-                'headline' => 'Wann passt es dir?',
+            ['capture_1', 'capture', 'termin', 'Appointment', [
+                'headline' => 'When suits you?',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
-                'headline' => 'Bis dann.',
+            ['danke_1', 'finish', 'danke', 'Thank you', [
+                'headline' => 'See you then.',
                 'redirect' => 'https://lindhorst.beispiel/danke',
             ]],
         ]);
@@ -215,22 +215,22 @@ class SeedsFunnels
         ]);
 
         // The five-session card the pricing page sells, live.
-        $funnel = $this->funnel('fuenferkarte', 'Fünferkarte', true);
+        $funnel = $this->funnel('fuenferkarte', 'Five-session pass', true);
 
         // The practice's card, in the practice's clothes: one column, plenty
         // of air, sage buttons. The telling step as an entry, the checkout as
         // the practice's Kasse.
         $this->schritte($funnel, [
-            ['entry_1', 'entry', null, 'Fünferkarte', [
+            ['entry_1', 'entry', null, 'Five-session pass', [
                 'entry' => '77077ebf-2bf8-4db7-a36d-e2425f39d00e',
             ]],
-            ['offer_1', 'offer', 'kaufen', 'Kaufen', [
+            ['offer_1', 'offer', 'kaufen', 'Buy', [
                 'template' => 'funnel/lindhorst',
                 'offer' => 'lh-karte-angebot',
-                'headline' => 'Die Fünferkarte',
-                'body' => 'Siebenhundert Euro, fünf Sitzungen.',
+                'headline' => 'The five-session pass',
+                'body' => 'Seven hundred euros, five sessions.',
             ]],
-            ['danke_1', 'finish', 'danke', 'Danke', [
+            ['danke_1', 'finish', 'danke', 'Thank you', [
                 'entry' => '0fcb7d59-4e00-42cb-b529-519b97c3570b',
             ]],
         ]);
@@ -250,23 +250,23 @@ class SeedsFunnels
      */
     protected function kaputt(): void
     {
-        $funnel = $this->funnel('sackgassen', 'Sackgassen und Schleifen', false);
+        $funnel = $this->funnel('sackgassen', 'Dead ends and loops', false);
 
         $this->schritte($funnel, [
             ['entry_1', 'entry', null, 'Start', ['headline' => 'Start']],
             // Leads nowhere: the branch that simply stops.
-            ['sackgasse_1', 'page', 'sackgasse', 'Sackgasse', ['headline' => 'Hier hört es auf']],
+            ['sackgasse_1', 'page', 'sackgasse', 'Dead end', ['headline' => 'This is where it stops']],
             // Nothing leads here: the orphan the preview exists to reveal.
-            ['waise_1', 'page', 'waise', 'Waise', ['headline' => 'Wie kommt man hierher?']],
+            ['waise_1', 'page', 'waise', 'Orphan', ['headline' => 'How do you get here?']],
             // Points back at itself, twice over.
-            ['schleife_a', 'page', 'schleife-a', 'Schleife A', ['headline' => 'A']],
-            ['schleife_b', 'page', 'schleife-b', 'Schleife B', ['headline' => 'B']],
+            ['schleife_a', 'page', 'schleife-a', 'Loop A', ['headline' => 'A']],
+            ['schleife_b', 'page', 'schleife-b', 'Loop B', ['headline' => 'B']],
             // Switched off, and in the middle of the path.
-            ['aus_1', 'page', 'abgeschaltet', 'Abgeschaltet', ['headline' => 'Aus']],
+            ['aus_1', 'page', 'abgeschaltet', 'Switched off', ['headline' => 'Off']],
             // An offer that cannot be sold.
-            ['leer_1', 'offer', 'ins-leere', 'Zeigt ins Leere', ['offer' => 'zeigt-ins-leere']],
+            ['leer_1', 'offer', 'ins-leere', 'Points at nothing', ['offer' => 'zeigt-ins-leere']],
             // A step whose slug looks like one of this addon's own paths.
-            ['_preview_1', 'page', '_preview', 'Heißt wie ein Pfad', ['headline' => 'Slug wie ein Addon-Pfad']],
+            ['_preview_1', 'page', '_preview', 'Named like a path', ['headline' => 'Slug like an addon path']],
             // A label longer than any column budgeted for.
             ['lang_1', 'page', 'lang', DemoData::tooLong(220), ['headline' => DemoData::tooLong(220)]],
         ]);

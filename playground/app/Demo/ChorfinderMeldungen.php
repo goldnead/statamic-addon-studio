@@ -32,28 +32,28 @@ class ChorfinderMeldungen
     public static function typenRegistrieren(): void
     {
         Notifications::registerType('claim.decided', function ($type) {
-            $type->label('Entscheidung über einen Anspruch')
+            $type->label('Decision on a claim')
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Über deinen Anspruch wurde entschieden.',
+                    'message' => $item->message ?? 'A decision was made on your claim.',
                     'link' => $item->link ?? '/chorfinder/verzeichnis',
                 ]);
         });
 
         Notifications::registerType('message.received', function ($type) {
-            $type->label('Neue Nachricht')
+            $type->label('New message')
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Du hast eine neue Nachricht.',
+                    'message' => $item->message ?? 'You have a new message.',
                     'link' => $item->link ?? '/chorfinder/nachrichten',
                 ]);
         });
 
         Notifications::registerType('community.comment', function ($type) {
-            $type->label('Neuer Kommentar')
+            $type->label('New comment')
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Jemand hat deinen Beitrag kommentiert.',
+                    'message' => $item->message ?? 'Someone commented on your post.',
                     'link' => $item->link ?? '/chorfinder/community',
                 ]);
         });
@@ -83,13 +83,13 @@ class ChorfinderMeldungen
             return;
         }
 
-        $chor = Entry::find($claim->resource_key)?->get('title') ?? 'das Profil';
+        $chor = Entry::find($claim->resource_key)?->get('title') ?? 'the profile';
         $ja = $claim->status === TeamClaim::APPROVED;
 
         Notifications::notifyDeferred($antragsteller, 'claim.decided', [
             'message' => $ja
-                ? "Dein Anspruch auf „{$chor}“ wurde angenommen. Das Profil gehört jetzt deinem Team."
-                : "Dein Anspruch auf „{$chor}“ wurde abgelehnt.",
+                ? "Your claim on “{$chor}” was approved. The profile now belongs to your team."
+                : "Your claim on “{$chor}” was rejected.",
             'link' => '/chorfinder/verzeichnis/'.$claim->resource_key,
             'dedupe_key' => 'claim:'.$claim->id.':'.$claim->status,
         ]);
@@ -124,7 +124,7 @@ class ChorfinderMeldungen
             $absender = $konversation->displayName($nachricht->sender_user_id, $nutzer);
 
             Notifications::notifyDeferred($nutzer, 'message.received', [
-                'message' => "Neue Nachricht von {$absender}.",
+                'message' => "New message from {$absender}.",
                 'link' => '/chorfinder/nachrichten/'.$konversation->id,
                 'dedupe_key' => 'message:'.$nachricht->id,
             ]);
@@ -146,11 +146,11 @@ class ChorfinderMeldungen
             return;
         }
 
-        $wer = Users::name($kommentar->author_user_id) ?? 'Jemand';
-        $titel = $beitrag->title !== '' ? $beitrag->title : 'deinen Beitrag';
+        $wer = Users::name($kommentar->author_user_id) ?? 'Someone';
+        $titel = $beitrag->title !== '' ? '“'.$beitrag->title.'”' : 'your post';
 
         Notifications::notifyDeferred($autor, 'community.comment', [
-            'message' => "{$wer} hat „{$titel}“ kommentiert.",
+            'message' => "{$wer} commented on {$titel}.",
             'link' => '/chorfinder/community/beitrag/'.$beitrag->id,
             'dedupe_key' => 'comment:'.$kommentar->id,
         ]);

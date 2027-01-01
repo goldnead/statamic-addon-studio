@@ -38,14 +38,14 @@ class SeedsInvoiceExports
         // Satz bp, Netto, Steuer, Mechanismus, Leistungsort, Produkt, Name
         $this->beleg($marke, 'NL2026-08-901', '2026-08-04 10:00', [
             [1900, 20924, 3976, 'standard', 'DE'],
-            [700, 1402, 98, 'standard', 'DE', 'noten', 'Notenpaket'],
+            [700, 1402, 98, 'standard', 'DE', 'noten', 'Sheet music pack'],
         ]);
         $this->beleg($marke, 'NL2026-08-902', '2026-08-11 14:30', [[2000, 20750, 4150, 'standard', 'AT']], [
-            'buyer_country' => 'AT', 'buyer_name' => 'Grete Huber', 'tax_reason' => 'Umsatzsteuer 20 % (Leistungsort AT).',
+            'buyer_country' => 'AT', 'buyer_name' => 'Grete Huber', 'tax_reason' => 'VAT 20% (place of supply AT).',
         ]);
         $this->beleg($marke, 'NL2026-08-903', '2026-08-19 09:15', [[0, 49900, 0, 'reverse_charge', 'FR']], [
             'buyer_country' => 'FR', 'buyer_name' => 'Chœur de Lyon SARL', 'buyer_vat_id' => 'FR12345678901',
-            'tax_zone' => 'eu-b2b', 'tax_reason' => 'Steuerschuldnerschaft des Leistungsempfängers.',
+            'tax_zone' => 'eu-b2b', 'tax_reason' => 'Reverse charge: the recipient accounts for the VAT.',
         ]);
         $this->beleg($marke, 'NL2026-08-904', '2026-08-27 16:45', [[1900, 20924, 3976, 'standard', 'DE']], [
             'kind' => 'credit_note',
@@ -53,7 +53,7 @@ class SeedsInvoiceExports
             'meta' => ['reverses_number' => 'NL2026-08-901'],
         ]);
         $this->beleg($marke, 'NL2026-08-905', '2026-08-25 11:00', [[2550, 1514, 386, 'standard', 'FI']], [
-            'buyer_country' => 'FI', 'buyer_name' => 'Aino Virtanen', 'tax_reason' => 'Umsatzsteuer 25,5 % (Leistungsort FI).',
+            'buyer_country' => 'FI', 'buyer_name' => 'Aino Virtanen', 'tax_reason' => 'VAT 25.5% (place of supply FI).',
         ]);
 
         return [
@@ -86,7 +86,7 @@ class SeedsInvoiceExports
             'net_cent' => $netto,
             'tax_cent' => $steuer,
             'gross_cent' => $netto + $steuer,
-            'tax_reason' => 'Umsatzsteuer 19 %.',
+            'tax_reason' => 'VAT 19%.',
             'seller' => ['name' => 'Chorwerkstatt Nord'],
         ], $werte));
 
@@ -94,7 +94,7 @@ class SeedsInvoiceExports
             foreach ($zeilen as $z) {
                 $rechnung->items()->create([
                     'product' => $z[5] ?? 'kurs',
-                    'name' => $z[6] ?? 'Chorleitungskurs',
+                    'name' => $z[6] ?? 'Choir directing course',
                     'quantity' => 1,
                     'unit_net_cent' => $z[1],
                     'net_cent' => $z[1],

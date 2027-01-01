@@ -45,7 +45,7 @@ class SeedsSuiteKasse
         $this->angebote($marke);
 
         Coupon::updateOrCreate(['code' => 'SUITE10'], [
-            'name' => 'Suite-Probe', 'percent' => 10, 'active' => true, 'funnel_wide' => true,
+            'name' => 'Suite test', 'percent' => 10, 'active' => true, 'funnel_wide' => true,
         ]);
 
         $funnel = $this->funnel();
@@ -63,27 +63,27 @@ class SeedsSuiteKasse
             'slot' => Offer::SLOT_BUMP, 'active' => true, 'amount_cent' => $cent,
         ]);
 
-        $bump('sk-noten', 'Notenpaket als PDF', 'Notenpaket als PDF dazu', 900);
-        $bump('sk-aufnahme', 'Übe-Aufnahmen je Stimme', 'Übe-Aufnahmen für jede Stimme im Team', 1900);
+        $bump('sk-noten', 'Sheet music pack as PDF', 'Add the sheet music pack as PDF', 900);
+        $bump('sk-aufnahme', 'Practice recordings per voice', 'Practice recordings for every voice in the team', 1900);
 
         Offer::query()->withoutGlobalScopes()->updateOrCreate(['handle' => 'sk-workshop'], [
-            'brand_id' => $marke, 'name' => 'Stimmbildung im Chor, Workshop', 'headline' => 'Workshop: Stimmbildung im Chor',
+            'brand_id' => $marke, 'name' => 'Voice training in the choir, workshop', 'headline' => 'Workshop: voice training in the choir',
             'product' => 'cw-workshop', 'slot' => Offer::SLOT_STANDALONE, 'active' => true, 'amount_cent' => 4900,
             'bumps' => ['sk-noten', 'sk-aufnahme'],
             'pricing_options' => [
-                ['key' => 'einzeln', 'label' => 'Für mich allein', 'amount_cent' => 4900],
-                ['key' => 'team', 'label' => 'Für die Stimmgruppe', 'amount_cent' => 14900],
+                ['key' => 'einzeln', 'label' => 'Just for me', 'amount_cent' => 4900],
+                ['key' => 'team', 'label' => 'For the whole section', 'amount_cent' => 14900],
             ],
             'country_mode' => 'only', 'countries' => ['DE', 'AT', 'CH'],
         ]);
 
         Offer::query()->withoutGlobalScopes()->updateOrCreate(['handle' => 'sk-spende'], [
-            'brand_id' => $marke, 'name' => 'Aufzeichnung zum Selbstkostenpreis', 'headline' => 'Die Aufzeichnung, zu deinem Preis',
+            'brand_id' => $marke, 'name' => 'Recording at cost price', 'headline' => 'The recording, at your price',
             'product' => 'cw-workshop', 'slot' => Offer::SLOT_STANDALONE, 'active' => true, 'amount_cent' => null,
             'price_mode' => 'pwyw', 'pwyw_min_cent' => 1000, 'pwyw_suggested_cent' => 2500, 'pwyw_max_cent' => 20000,
             'pwyw_thanks' => [
-                ['from_cent' => 0, 'text' => 'Danke, dass du dabei bist.'],
-                ['from_cent' => 5000, 'text' => 'Danke, du trägst die Aufzeichnung für andere mit.'],
+                ['from_cent' => 0, 'text' => 'Thanks for being part of it.'],
+                ['from_cent' => 5000, 'text' => 'Thanks, you help carry the recording for others.'],
             ],
         ]);
     }
@@ -91,7 +91,7 @@ class SeedsSuiteKasse
     protected function funnel(): Funnel
     {
         $funnel = Funnel::updateOrCreate(['handle' => 'suite-kasse'], [
-            'title' => 'Suite: Kasse mit Regeln',
+            'title' => 'Suite: checkout with rules',
             'published' => true,
             'meta' => ['settings' => [
                 'in_app_enabled' => true,
@@ -99,8 +99,8 @@ class SeedsSuiteKasse
                 // einer eigenen Seite aus einbetten will, traegt deren Herkunft
                 // im CP unter den Funnel-Einstellungen nach (DEMO.md).
                 'embed_domains' => [self::DEMO_ORIGIN],
-                'tracking_head' => "<script>console.log('kopf-code');</script>",
-                'tracking_thanks' => "<script>console.log('kauf', '{amount}', '{currency}', '{order_id}');</script>",
+                'tracking_head' => "<script>console.log('head-code');</script>",
+                'tracking_thanks' => "<script>console.log('purchase', '{amount}', '{currency}', '{order_id}');</script>",
                 // Platzhalter, kein echtes Pixel. Ohne Einwilligung in den
                 // Dienst `meta_pixel` laedt ohnehin nichts.
                 'meta_pixel_id' => '123456789012345',
@@ -111,20 +111,20 @@ class SeedsSuiteKasse
         $funnel->edges()->delete();
 
         $funnel->steps()->createMany([
-            ['node_key' => 'entry_1', 'type' => 'entry', 'label' => 'Start', 'config' => ['headline' => 'Stimmbildung im Chor', 'body' => 'Ein Workshop für Chorsänger:innen.']],
-            ['node_key' => 'capture_1', 'type' => 'capture', 'label' => 'Anmeldung', 'slug' => 'anmeldung', 'config' => ['headline' => 'Wohin dürfen wir schreiben?']],
-            ['node_key' => 'kasse_1', 'type' => 'offer', 'label' => 'Kasse', 'slug' => 'kasse', 'config' => [
-                'offer' => 'sk-workshop', 'headline' => 'Fassung A: Workshop buchen',
-                'split_share' => '50', 'variant_headline' => 'Fassung B: Deine Stimme im Chor',
+            ['node_key' => 'entry_1', 'type' => 'entry', 'label' => 'Start', 'config' => ['headline' => 'Voice training in the choir', 'body' => 'A workshop for choir singers.']],
+            ['node_key' => 'capture_1', 'type' => 'capture', 'label' => 'Signup', 'slug' => 'anmeldung', 'config' => ['headline' => 'Where may we write to you?']],
+            ['node_key' => 'kasse_1', 'type' => 'offer', 'label' => 'Checkout', 'slug' => 'kasse', 'config' => [
+                'offer' => 'sk-workshop', 'headline' => 'Version A: book the workshop',
+                'split_share' => '50', 'variant_headline' => 'Version B: your voice in the choir',
                 'split_goal' => 'purchase', 'split_auto' => true, 'split_min_visits' => '40',
                 'bump_rules' => [
                     'sk-aufnahme' => ['options' => ['team'], 'preselected' => true, 'returning' => 'show', 'requires' => null],
                     'sk-noten' => ['options' => [], 'requires' => null, 'preselected' => false, 'returning' => 'hide'],
                 ],
-                'tracking_purchase' => "<script>console.log('workshop gekauft', '{order_id}');</script>",
+                'tracking_purchase' => "<script>console.log('workshop bought', '{order_id}');</script>",
             ]],
-            ['node_key' => 'spende_1', 'type' => 'offer', 'label' => 'Aufzeichnung', 'slug' => 'aufzeichnung', 'config' => ['offer' => 'sk-spende']],
-            ['node_key' => 'danke_1', 'type' => 'finish', 'label' => 'Danke', 'slug' => 'danke', 'config' => ['headline' => 'Danke!']],
+            ['node_key' => 'spende_1', 'type' => 'offer', 'label' => 'Recording', 'slug' => 'aufzeichnung', 'config' => ['offer' => 'sk-spende']],
+            ['node_key' => 'danke_1', 'type' => 'finish', 'label' => 'Thank you', 'slug' => 'danke', 'config' => ['headline' => 'Thank you!']],
         ]);
 
         $funnel->edges()->createMany([
@@ -188,7 +188,7 @@ class SeedsSuiteKasse
     protected function beispielseite(): void
     {
         DemoSeiten::seite('einbetten-beispiel', [
-            'title' => 'Kasse einbetten',
+            'title' => 'Embed the checkout',
             'template' => 'einbetten_beispiel',
         ]);
     }

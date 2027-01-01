@@ -190,17 +190,17 @@ class SeedsWebhooks
     {
         $this->fuerMarke('nordlicht', function () {
             $this->vorlage([
-                'name' => 'Studio-Brücke — JSON',
+                'name' => 'Studio bridge (JSON)',
                 'handle' => 'studio-bruecke-json',
                 'type' => Template::TYPE_OUTBOUND_BODY,
                 // Kein `description`: die Tabelle hat keine solche Spalte, und
                 // das Modell ist `$guarded = []` — ein Schlüssel zu viel ist
                 // hier kein ignoriertes Feld, sondern ein SQL-Fehler.
-                'meta' => ['zweck' => 'Rumpf der Brücke von Nordlicht zu Halbmond.'],
+                'meta' => ['zweck' => 'Body of the bridge from Nordlicht to Halbmond.'],
                 'body' => json_encode([
                     'quelle' => 'nordlicht',
                     'anlass' => '{{ system:trigger }}',
-                    'titel' => '{{ entry:title|default(\'ohne Titel\') }}',
+                    'titel' => '{{ entry:title|default(\'untitled\') }}',
                     'eintrag' => '{{ entry:id }}',
                     'site' => '{{ site:handle }}',
                     'gesendet' => '{{ system:timestamp_iso }}',
@@ -224,9 +224,9 @@ class SeedsWebhooks
             // Offen, aber gedrosselt: drei Anfragen pro Minute. Der Eingang,
             // an dem die 429 zu sehen ist.
             $this->eingang([
-                'name' => 'Studio-Eingang',
+                'name' => 'Studio inbound',
                 'handle' => 'studio-eingang',
-                'description' => 'Offener Sammelpunkt der Agentur. Ohne Prüfung, dafür scharf gedrosselt.',
+                'description' => 'The agency\'s open collection point. No verification, but tightly rate limited.',
                 'auth_type' => 'none',
                 'auth_config' => [],
                 'rate_limit_config' => ['per_minute' => 3],
@@ -238,9 +238,9 @@ class SeedsWebhooks
             // Signatur plus Wiederholungsschutz: derselbe Rumpf zweimal
             // bekommt eine 409, eine falsche Signatur eine 401.
             $this->eingang([
-                'name' => 'Signatur-Eingang',
+                'name' => 'Signature inbound',
                 'handle' => 'signatur-eingang',
-                'description' => 'HMAC SHA256. Das Verfahren, das man wollen sollte.',
+                'description' => 'HMAC SHA256. The method you should want.',
                 'auth_type' => 'hmac',
                 'auth_config' => [
                     'secret' => self::HMAC_GEHEIMNIS,
@@ -261,9 +261,9 @@ class SeedsWebhooks
         // brav, und genau das muss die URL tragen.
         $this->fuerMarke('sonderzeichen', function () {
             $this->eingang([
-                'name' => 'Hausnetz-Eingang',
+                'name' => 'Local network inbound',
                 'handle' => 'hausnetz-eingang',
-                'description' => 'Nur aus dem eigenen Netz. Das schwächste der sechs Verfahren, und deshalb hier mit nichts dahinter.',
+                'description' => 'Only from your own network. The weakest of the six methods, so nothing sits behind it here.',
                 'auth_type' => 'ip_allowlist',
                 'auth_config' => ['ips' => ['127.0.0.1', '10.0.0.0/8', '::1']],
                 'replay_protection_enabled' => false,
@@ -273,9 +273,9 @@ class SeedsWebhooks
 
         $this->fuerMarke('halbmond', function () {
             $this->eingang([
-                'name' => 'Crew-Eingang',
+                'name' => 'Crew inbound',
                 'handle' => 'crew-eingang',
-                'description' => 'Fester Kopfzeilen-Schlüssel. Was die meisten SaaS-Anbieter anbieten.',
+                'description' => 'Fixed header key. What most SaaS providers offer.',
                 'auth_type' => 'static_header',
                 'auth_config' => ['header' => 'X-Studio-Schluessel', 'value' => self::SCHLUESSEL_CREW],
                 'replay_protection_enabled' => true,
@@ -285,17 +285,17 @@ class SeedsWebhooks
 
         $this->fuerMarke('chorwerkstatt', function () {
             $this->eingang([
-                'name' => 'Probe-Eingang',
+                'name' => 'Rehearsal inbound',
                 'handle' => 'probe-eingang',
-                'description' => 'Bearer-Token, mit Feldzuordnung: fehlt die Adresse, ist es eine 422 und keine halbe Zeile.',
+                'description' => 'Bearer token with field mapping: if the address is missing, it is a 422 and not half a row.',
                 'auth_type' => 'bearer',
                 'auth_config' => ['token' => self::TOKEN_PROBE],
                 'replay_protection_enabled' => false,
                 'action_type' => 'audit_log',
                 'mapping_config' => [
                     'email' => ['path' => 'teilnehmer.mail', 'required' => true, 'type' => 'string'],
-                    'name' => ['path' => 'teilnehmer.name', 'default' => 'ohne Namen'],
-                    'stimmlage' => ['path' => 'teilnehmer.stimme', 'default' => 'unbekannt'],
+                    'name' => ['path' => 'teilnehmer.name', 'default' => 'no name'],
+                    'stimmlage' => ['path' => 'teilnehmer.stimme', 'default' => 'unknown'],
                 ],
             ]);
         });
@@ -307,9 +307,9 @@ class SeedsWebhooks
             // auf 403 gesetzt hat, ist das die Antwort. Ohne diese Zeile kennt
             // die ganze Kette keine einzige 403.
             $this->eingang([
-                'name' => 'Praxis-Eingang',
+                'name' => 'Practice inbound',
                 'handle' => 'praxis-eingang',
-                'description' => 'Basic-Auth. Schreibt in eine Sammlung, die es nicht gibt — absichtlich.',
+                'description' => 'Basic auth. Writes into a collection that does not exist, on purpose.',
                 'auth_type' => 'basic',
                 'auth_config' => ['username' => 'praxis', 'password' => 'lindhorst-2027'],
                 'replay_protection_enabled' => false,
@@ -332,20 +332,20 @@ class SeedsWebhooks
     {
         $this->fuerMarke('nordlicht', function () {
             $this->preset('slack', [
-                'name' => 'Nordlicht in Slack',
+                'name' => 'Nordlicht to Slack',
                 'handle' => 'nordlicht-slack',
                 'trigger_type' => 'entry.published',
                 'webhook_url' => 'https://hooks.slack.example/services/T0NORD/B0LICHT/'.str_repeat('x', 24),
-                'message' => 'Neu veröffentlicht: {{ entry:title }} ({{ site:handle }})',
+                'message' => 'Newly published: {{ entry:title }} ({{ site:handle }})',
             ]);
 
             // Die Brücke: der eigene Ausgang klopft am eigenen Eingang der
             // Marke Halbmond an. Beide Richtungen des Addons in einer Zeile,
             // und der einzige Ausgang im Demo, der wirklich eine 200 sieht.
             $this->ausgang([
-                'name' => 'Brücke zu Halbmond',
+                'name' => 'Bridge to Halbmond',
                 'handle' => 'marken-bruecke',
-                'description' => 'Nordlicht meldet Halbmond, was veröffentlicht wurde — über den eigenen Eingang.',
+                'description' => 'Nordlicht tells Halbmond what was published, through its own inbound endpoint.',
                 'enabled' => true,
                 'trigger_type' => 'entry.published',
                 'url' => rtrim((string) config('app.url'), '/').'/webhooks/inbound/halbmond/crew-eingang',
@@ -366,9 +366,9 @@ class SeedsWebhooks
             // 401 steht nicht in `retry_on_status`, und eine Signatur wird
             // beim zweiten Versuch nicht richtiger.
             $this->ausgang([
-                'name' => 'Falsch signiert',
+                'name' => 'Wrongly signed',
                 'handle' => 'falsch-signiert',
-                'description' => 'Signiert mit einem Geheimnis, das der Eingang nicht kennt.',
+                'description' => 'Signed with a secret the inbound endpoint does not know.',
                 'enabled' => true,
                 'trigger_type' => 'entry.published',
                 'url' => rtrim((string) config('app.url'), '/').'/webhooks/inbound/nordlicht/signatur-eingang',
@@ -384,7 +384,7 @@ class SeedsWebhooks
 
         $this->fuerMarke('halbmond', function () {
             $this->preset('generic_json', [
-                'name' => 'Halbmond an das Presseblatt',
+                'name' => 'Halbmond to the press sheet',
                 'handle' => 'halbmond-json',
                 'trigger_type' => 'entry.published',
                 'url' => 'https://presse.halbmond.beispiel/eingang',
@@ -394,9 +394,9 @@ class SeedsWebhooks
 
         $this->fuerMarke('lindhorst', function () {
             $this->ausgang([
-                'name' => 'Praxissoftware (tot)',
+                'name' => 'Practice software (dead)',
                 'handle' => 'praxis-tot',
-                'description' => 'Port 9. Hier lauscht nichts, und genau darum geht es.',
+                'description' => 'Port 9. Nothing listens here, and that is the point.',
                 'enabled' => true,
                 'trigger_type' => 'entry.published',
                 'url' => self::TOTER_EMPFAENGER,
@@ -437,7 +437,7 @@ class SeedsWebhooks
             $regel = app(RuleRepositoryInterface::class)->findByHandle('lange-titel-melden');
 
             $daten = [
-                'name' => 'Lange Titel melden',
+                'name' => 'Report long titles',
                 'handle' => 'lange-titel-melden',
                 // Auch hier keine Beschreibung: `webhook_rules` hat die Spalte
                 // nicht.
@@ -455,7 +455,7 @@ class SeedsWebhooks
                     ['handle' => 'write_log_note', 'config' => [
                         'level' => 'warning',
                         'type' => 'langer_titel',
-                        'message' => 'Ein Titel überschreitet die Spaltenbreite, die dafür vorgesehen war.',
+                        'message' => 'A title exceeds the column width meant for it.',
                     ]],
                 ],
                 'stop_on_failure' => false,
@@ -543,18 +543,18 @@ class SeedsWebhooks
         // 3) Bearer: richtig, ohne Token, und mit einer Ladung, der das
         //    Pflichtfeld der Zuordnung fehlt.
         $this->klopfen('chorwerkstatt', 'probe-eingang', $rumpf([
-            'teilnehmer' => ['mail' => DemoData::AWKWARD_EMAILS[1], 'name' => DemoData::AWKWARD_NAMES[2], 'stimme' => 'Alt'],
+            'teilnehmer' => ['mail' => DemoData::AWKWARD_EMAILS[1], 'name' => DemoData::AWKWARD_NAMES[2], 'stimme' => 'Alto'],
         ]), ['Authorization' => 'Bearer '.self::TOKEN_PROBE]);
 
-        $this->klopfen('chorwerkstatt', 'probe-eingang', $rumpf(['teilnehmer' => ['name' => 'ohne Adresse']]));
+        $this->klopfen('chorwerkstatt', 'probe-eingang', $rumpf(['teilnehmer' => ['name' => 'no address']]));
 
-        $this->klopfen('chorwerkstatt', 'probe-eingang', $rumpf(['teilnehmer' => ['name' => 'ohne Adresse']]), [
+        $this->klopfen('chorwerkstatt', 'probe-eingang', $rumpf(['teilnehmer' => ['name' => 'no address']]), [
             'Authorization' => 'Bearer '.self::TOKEN_PROBE,
         ]);
 
         // 4) Basic: kommt durch, und scheitert danach an der Sammlung, die es
         //    nicht gibt — Antwort 403, weil dieser Eingang das so gesetzt hat.
-        $this->klopfen('lindhorst', 'praxis-eingang', $rumpf(['slug' => 'termin-2027-01-31', 'titel' => 'Erstgespräch']), [], [
+        $this->klopfen('lindhorst', 'praxis-eingang', $rumpf(['slug' => 'termin-2027-01-31', 'titel' => 'Intro call']), [], [
             'PHP_AUTH_USER' => 'praxis',
             'PHP_AUTH_PW' => 'lindhorst-2027',
         ]);
@@ -735,9 +735,9 @@ class SeedsWebhooks
             sourceReference: $referenz,
             payload: [
                 'id' => $referenz,
-                'title' => 'Nordlicht-Notiz: '.DemoData::AWKWARD_NAMES[1],
+                'title' => 'Nordlicht note: '.DemoData::AWKWARD_NAMES[1],
                 'collection' => 'posts',
-                'data' => ['title' => 'Nordlicht-Notiz: '.DemoData::AWKWARD_NAMES[1]],
+                'data' => ['title' => 'Nordlicht note: '.DemoData::AWKWARD_NAMES[1]],
             ],
             site: 'default',
             eventAt: new \DateTimeImmutable,

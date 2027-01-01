@@ -81,7 +81,7 @@ class DemoData
     /** A string that is longer than most `varchar(191)` columns. */
     public static function tooLong(int $length = 260): string
     {
-        $satz = 'Ein Titel, der viel zu lang ist und deshalb genau das findet, was eine Spaltenbreite verschweigt. ';
+        $satz = 'A title that is far too long and therefore finds exactly what a column width keeps quiet about. ';
 
         return mb_substr(str_repeat($satz, 10), 0, $length);
     }

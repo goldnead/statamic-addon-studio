@@ -49,13 +49,13 @@ class SeedsChorfinder
      * @var array<string, array<string, mixed>>
      */
     public const LEUTE = [
-        'bea' => ['name' => 'Bea Lorenz', 'anmelden' => true, 'rolle' => 'Sängerin, sucht einen Alt-Platz'],
-        'tom' => ['name' => 'Tom Wiegand', 'anmelden' => true, 'rolle' => 'Leitet den Kammerchor Alsterhain'],
-        'lena' => ['name' => 'Lena Voss', 'anmelden' => true, 'rolle' => 'Leitet den Elbtöne Gospelchor'],
-        'moderation' => ['name' => 'Moderation Chorfinder', 'anmelden' => true, 'rolle' => 'Entscheidet Ansprüche, moderiert', 'cprolle' => 'chorfinder_moderation'],
-        'mia' => ['name' => 'Mia Sander', 'anmelden' => false, 'rolle' => 'Alt im Kammerchor Alsterhain'],
-        'felix' => ['name' => 'Felix Brandt', 'anmelden' => false, 'rolle' => 'Tenor, immer auf Suche'],
-        'jo' => ['name' => 'Jo Kessler', 'anmelden' => false, 'rolle' => 'Bass, will einen Männerchor übernehmen'],
+        'bea' => ['name' => 'Bea Lorenz', 'anmelden' => true, 'rolle' => 'Singer, looking for an alto place'],
+        'tom' => ['name' => 'Tom Wiegand', 'anmelden' => true, 'rolle' => 'Directs Kammerchor Alsterhain'],
+        'lena' => ['name' => 'Lena Voss', 'anmelden' => true, 'rolle' => 'Directs Elbtöne Gospelchor'],
+        'moderation' => ['name' => 'Moderation Chorfinder', 'anmelden' => true, 'rolle' => 'Decides claims, moderates', 'cprolle' => 'chorfinder_moderation'],
+        'mia' => ['name' => 'Mia Sander', 'anmelden' => false, 'rolle' => 'Alto in Kammerchor Alsterhain'],
+        'felix' => ['name' => 'Felix Brandt', 'anmelden' => false, 'rolle' => 'Tenor, always looking'],
+        'jo' => ['name' => 'Jo Kessler', 'anmelden' => false, 'rolle' => "Bass, wants to take over a men's choir"],
     ];
 
     /**
@@ -66,22 +66,22 @@ class SeedsChorfinder
      * @var list<array<string, mixed>>
      */
     public const CHOERE = [
-        ['kammerchor-alsterhain', 'Kammerchor Alsterhain', 'Hamburg', 53.5511, 9.9937, 'kammer', 'erwachsene', 'Mittwochs 19:30 Uhr, Gemeindesaal Eppendorf', 'Anspruchsvolle A-cappella-Literatur von der Renaissance bis zu Neuer Musik. Wir singen zwei Projekte im Jahr und suchen für das nächste Tenöre.'],
-        ['elbtoene-gospelchor', 'Elbtöne Gospelchor', 'Dresden', 51.0504, 13.7373, 'gospel', 'alle', 'Donnerstags 19:00 Uhr, Kulturhaus Neustadt', 'Gospel, Spirituals und ein bisschen Soul. Ohne Vorsingen, ohne Notenkenntnisse. Wer atmen kann, darf mitsingen.'],
-        ['jugendchor-nordwind', 'Jugendchor Nordwind', 'Lübeck', 53.8655, 10.6866, 'jugend', 'jugend', 'Montags 17:00 Uhr, Musikschule', 'Für Stimmen von 13 bis 19. Popsongs im Satz, ein Musical pro Jahr und Stimmbildung in kleinen Gruppen.'],
-        ['pfeffersack-chor', 'Gemischter Chor Pfeffersack', 'Bremen', 53.0793, 8.8017, 'gemischt', 'erwachsene', 'Dienstags 20:00 Uhr, Schnoor', 'Ein Chor, der sich nicht zu ernst nimmt. Von Volkslied bis Popsatz, jedes Frühjahr ein Konzert im Hof.'],
-        ['spreewind-chorgemeinschaft', 'Chorgemeinschaft Spreewind', 'Berlin', 52.5200, 13.4050, 'gemischt', 'alle', 'Freitags 18:30 Uhr, Treptow', 'Vierstimmig gemischt, vom Anfänger bis zur Chorleiterin. Wir proben im Wechsel mit einer Stimmbildungs-Viertelstunde.'],
-        ['pleissenklang', 'Vokalensemble Pleißeklang', 'Leipzig', 51.3397, 12.3731, 'kammer', 'erwachsene', 'Montags 19:30 Uhr, Leipzig-Plagwitz', 'Vierzehn Stimmen, kein Dirigat, viel Hören. Wir erarbeiten Programme in Klausurwochenenden.'],
-        ['rheinische-singbrueder', 'Rheinische Singbrüder', 'Köln', 50.9375, 6.9603, 'maenner', 'erwachsene', 'Mittwochs 20:00 Uhr, Südstadt', 'Männerchor mit Humor und Anspruch. Karneval überlassen wir anderen, wir singen Balladen und Shanties.'],
-        ['kupfergasse-jazzchor', 'Jazzchor Kupfergasse', 'Düsseldorf', 51.2277, 6.7735, 'gospel', 'erwachsene', 'Dienstags 19:30 Uhr, Altstadt', 'Jazz-Arrangements für 16 Stimmen. Vorsingen mit Absprache, Hörproben auf Anfrage.'],
-        ['herbstlaub-seniorenchor', 'Seniorenchor Herbstlaub', 'Hannover', 52.3759, 9.7320, 'gemischt', 'senioren', 'Donnerstags 15:00 Uhr, Nordstadt', 'Singen am Nachmittag, mit Kaffee. Alte Schlager, neue Kanons, nach der Probe Zeit für einen Plausch.'],
-        ['sonnenwirbel-mainufer', 'Mainuferchor Sonnenwirbel', 'Frankfurt', 50.1109, 8.6821, 'gemischt', 'alle', 'Mittwochs 19:00 Uhr, Sachsenhausen', 'Offener Projektchor mit fester Probe. Wir singen Popchor-Literatur und Filmmusik.'],
-        ['neckarlicht-kammerchor', 'Kammerchor Neckarlicht', 'Stuttgart', 48.7758, 9.1829, 'kammer', 'erwachsene', 'Donnerstags 20:00 Uhr, Gaisburg', 'Geistliche Chormusik, Motetten, Passionen. Proben mit Stimmbildung, Auftritte zu Advent und Ostern.'],
-        ['isarstimmen', 'Isarstimmen Gospel & Soul', 'München', 48.1351, 11.5820, 'gospel', 'erwachsene', 'Montags 19:30 Uhr, Giesing', 'Drei Konzerte im Jahr, ein Chor-Wochenende im Voralpenland. Neue Stimmen werden nach einem Probemonat aufgenommen.'],
-        ['kuckucksberg-maennerchor', 'Männerchor Kuckucksberg', 'Freiburg', 47.9990, 7.8421, 'maenner', 'erwachsene', 'Dienstags 20:00 Uhr, Vauban', 'Gegründet 1953, gesucht wird ein neuer Chorleiter. Der Verein hat noch keinen Zugang zu seinem Profil.'],
-        ['lindenhof-maedchenchor', 'Mädchenchor Lindenhof', 'Münster', 51.9607, 7.6261, 'frauen', 'jugend', 'Freitags 16:00 Uhr, Aegidiimarkt', 'Stimmbildung ab acht Jahren, Konzertchor ab zwölf. Eltern dürfen zuhören.'],
-        ['nebelhorn-projektchor', 'Projektchor Nebelhorn', 'Rostock', 54.0924, 12.0991, 'gemischt', 'alle', 'Nach Vereinbarung', 'Wird vom Verzeichnis nicht ausgegeben: das Profil ist ausgeblendet.', 'hidden'],
-        ['zwoelfuhr-hauschor', 'Hauschor Zwölfuhr', 'Berlin', 52.5000, 13.3600, 'gemischt', 'erwachsene', 'Sonntags 12:00 Uhr', 'Ein Chor, der nur auf Einladung singt. Das Profil ist privat und taucht in keiner Suche auf.', 'private'],
+        ['kammerchor-alsterhain', 'Kammerchor Alsterhain', 'Hamburg', 53.5511, 9.9937, 'kammer', 'erwachsene', 'Wednesdays 19:30, Gemeindesaal Eppendorf', 'Demanding a cappella repertoire from the Renaissance to contemporary music. We sing two projects a year and are looking for tenors for the next one.'],
+        ['elbtoene-gospelchor', 'Elbtöne Gospelchor', 'Dresden', 51.0504, 13.7373, 'gospel', 'alle', 'Thursdays 19:00, Kulturhaus Neustadt', 'Gospel, spirituals and a bit of soul. No audition, no need to read music. If you can breathe, you can sing with us.'],
+        ['jugendchor-nordwind', 'Jugendchor Nordwind', 'Lübeck', 53.8655, 10.6866, 'jugend', 'jugend', 'Mondays 17:00, music school', 'For voices aged 13 to 19. Pop songs in parts, one musical a year and voice training in small groups.'],
+        ['pfeffersack-chor', 'Gemischter Chor Pfeffersack', 'Bremen', 53.0793, 8.8017, 'gemischt', 'erwachsene', 'Tuesdays 20:00, Schnoor', 'A choir that does not take itself too seriously. From folk songs to pop arrangements, a courtyard concert every spring.'],
+        ['spreewind-chorgemeinschaft', 'Chorgemeinschaft Spreewind', 'Berlin', 52.5200, 13.4050, 'gemischt', 'alle', 'Fridays 18:30, Treptow', 'Four-part mixed choir, from beginners to choir directors. Rehearsals alternate with a quarter hour of voice training.'],
+        ['pleissenklang', 'Vokalensemble Pleißeklang', 'Leipzig', 51.3397, 12.3731, 'kammer', 'erwachsene', 'Mondays 19:30, Leipzig-Plagwitz', 'Fourteen voices, no conductor, a lot of listening. We work up our programmes on retreat weekends.'],
+        ['rheinische-singbrueder', 'Rheinische Singbrüder', 'Cologne', 50.9375, 6.9603, 'maenner', 'erwachsene', 'Wednesdays 20:00, Südstadt', "A men's choir with humour and ambition. We leave carnival to others and sing ballads and shanties."],
+        ['kupfergasse-jazzchor', 'Jazzchor Kupfergasse', 'Düsseldorf', 51.2277, 6.7735, 'gospel', 'erwachsene', 'Tuesdays 19:30, Altstadt', 'Jazz arrangements for 16 voices. Auditions by arrangement, sample recordings on request.'],
+        ['herbstlaub-seniorenchor', 'Seniorenchor Herbstlaub', 'Hanover', 52.3759, 9.7320, 'gemischt', 'senioren', 'Thursdays 15:00, Nordstadt', 'Afternoon singing with coffee. Old hits, new rounds, and time for a chat after rehearsal.'],
+        ['sonnenwirbel-mainufer', 'Mainuferchor Sonnenwirbel', 'Frankfurt', 50.1109, 8.6821, 'gemischt', 'alle', 'Wednesdays 19:00, Sachsenhausen', 'Open project choir with a regular rehearsal. We sing pop choir repertoire and film music.'],
+        ['neckarlicht-kammerchor', 'Kammerchor Neckarlicht', 'Stuttgart', 48.7758, 9.1829, 'kammer', 'erwachsene', 'Thursdays 20:00, Gaisburg', 'Sacred choral music, motets, passions. Rehearsals with voice training, performances at Advent and Easter.'],
+        ['isarstimmen', 'Isarstimmen Gospel & Soul', 'Munich', 48.1351, 11.5820, 'gospel', 'erwachsene', 'Mondays 19:30, Giesing', 'Three concerts a year and a choir weekend in the Alpine foothills. New voices are admitted after a trial month.'],
+        ['kuckucksberg-maennerchor', 'Männerchor Kuckucksberg', 'Freiburg', 47.9990, 7.8421, 'maenner', 'erwachsene', 'Tuesdays 20:00, Vauban', 'Founded in 1953, looking for a new choir director. The association does not have access to its profile yet.'],
+        ['lindenhof-maedchenchor', 'Mädchenchor Lindenhof', 'Münster', 51.9607, 7.6261, 'frauen', 'jugend', 'Fridays 16:00, Aegidiimarkt', 'Voice training from age eight, concert choir from age twelve. Parents may listen in.'],
+        ['nebelhorn-projektchor', 'Projektchor Nebelhorn', 'Rostock', 54.0924, 12.0991, 'gemischt', 'alle', 'By arrangement', 'Not returned by the directory: this profile is hidden.', 'hidden'],
+        ['zwoelfuhr-hauschor', 'Hauschor Zwölfuhr', 'Berlin', 52.5000, 13.3600, 'gemischt', 'erwachsene', 'Sundays 12:00', 'A choir that only sings by invitation. The profile is private and shows up in no search.', 'private'],
     ];
 
     /** @return array<string, int> */
@@ -211,7 +211,7 @@ class SeedsChorfinder
                 ->data([
                     'title' => $titel,
                     'city' => $stadt,
-                    'description' => 'Beispieleintrag: '.$text,
+                    'description' => 'Sample entry: '.$text,
                     'choir_type' => $art,
                     'target_group' => $gruppe,
                     'rehearsal' => $probe,
@@ -238,25 +238,25 @@ class SeedsChorfinder
         $site = Site::default()->handle();
 
         $a = $claims->request('directory', $choere['kammerchor-alsterhain'], $site, $leute['tom'],
-            'Ich leite den Kammerchor Alsterhain seit 2019 und habe den Vorsitz im Verein. Das Programmheft vom letzten Frühjahr liegt als Beleg bei.',
+            'I have directed Kammerchor Alsterhain since 2019 and chair the association. The programme booklet from last spring is attached as proof.',
             'tom@chorfinder.beispiel');
-        $claims->approve($a->id, $leute['moderation'], 'Der Vorstand hat per Mail bestätigt. Angenommen.');
+        $claims->approve($a->id, $leute['moderation'], 'The board confirmed by email. Approved.');
 
         $b = $claims->request('directory', $choere['elbtoene-gospelchor'], $site, $leute['lena'],
-            'Ich bin die Chorleiterin der Elbtöne und pflege die Webseite des Vereins. Die Adresse im Impressum passt zu diesem Konto.',
+            "I direct the Elbtöne choir and maintain the association's website. The address in the legal notice matches this account.",
             'lena@chorfinder.beispiel');
-        $claims->approve($b->id, $leute['moderation'], 'Impressum geprüft. Angenommen.');
+        $claims->approve($b->id, $leute['moderation'], 'Legal notice checked. Approved.');
 
         // Abgelehnt: Lena wollte auch einen Chor, der ihr nicht gehört.
         $c = $claims->request('directory', $choere['jugendchor-nordwind'], $site, $leute['lena'],
-            'Ich würde den Jugendchor Nordwind gern als zweites Profil pflegen, wir arbeiten mit der Musikschule zusammen.',
+            'I would like to maintain Jugendchor Nordwind as a second profile, we work with the music school.',
             'lena@chorfinder.beispiel');
-        $claims->reject($c->id, $leute['moderation'], 'Die Leitung hat den Anspruch nicht bestätigt.');
+        $claims->reject($c->id, $leute['moderation'], 'The director did not confirm the claim.');
 
         // Offen: Jo will den Männerchor Kuckucksberg. Das ist die Zeile, die
         // der Besucher als Moderation entscheiden kann.
         $claims->request('directory', $choere['kuckucksberg-maennerchor'], $site, $leute['jo'],
-            'Ich übernehme zum Herbst die Leitung des Männerchors Kuckucksberg. Der Vorsitzende kann das gern telefonisch bestätigen.',
+            'I take over as director of Männerchor Kuckucksberg this autumn. The chairman is happy to confirm that by phone.',
             'jo@chorfinder.beispiel');
 
         // Ein zweites Mitglied im Kammerchor, damit eine Nachricht an das Team

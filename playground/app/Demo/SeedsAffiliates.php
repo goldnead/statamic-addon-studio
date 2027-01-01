@@ -142,13 +142,13 @@ class SeedsAffiliates
             'jonasweber' => [
                 'name' => 'Jonas Weber', 'email' => 'jonas.weber@partner.beispiel', 'status' => Partner::STATUS_ACTIVE,
                 'commission_percent' => 40, 'payout_method' => 'paypal', 'payout_details' => 'jonas.weber@partner.beispiel',
-                'notes' => 'Leitet die Stimmgruppen-Workshops mit, Umsatzteilung im JV-Vertrag.',
+                'notes' => 'Co-leads the section workshops, revenue share in the JV contract.',
                 'approved_at' => Carbon::now()->subDays(45),
             ],
             'mirasommer' => [
                 'name' => 'Mira Sommer', 'email' => 'mira.sommer@partner.beispiel', 'status' => Partner::STATUS_PENDING,
                 'website' => 'https://chorblog.example.org',
-                'message' => 'Ich schreibe über Chorproben und würde den Workshop gern empfehlen.',
+                'message' => 'I write about choir rehearsals and would like to recommend the workshop.',
             ],
             'chorverband' => [
                 'name' => 'Chorverband Nord', 'email' => 'geschaeftsstelle@chorverband.beispiel', 'status' => Partner::STATUS_ACTIVE,
@@ -157,7 +157,7 @@ class SeedsAffiliates
             ],
             'alteagentur' => [
                 'name' => 'Alte Agentur', 'email' => 'kontakt@alte-agentur.beispiel', 'status' => Partner::STATUS_SUSPENDED,
-                'notes' => 'Gesperrt: Links in Gutscheinportalen gestreut.',
+                'notes' => 'Suspended: spread links on coupon sites.',
                 'approved_at' => Carbon::now()->subDays(120),
             ],
         ];
@@ -201,7 +201,7 @@ class SeedsAffiliates
     protected function jv(Partner $jonas): void
     {
         JvContract::query()->updateOrCreate(
-            ['partner_id' => $jonas->getKey(), 'name' => 'Co-Workshop Stimmgruppen'],
+            ['partner_id' => $jonas->getKey(), 'name' => 'Co-workshop for choir sections'],
             [
                 'products' => ['offer:cw-stimmgruppe'],
                 'percent' => 30,
@@ -243,7 +243,7 @@ class SeedsAffiliates
     protected function partnerGutschein(): void
     {
         Coupon::updateOrCreate(['code' => 'CLARA10'], [
-            'name' => 'Empfehlung Clara Brandt',
+            'name' => 'Referral Clara Brandt',
             'percent' => 10,
             'active' => true,
             'offers' => ['cw-stimmgruppe'],
@@ -257,10 +257,10 @@ class SeedsAffiliates
      */
     protected function verkaeufe(int $marke): array
     {
-        $stimmgruppe = ['offer:cw-stimmgruppe', 'cw-stimmgruppe', 'Workshop für die Stimmgruppe (10 Plätze)', 39000];
-        $notenpaket = ['cw-notenpaket', null, 'Notenpaket zum Workshop', 4900];
-        $mitglied = ['cw-mitgliedschaft', null, 'Mitgliedschaft Chorwerkstatt', 1900];
-        $workshop = ['cw-workshop', null, 'Workshop-Tag vor Ort', 45000];
+        $stimmgruppe = ['offer:cw-stimmgruppe', 'cw-stimmgruppe', 'Section workshop (10 seats)', 39000];
+        $notenpaket = ['cw-notenpaket', null, 'Sheet music pack for the workshop', 4900];
+        $mitglied = ['cw-mitgliedschaft', null, 'Chorwerkstatt membership', 1900];
+        $workshop = ['cw-workshop', null, 'On-site workshop day', 45000];
 
         // [Tage zurueck, Posten, Gutschein, Kaeufer, Partner per Link]
         $reihen = [
@@ -352,16 +352,16 @@ class SeedsAffiliates
 
         foreach ([
             'mail-workshop' => [
-                'title' => 'Mailvorlage: Workshop für die Stimmgruppe',
+                'title' => 'Email template: section workshop',
                 'kind' => 'mail',
                 'target_url' => '/workshop',
-                'copy' => "Hallo,\n\ndie Chorwerkstatt Nord bietet einen Workshop-Tag für ganze Stimmgruppen an, zehn Plätze in einem Kauf.\n\nHier geht es zur Anmeldung: {link}",
+                'copy' => "Hello,\n\nChorwerkstatt Nord offers a workshop day for whole choir sections, ten seats in one purchase.\n\nSign up here: {link}",
             ],
             'post-probenwoche' => [
-                'title' => 'Social Post mit Bild',
+                'title' => 'Social post with image',
                 'kind' => 'social',
                 'target_url' => '/chorwerkstatt/kurse',
-                'copy' => 'Probenwoche in der Chorwerkstatt Nord. Kurse und Termine: {link}',
+                'copy' => 'Rehearsal week at Chorwerkstatt Nord. Courses and dates: {link}',
                 'image' => 'marken/chorwerkstatt/probenwoche-01.jpg',
             ],
         ] as $slug => $daten) {
@@ -372,7 +372,7 @@ class SeedsAffiliates
         }
 
         DemoSeiten::seite('partner', [
-            'title' => 'Partnerbereich',
+            'title' => 'Partner area',
             'brand' => 'chorwerkstatt',
             'template' => 'affiliates_demo',
         ], unter: 'chorwerkstatt');

@@ -91,7 +91,7 @@ class SeedsInbox
         if (! $fabrik instanceof DemoImapServerFactory) {
             // Ohne die Bindung im AppServiceProvider holte der Abrufer unten
             // echte Post von einem echten Host. Lieber hier aufhoeren.
-            throw new \RuntimeException('statamic-inbox ist nicht an den Demo-Server gebunden (AppServiceProvider).');
+            throw new \RuntimeException('statamic-inbox is not bound to the demo server (AppServiceProvider).');
         }
 
         $server = $fabrik->server($postfach);
@@ -130,14 +130,14 @@ class SeedsInbox
             ->where('subject', 'like', $betreff.'%')
             ->firstOrFail();
 
-        foreach (['Pixelpost', 'Anmeldeformular', 'Rechnung', 'Danke'] as $betreff) {
+        foreach (['Pixelpost', 'Registration form', 'Invoice', 'Thank you'] as $betreff) {
             $gespraech($betreff)->forceFill(['unread' => false])->save();
         }
 
         // Absichtlich ungelesen: die Liste zeigt den Punkt, das Menue die Zahl.
-        $gespraech('Neue Website')->forceFill(['unread' => true])->save();
-        $gespraech('Rechnung')->forceFill(['status' => Conversation::STATUS_WAITING])->save();
-        $gespraech('Danke')->forceFill(['status' => Conversation::STATUS_CLOSED])->save();
+        $gespraech('New website')->forceFill(['unread' => true])->save();
+        $gespraech('Invoice')->forceFill(['status' => Conversation::STATUS_WAITING])->save();
+        $gespraech('Thank you')->forceFill(['status' => Conversation::STATUS_CLOSED])->save();
     }
 
     /** @return list<array{0: string, 1: string}> */
@@ -151,59 +151,59 @@ class SeedsInbox
             ['INBOX', $this->text([
                 'Date' => $vor('6 days'),
                 'Message-ID' => '<ha-001@kammerchor-altona.beispiel>',
-                'Subject' => 'Neue Website für den Kammerchor',
+                'Subject' => 'New website for the chamber choir',
                 'From' => $henrike,
                 'To' => $wir,
-            ], "Hallo zusammen,\n\nwir sind ein Kammerchor mit 28 Leuten und unsere Website ist von 2014. Wir bräuchten einen Probenkalender, eine Seite für Konzerte mit Ticketverkauf und einen geschützten Bereich für Noten.\n\nMachen Sie so etwas, und was würde das ungefähr kosten?\n\nViele Grüße\nHenrike Albers\nVorstand Kammerchor Altona\n")],
+            ], "Hello,\n\nwe are a chamber choir of 28 people and our website is from 2014. We would need a rehearsal calendar, a page for concerts with ticket sales and a protected area for sheet music.\n\nDo you build that kind of thing, and roughly what would it cost?\n\nKind regards\nHenrike Albers\nBoard, Kammerchor Altona\n")],
             ['Gesendet', $this->text([
                 'Date' => $vor('5 days'),
                 'Message-ID' => '<ns-out-001@nordlicht.beispiel>',
                 'In-Reply-To' => '<ha-001@kammerchor-altona.beispiel>',
                 'References' => '<ha-001@kammerchor-altona.beispiel>',
-                'Subject' => 'Re: Neue Website für den Kammerchor',
+                'Subject' => 'Re: New website for the chamber choir',
                 'From' => $wir,
                 'To' => $henrike,
-            ], "Hallo Frau Albers,\n\ndanke für die Anfrage. Genau das bauen wir: Kalender, Konzerte mit Kasse und ein Notenbereich mit Anmeldung.\n\nIch schlage ein Gespräch von 30 Minuten vor, danach bekommen Sie ein Angebot. Passt Ihnen Donnerstag um 17 Uhr?\n\nViele Grüße\nMira Andresen\nNordlicht Studio\n")],
+            ], "Hello Ms Albers,\n\nthank you for your enquiry. That is exactly what we build: a calendar, concerts with checkout and a sheet music area with sign-in.\n\nI suggest a 30-minute call, and you will get an offer afterwards. Does Thursday at 5 pm suit you?\n\nKind regards\nMira Andresen\nNordlicht Studio\n")],
             ['INBOX', $this->text([
                 'Date' => $vor('4 hours'),
                 'Message-ID' => '<ha-002@kammerchor-altona.beispiel>',
                 'In-Reply-To' => '<ns-out-001@nordlicht.beispiel>',
                 'References' => '<ha-001@kammerchor-altona.beispiel> <ns-out-001@nordlicht.beispiel>',
-                'Subject' => 'Re: Neue Website für den Kammerchor',
+                'Subject' => 'Re: New website for the chamber choir',
                 'From' => $henrike,
                 'To' => $wir,
-            ], "Hallo Frau Andresen,\n\nDonnerstag 17 Uhr passt. Ich bringe unseren Kassenwart mit, der kümmert sich um den Ticketverkauf.\n\nHenrike\n\nAm ".Carbon::now()->sub('5 days')->format('d.m.Y')." schrieb Nordlicht Studio <".self::POSTFACH.">:\n> Hallo Frau Albers,\n>\n> danke für die Anfrage. Genau das bauen wir: Kalender, Konzerte mit Kasse\n> und ein Notenbereich mit Anmeldung.\n")],
+            ], "Hello Ms Andresen,\n\nThursday at 5 pm works. I will bring our treasurer, who looks after ticket sales.\n\nHenrike\n\nOn ".Carbon::now()->sub('5 days')->format('j F Y').", Nordlicht Studio <".self::POSTFACH."> wrote:\n> Hello Ms Albers,\n>\n> thank you for your enquiry. That is exactly what we build: a calendar,\n> concerts with checkout and a sheet music area with sign-in.\n")],
             ['INBOX', $this->newsletter($vor('1 day'))],
             ['INBOX', $this->text([
                 'Date' => $vor('2 days'),
                 'Message-ID' => '<tw-001@musikschule-elbufer.beispiel>',
-                'Subject' => 'Anmeldeformular für die Musikschule',
+                'Subject' => 'Registration form for the music school',
                 'From' => 'Tobias Wendt <t.wendt@musikschule-elbufer.beispiel>',
                 'To' => self::POSTFACH,
-            ], "Guten Tag,\n\nwir suchen jemanden, der unser Anmeldeformular für den Instrumentalunterricht neu baut. Heute kommen die Anmeldungen als PDF per Mail, und wir tippen alles ab.\n\nHätten Sie im November Kapazität?\n\nMit freundlichen Grüßen\nTobias Wendt\nMusikschule am Elbufer\n")],
+            ], "Good day,\n\nwe are looking for someone to rebuild our registration form for instrumental lessons. Today the registrations arrive as PDFs by email, and we type everything out by hand.\n\nWould you have capacity in November?\n\nKind regards\nTobias Wendt\nMusikschule am Elbufer\n")],
             ['INBOX', $this->text([
                 'Date' => $vor('3 days'),
                 'Message-ID' => '<fk-001@praxis-lindhorst.beispiel>',
-                'Subject' => 'Rechnung NS-2026-041',
+                'Subject' => 'Invoice NS-2026-041',
                 'From' => 'Frida Kolbe <verwaltung@praxis-lindhorst.beispiel>',
                 'To' => self::POSTFACH,
-            ], "Hallo,\n\nin der Rechnung NS-2026-041 steht die Betreuung für September zweimal. Können Sie das prüfen?\n\nDanke und Grüße\nFrida Kolbe\n")],
+            ], "Hello,\n\ninvoice NS-2026-041 lists the September support twice. Could you check that?\n\nThanks and regards\nFrida Kolbe\n")],
             ['Gesendet', $this->text([
                 'Date' => $vor('2 days 20 hours'),
                 'Message-ID' => '<ns-out-002@nordlicht.beispiel>',
                 'In-Reply-To' => '<fk-001@praxis-lindhorst.beispiel>',
                 'References' => '<fk-001@praxis-lindhorst.beispiel>',
-                'Subject' => 'Re: Rechnung NS-2026-041',
+                'Subject' => 'Re: Invoice NS-2026-041',
                 'From' => $wir,
                 'To' => 'Frida Kolbe <verwaltung@praxis-lindhorst.beispiel>',
-            ], "Hallo Frau Kolbe,\n\nSie haben recht, die Position ist doppelt. Die Buchhaltung schickt Ihnen bis Freitag eine korrigierte Rechnung.\n\nViele Grüße\nMira Andresen\n")],
+            ], "Hello Ms Kolbe,\n\nyou are right, the item is listed twice. Accounting will send you a corrected invoice by Friday.\n\nKind regards\nMira Andresen\n")],
             ['INBOX', $this->text([
                 'Date' => $vor('9 days'),
                 'Message-ID' => '<ct-001@halbmond.beispiel>',
-                'Subject' => 'Danke für den Relaunch',
+                'Subject' => 'Thank you for the relaunch',
                 'From' => 'Carla Timm <carla@halbmond.beispiel>',
                 'To' => self::POSTFACH,
-            ], "Hallo Nordlicht,\n\ndie neue Seite ist seit Montag online, und die Vorbestellungen für die Platte laufen. Danke euch!\n\nCarla\n")],
+            ], "Hello Nordlicht,\n\nthe new site has been online since Monday, and the pre-orders for the record are coming in. Thank you!\n\nCarla\n")],
         ];
     }
 
@@ -222,10 +222,10 @@ class SeedsInbox
             <!DOCTYPE html>
             <html><head><style>body{font-family:Georgia,serif}</style></head>
             <body>
-            <img src="https://bilder.pixelpost.invalid/wochenbrief-39.jpg" alt="Titelbild Wochenbrief 39" width="560">
-            <h1>Der Webdesign-Wochenbrief, Ausgabe 39</h1>
-            <p>Diese Woche: warum Formulare mit drei Feldern öfter abgeschickt werden als mit neun, und ein Blick auf Schriften für lange Texte.</p>
-            <p><a href="https://pixelpost.beispiel/ausgabe-39">Im Browser lesen</a></p>
+            <img src="https://bilder.pixelpost.invalid/wochenbrief-39.jpg" alt="Cover of the weekly letter 39" width="560">
+            <h1>The Web Design Weekly, issue 39</h1>
+            <p>This week: why forms with three fields get submitted more often than forms with nine, and a look at typefaces for long texts.</p>
+            <p><a href="https://pixelpost.beispiel/ausgabe-39">Read in the browser</a></p>
             <img src="https://zaehler.pixelpost.invalid/open.gif?u=4411" width="1" height="1" alt="">
             </body></html>
             HTML;
@@ -233,13 +233,13 @@ class SeedsInbox
         return "MIME-Version: 1.0\r\n".$this->kopf([
             'Date' => $datum,
             'Message-ID' => '<wb-39.4411@pixelpost.beispiel>',
-            'Subject' => 'Pixelpost: Der Webdesign-Wochenbrief, Ausgabe 39',
+            'Subject' => 'Pixelpost: The Web Design Weekly, issue 39',
             'From' => 'Pixelpost <newsletter@pixelpost.beispiel>',
             'To' => self::POSTFACH,
             'List-Unsubscribe' => '<https://pixelpost.beispiel/abmelden?u=4411>',
         ])."Content-Type: multipart/alternative; boundary=\"b_pixelpost_39\"\r\n\r\n"
             ."--b_pixelpost_39\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n"
-            ."Der Webdesign-Wochenbrief, Ausgabe 39. https://pixelpost.beispiel/ausgabe-39\r\n\r\n"
+            ."The Web Design Weekly, issue 39. https://pixelpost.beispiel/ausgabe-39\r\n\r\n"
             ."--b_pixelpost_39\r\nContent-Type: text/html; charset=\"UTF-8\"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n"
             .str_replace("\n", "\r\n", $html)."\r\n\r\n--b_pixelpost_39--\r\n";
     }

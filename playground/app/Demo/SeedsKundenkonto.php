@@ -34,7 +34,7 @@ class SeedsKundenkonto
         $marke = $marken['chorwerkstatt'] ?? Brand::query()->where('handle', 'chorwerkstatt')->firstOrFail();
 
         BrandContext::runFor($marke, fn () => app(SettingsManager::class)->for('payments')->save([
-            'portal.greeting' => 'Hier siehst du deine Mitgliedschaft und deine Käufe. Pausieren und Wechseln geht direkt hier.',
+            'portal.greeting' => 'Here you see your membership and your purchases. You can pause and switch right here.',
             'portal.allow_pause' => true,
             'portal.allow_switch' => true,
             'protection.blocklist.domains' => ['wegwerf.example'],

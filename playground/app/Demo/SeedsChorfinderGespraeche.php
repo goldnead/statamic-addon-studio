@@ -43,7 +43,7 @@ class SeedsChorfinderGespraeche
     {
         foreach (array_keys(SeedsChorfinder::LEUTE) as $schluessel) {
             $this->u[$schluessel] = User::findByEmail(SeedsChorfinder::email($schluessel))
-                ?? throw new \RuntimeException("Konto $schluessel fehlt, erst SeedsChorfinder laufen lassen.");
+                ?? throw new \RuntimeException("Account $schluessel is missing, run SeedsChorfinder first.");
         }
 
         $this->nachrichten();
@@ -69,25 +69,25 @@ class SeedsChorfinderGespraeche
 
         // 1. Anonym angefragt, beantwortet, am Ende gibt sich Bea zu erkennen.
         $k = $c->start($this->u['bea'], $team('Kammerchor Alsterhain'),
-            'Hallo, ich singe seit zehn Jahren Alt, zuletzt in einem Kirchenchor, und suche einen Chor, der auch Neue Musik wagt. Habt ihr im Alt noch Platz, und darf ich einmal zuhören?',
+            'Hello, I have sung alto for ten years, most recently in a church choir, and I am looking for a choir that also dares to sing contemporary music. Do you still have room in the alto, and may I come and listen once?',
             anonymous: true, subject: ['choir', $profil('kammerchor-alsterhain')]);
-        $c->reply($k, $this->u['tom'], 'Hallo! Im Alt sind wir gut besetzt, aber zuhören darfst du jederzeit. Mittwochs um 19:30 im Gemeindesaal Eppendorf. Magst du dich kurz vorstellen?');
-        $c->reply($k, $this->u['bea'], 'Gern. Ich komme am Mittwoch vorbei und gebe mich dann auch zu erkennen.');
+        $c->reply($k, $this->u['tom'], 'Hello! The alto is well covered, but you can come and listen any time. Wednesdays at 19:30 in the Gemeindesaal Eppendorf. Would you like to introduce yourself briefly?');
+        $c->reply($k, $this->u['bea'], 'Gladly. I will drop by on Wednesday and say who I am then.');
         $c->shareProfile($k, $this->u['bea']);
         $c->markRead($k, $this->u['tom']);
-        $c->reply($k, $this->u['mia'], 'Ich sitze im Alt, ich rutsche dir einen Platz neben mich. Bis Mittwoch!');
+        $c->reply($k, $this->u['mia'], 'I sit in the alto, I will save you a seat next to me. See you Wednesday!');
 
         // 2. Offen, an das Gospel-Team. Die letzte Zeile hat Lena noch nicht gelesen.
         $k = $c->start($this->u['bea'], $team('Elbtöne Gospelchor'),
-            'Hallo Lena, braucht man bei euch ein Vorsingen? Ich bin sonst eher klassisch unterwegs.',
+            'Hi Lena, do you need to audition to join? I am usually more on the classical side.',
             subject: ['choir', $profil('elbtoene-gospelchor')]);
-        $c->reply($k, $this->u['lena'], 'Kein Vorsingen. Komm einfach donnerstags um 19:00 ins Kulturhaus Neustadt, die erste Probe ist frei.');
+        $c->reply($k, $this->u['lena'], 'No audition. Just come to Kulturhaus Neustadt on Thursday at 19:00, the first rehearsal is free.');
         $c->markRead($k, $this->u['bea']);
-        $c->reply($k, $this->u['bea'], 'Wunderbar, dann bis Donnerstag!');
+        $c->reply($k, $this->u['bea'], 'Wonderful, see you Thursday!');
 
         // 3. Anonym und unbeantwortet, vom Team gemeldet: die Zeile fuer die Moderation.
         $k = $c->start($this->u['felix'], $team('Kammerchor Alsterhain'),
-            'Ich brauche SOFORT einen Chor, antwortet mir bis morgen! Wer nicht antwortet, ist unhöflich.',
+            'I need a choir RIGHT NOW, answer me by tomorrow! Anyone who does not answer is rude.',
             anonymous: true, subject: ['choir', $profil('kammerchor-alsterhain')]);
         ConversationParticipant::query()
             ->where('conversation_id', $k->id)
@@ -96,9 +96,9 @@ class SeedsChorfinderGespraeche
 
         // 4. Von Person zu Person: Tom fragt Lena nach einem Satz.
         $k = $c->start($this->u['tom'], null,
-            'Hast du den Satz von „Wade in the Water“ für gemischten Chor noch irgendwo? Ich würde ihn im Frühjahr gern einmal ausprobieren.',
+            'Do you still have the mixed choir arrangement of "Wade in the Water" somewhere? I would like to try it out in spring.',
             recipientUser: $this->u['lena']);
-        $c->reply($k, $this->u['lena'], 'Liegt in der Chorbibliothek, ich schicke dir die PDF morgen.');
+        $c->reply($k, $this->u['lena'], 'It is in the choir library, I will send you the PDF tomorrow.');
         $c->markRead($k, $this->u['tom']);
     }
 
@@ -120,61 +120,61 @@ class SeedsChorfinderGespraeche
         $rooms->join($raum('chorleitung'), $this->u['lena']);
 
         $willkommen = $posts->create($this->u['moderation'],
-            '<p>Das ist die <strong>Demo</strong> von statamic-community. Alle Räume, Beiträge und Personen sind erfunden, und jede Nacht um 03:17 UTC setzt sich alles zurück.</p><p>Melde dich oben als eine der Personen an, dann kannst du schreiben, kommentieren und reagieren. Als Moderation siehst du außerdem, was im Control Panel zu tun wäre.</p>',
-            $raum('community'), 'community', '', 'Willkommen in der Demo');
+            '<p>This is the <strong>demo</strong> of statamic-community. All rooms, posts and people are made up, and everything resets every night at 03:17 UTC.</p><p>Sign in above as one of the people and you can write, comment and react. As the moderator you also see what would need doing in the Control Panel.</p>',
+            $raum('community'), 'community', '', 'Welcome to the demo');
         $rooms->pin($raum('community'), $willkommen);
 
         $hallo = $posts->create($this->u['bea'],
-            '<p>Hallo zusammen, ich bin Bea und singe seit zehn Jahren Alt. Nach dem Umzug nach Hamburg suche ich einen Chor, der auch Neue Musik singt. Habt ihr Tipps für den Einstieg?</p>',
-            $raum('community'), 'community', 'Hamburg', 'Hallo aus Hamburg');
+            '<p>Hello everyone, I am Bea and have sung alto for ten years. I moved to Hamburg and am looking for a choir that also sings contemporary music. Any tips on getting started?</p>',
+            $raum('community'), 'community', 'Hamburg', 'Hello from Hamburg');
 
         $passion = $posts->create($this->u['tom'],
-            '<p>Für unsere Passionsaufführung im Frühjahr suchen wir <strong>zwei bis drei Tenöre</strong>. Probe mittwochs 19:30 Uhr, Gemeindesaal Eppendorf. Notenkenntnisse sind von Vorteil, ein Probemonat ist selbstverständlich.</p>',
-            $raum('aushilfen'), 'offer', 'Hamburg', 'Tenöre für die Passion gesucht',
+            '<p>For our Passion performance in spring we are looking for <strong>two or three tenors</strong>. Rehearsals Wednesdays at 19:30, Gemeindesaal Eppendorf. Reading music helps, and a trial month goes without saying.</p>',
+            $raum('aushilfen'), 'offer', 'Hamburg', 'Tenors wanted for the Passion',
             Team::query()->where('name', 'Kammerchor Alsterhain')->first());
 
         $einsingen = $posts->create($this->u['lena'],
-            '<p>Ich frage mich seit Wochen: Was macht bei euch das Einsingen wirklich besser? Bei uns hilft vor allem, <em>nicht</em> gleich mit Tonleitern anzufangen, sondern mit Atem und Gähnen.</p><ul><li>Gähnen mit offenem Rachen</li><li>Summen auf „ng“</li><li>erst dann Töne</li></ul>',
-            $raum('stimme'), 'question', '', 'Einsingen: Was macht bei euch den Unterschied?');
+            '<p>I have been wondering for weeks: what really makes your warm-up better? For us it mostly helps <em>not</em> to start with scales, but with breath and yawning.</p><ul><li>Yawning with an open throat</li><li>Humming on "ng"</li><li>only then pitches</li></ul>',
+            $raum('stimme'), 'question', '', 'Warm-ups: what makes the difference for you?');
 
         $passaggio = $posts->create($this->u['felix'],
-            '<p>Mein Tenor kippt im Passaggio um das e1. Gibt es Übungen, die ihr empfehlen könnt? Ich singe seit einem Jahr im Chor und habe noch keinen Gesangsunterricht.</p>',
-            $raum('stimme'), 'question', '', 'Mein Tenor kippt im Passaggio');
+            '<p>My tenor voice cracks in the passaggio around E4. Are there exercises you can recommend? I have sung in a choir for a year and have not had singing lessons yet.</p>',
+            $raum('stimme'), 'question', '', 'My tenor voice cracks in the passaggio');
 
         $posts->create($this->u['mia'],
-            '<p>Zum Probenstart sammle ich Kanons, die auch ohne Noten funktionieren. Bisher: „Dona nobis pacem“, „Hallelujah“ im Quodlibet und ein selbstgeschriebener Zungenbrecher. Ergänzungen willkommen.</p>',
-            $raum('material'), 'community', '', 'Kanons für den Probenstart');
+            '<p>I am collecting rounds to open rehearsals that work without sheet music. So far: "Dona nobis pacem", "Hallelujah" as a quodlibet and a tongue twister I wrote myself. Additions welcome.</p>',
+            $raum('material'), 'community', '', 'Rounds to open a rehearsal');
 
         $posts->create($this->u['tom'],
-            '<p>Wie viel Zeit gebt ihr in einer 90-Minuten-Probe der Stimmbildung? Wir sind bei 15 Minuten und merken, dass das Programm trotzdem fertig wird. Ist das Zufall?</p>',
-            $raum('chorleitung'), 'question', '', 'Probenplanung: Wie viel Stimmbildung passt hinein?');
+            '<p>How much time do you give voice training in a 90-minute rehearsal? We are at 15 minutes and find that the programme still gets done. Is that a coincidence?</p>',
+            $raum('chorleitung'), 'question', '', 'Rehearsal planning: how much voice training fits in?');
 
         $posts->create($this->u['jo'],
-            '<p>Ich übernehme im Herbst einen Männerchor mit 14 Sängern. Er hat Tradition, aber wenig Nachwuchs. Womit würdet ihr in den ersten drei Proben anfangen?</p>',
-            $raum('verein'), 'question', 'Freiburg', 'Einen Männerchor übernehmen: Wo anfangen?');
+            "<p>This autumn I take over a men's choir with 14 singers. It has tradition, but few newcomers. What would you start with in the first three rehearsals?</p>",
+            $raum('verein'), 'question', 'Freiburg', "Taking over a men's choir: where to start?");
 
         $posts->create($this->u['lena'],
-            '<p>Für den kommenden Sonntag suchen wir <strong>eine Altistin</strong> für das Konzert in der Kreuzkirche. Proben Freitag und Samstag. Ihr kennt den Satz oder lernt ihn schnell.</p>',
-            $raum('aushilfen'), 'offer', 'Dresden', 'Altistin für Sonntag gesucht');
+            '<p>For this coming Sunday we are looking for <strong>an alto</strong> for the concert in the Kreuzkirche. Rehearsals Friday and Saturday. You know the piece or learn it quickly.</p>',
+            $raum('aushilfen'), 'offer', 'Dresden', 'Alto wanted for Sunday');
 
         // Werbung, die die Moderation wieder ausblendet: Grund im CP sichtbar.
         $werbung = $posts->create($this->u['felix'],
-            '<p>Günstige Mikrofone für Chor und Band! Jetzt zuschlagen.</p>',
-            $raum('material'), 'offer', '', 'Mikrofone zum Spottpreis');
-        $posts->hide($werbung, $this->u['moderation'], true, 'Werbung ohne Bezug zum Raum.');
+            '<p>Cheap microphones for choir and band! Grab one now.</p>',
+            $raum('material'), 'offer', '', 'Microphones at a giveaway price');
+        $posts->hide($werbung, $this->u['moderation'], true, 'Advertising unrelated to the room.');
 
         // Kommentare, eine Ebene tief.
-        $k1 = $comments->create($hallo, $this->u['tom'], '<p>Willkommen, Bea! Mittwochs singen wir im Gemeindesaal Eppendorf. Komm gern zum Zuhören vorbei.</p>');
-        $comments->create($hallo, $this->u['bea'], '<p>Vielen Dank, ich komme am Mittwoch!</p>', $k1);
-        $comments->create($hallo, $this->u['mia'], '<p>Ich sitze im Alt und freue mich auf dich.</p>');
+        $k1 = $comments->create($hallo, $this->u['tom'], '<p>Welcome, Bea! We sing on Wednesdays in the Gemeindesaal Eppendorf. Feel free to come and listen.</p>');
+        $comments->create($hallo, $this->u['bea'], '<p>Thank you very much, I will be there on Wednesday!</p>', $k1);
+        $comments->create($hallo, $this->u['mia'], '<p>I sit in the alto and look forward to meeting you.</p>');
 
-        $comments->create($einsingen, $this->u['bea'], '<p>Bei uns hilft ein Lied auf „mmm“, bevor irgendein Ton kommt. Die Stimme wird sofort weicher.</p>');
-        $comments->create($einsingen, $this->u['tom'], '<p>Atem vor Ton, genau. Wir fangen mit einer Minute Stille an, das ändert die Probe.</p>');
+        $comments->create($einsingen, $this->u['bea'], '<p>For us a song on "mmm" before any pitch helps. The voice gets softer straight away.</p>');
+        $comments->create($einsingen, $this->u['tom'], '<p>Breath before tone, exactly. We start with a minute of silence, it changes the rehearsal.</p>');
 
-        $c1 = $comments->create($passaggio, $this->u['lena'], '<p>Ein paar Einzelstunden bei jemandem, der CVT unterrichtet, lohnen sich. Das Passaggio ist ein Technikthema, kein Fleißthema.</p>');
-        $comments->create($passaggio, $this->u['felix'], '<p>Danke, das probiere ich aus.</p>', $c1);
+        $c1 = $comments->create($passaggio, $this->u['lena'], '<p>A few one-to-one lessons with someone who teaches CVT are worth it. The passaggio is a matter of technique, not of effort.</p>');
+        $comments->create($passaggio, $this->u['felix'], '<p>Thanks, I will try that.</p>', $c1);
 
-        $comments->create($passion, $this->u['jo'], '<p>Falls es mit Freiburg nicht klappt: Ich schicke dir Kontakte aus meinem Chorverband.</p>');
+        $comments->create($passion, $this->u['jo'], '<p>In case Freiburg does not work out: I will send you contacts from my choir federation.</p>');
 
         // Reaktionen. Eine je Konto und Ziel, eine zweite aendert die Art.
         foreach (['tom', 'lena', 'mia'] as $wer) {
@@ -201,24 +201,24 @@ class SeedsChorfinderGespraeche
     {
         $program = [
             'probenwochenende-nordchoere' => [
-                ['time' => 'Fr 18:00', 'title' => 'Ankommen und gemeinsames Abendessen'],
-                ['time' => 'Fr 20:00', 'title' => 'Einsingen mit der ganzen Gruppe'],
-                ['time' => 'Sa 09:30', 'title' => 'Stimmbildung in Kleingruppen'],
-                ['time' => 'Sa 14:00', 'title' => 'Probe: Programm der Nordchöre'],
-                ['time' => 'Sa 19:30', 'title' => 'Offenes Singen im Garten'],
-                ['time' => 'So 10:30', 'title' => 'Abschlusskonzert im Gemeindehaus'],
+                ['time' => 'Fri 18:00', 'title' => 'Arrival and dinner together'],
+                ['time' => 'Fri 20:00', 'title' => 'Warm-up with the whole group'],
+                ['time' => 'Sat 09:30', 'title' => 'Voice training in small groups'],
+                ['time' => 'Sat 14:00', 'title' => "Rehearsal: the Nordchöre programme"],
+                ['time' => 'Sat 19:30', 'title' => 'Open singing in the garden'],
+                ['time' => 'Sun 10:30', 'title' => 'Closing concert at the parish hall'],
             ],
             'tiefdruck-tour' => [
-                ['time' => '18:00', 'title' => 'Einlass'],
-                ['time' => '19:00', 'title' => 'Vorband'],
-                ['time' => '20:00', 'title' => 'Tiefdruck, erster Teil'],
-                ['time' => '21:15', 'title' => 'Pause'],
-                ['time' => '21:45', 'title' => 'Tiefdruck, zweiter Teil und Zugaben'],
+                ['time' => '18:00', 'title' => 'Doors open'],
+                ['time' => '19:00', 'title' => 'Support act'],
+                ['time' => '20:00', 'title' => 'Tiefdruck, first half'],
+                ['time' => '21:15', 'title' => 'Interval'],
+                ['time' => '21:45', 'title' => 'Tiefdruck, second half and encores'],
             ],
             'stimmwerkstatt-vier-abende' => [
-                ['time' => '19:00', 'title' => 'Atem und Haltung'],
-                ['time' => '19:45', 'title' => 'Klang finden: Vokale und Resonanz'],
-                ['time' => '20:30', 'title' => 'Übung im Kleinen Chor'],
+                ['time' => '19:00', 'title' => 'Breath and posture'],
+                ['time' => '19:45', 'title' => 'Finding the sound: vowels and resonance'],
+                ['time' => '20:30', 'title' => 'Exercise in the small choir'],
             ],
         ];
 
@@ -250,7 +250,7 @@ class SeedsChorfinderGespraeche
         $dispatch = fn () => Artisan::call('notifications:dispatch-pending', ['--limit' => 200]);
 
         // Ein Kommentar vor dem Versand: Bea bekommt In-App und Mail geschrieben.
-        app(CommentService::class)->create($this->kommentarZiel, $this->u['felix'], '<p>Willkommen im Chor-Dschungel. Frag ruhig nach, hier beißt niemand.</p>');
+        app(CommentService::class)->create($this->kommentarZiel, $this->u['felix'], '<p>Welcome to the choir jungle. Ask away, nobody bites here.</p>');
 
         // Bea stellt Mails fuer Kommentare ab, bevor die Zustellung laeuft: die
         // Mail-Zeile endet `skipped / preference_disabled`, die In-App-Zeile
@@ -269,12 +269,12 @@ class SeedsChorfinderGespraeche
         // Nach dem Versand: neue Fakten, noch nicht zugestellt. Die Zeilen stehen
         // `pending`, bis jemand `notifications:dispatch-pending` anstoesst; die
         // Chorfinder-Seite hat dafuer den Knopf "Jetzt zustellen".
-        app(CommentService::class)->create($this->kommentarZiel, $this->u['tom'], '<p>Schön, dass du dabei bist, Bea. Bis Mittwoch.</p>');
+        app(CommentService::class)->create($this->kommentarZiel, $this->u['tom'], '<p>Good to have you with us, Bea. See you Wednesday.</p>');
         $konv = DB::table('conversations')->where('recipient_team_id', Team::query()->where('name', 'Elbtöne Gospelchor')->value('id'))->value('id');
         app(ConversationService::class)->reply(
             \Goldnead\Messaging\Models\Conversation::query()->findOrFail($konv),
             $this->u['lena'],
-            'Noch ein Tipp: Bring eine Wasserflasche mit, es wird warm im Saal.',
+            'One more tip: bring a water bottle, the hall gets warm.',
         );
     }
 }

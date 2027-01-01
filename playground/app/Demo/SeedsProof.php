@@ -67,7 +67,7 @@ class SeedsProof
                 'triggerEvent' => $ausloeser,
                 'payload' => [
                     'uid' => $uid,
-                    'title' => 'Erstgespräch',
+                    'title' => 'Intro call',
                     'startTime' => $start->toIso8601String(),
                     'endTime' => $start->copy()->addMinutes($dauer)->toIso8601String(),
                     'attendees' => [['name' => $name, 'email' => $adresse]],
@@ -89,7 +89,7 @@ class SeedsProof
             'triggerEvent' => 'BOOKING_RESCHEDULED',
             'payload' => [
                 'uid' => 'demo-cal-01',
-                'title' => 'Erstgespräch',
+                'title' => 'Intro call',
                 'startTime' => Carbon::parse('+17 days')->setTime(10, 0)->toIso8601String(),
                 'endTime' => Carbon::parse('+17 days')->setTime(11, 0)->toIso8601String(),
                 'attendees' => [['name' => 'Jonas Weber', 'email' => 'jonas@beispiel.de']],
