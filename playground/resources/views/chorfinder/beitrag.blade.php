@@ -1,12 +1,12 @@
 @extends('chorfinder.layout')
-@section('titel', $p->title !== '' ? $p->title : 'Beitrag')
+@section('titel', $p->title !== '' ? $p->title : 'Post')
 @section('inhalt')
 <p class="cf-krumen"><a href="/chorfinder/community">Community</a>@if($raum) › <a href="/chorfinder/community/{{ $raum->slug }}">{{ $raum->name }}</a>@endif</p>
-<h1>{{ $p->title !== '' ? $p->title : 'Ohne Titel' }}</h1>
+<h1>{{ $p->title !== '' ? $p->title : 'Untitled' }}</h1>
 <p class="cf-unter">
-    {{ $b['autor'] }}@if($b['team']) für {{ $b['team'] }}@endif · {{ $p->published_at?->format('d.m.Y H:i') }}
+    {{ $b['autor'] }}@if($b['team']) for {{ $b['team'] }}@endif · {{ $p->published_at?->format('j M Y, H:i') }}
     · <span class="cf-etikett cf-etikett--leise">{{ $b['kategorie'] }}</span>
-    @if($b['angeheftet'])<span class="cf-etikett">angeheftet</span>@endif
+    @if($b['angeheftet'])<span class="cf-etikett">pinned</span>@endif
 </p>
 
 {{-- Der Dienst bereinigt beim Speichern (Whitelist der Tags), die Ausgabe ist deshalb Markup. --}}
@@ -23,17 +23,17 @@
 @if($moderation)
     <form method="post" action="/chorfinder/community/beitrag/{{ $p->id }}/ausblenden" class="cf-formular cf-formular--zeile">
         @csrf
-        <label>Grund <input type="text" name="grund" maxlength="200" placeholder="steht im Control Panel"></label>
-        <button class="cf-knopf cf-knopf--leise">Beitrag ausblenden</button>
+        <label>Reason <input type="text" name="grund" maxlength="200" placeholder="shown in the Control Panel"></label>
+        <button class="cf-knopf cf-knopf--leise">Hide post</button>
     </form>
 @endif
 
 <section class="cf-block">
-    <h2>{{ $kommentare->count() }} {{ $kommentare->count() === 1 ? 'Kommentar' : 'Kommentare' }}</h2>
+    <h2>{{ $kommentare->count() }} {{ $kommentare->count() === 1 ? 'comment' : 'comments' }}</h2>
     <ul class="cf-kommentare">
         @foreach($kommentare as $k)
             <li class="{{ $k['c']->parent_id ? 'cf-kommentar cf-kommentar--antwort' : 'cf-kommentar' }}">
-                <p class="cf-klein"><strong>{{ $k['autor'] }}</strong> · {{ $k['c']->created_at?->format('d.m.Y H:i') }}</p>
+                <p class="cf-klein"><strong>{{ $k['autor'] }}</strong> · {{ $k['c']->created_at?->format('j M Y, H:i') }}</p>
                 <div class="cf-text">{!! $k['c']->body !!}</div>
                 <div class="cf-reaktionen cf-reaktionen--klein">
                     @foreach($arten as $schluessel => $name)
@@ -49,11 +49,11 @@
     @if($nutzer)
         <form method="post" action="/chorfinder/community/beitrag/{{ $p->id }}/kommentar" class="cf-formular">
             @csrf
-            <label>Kommentar <textarea name="text" rows="3" required maxlength="3000">{{ old('text') }}</textarea></label>
-            <button class="cf-knopf">Kommentieren</button>
+            <label>Comment <textarea name="text" rows="3" required maxlength="3000">{{ old('text') }}</textarea></label>
+            <button class="cf-knopf">Post comment</button>
         </form>
     @else
-        <p class="cf-leer">Zum Kommentieren oben eine Demo-Person wählen.</p>
+        <p class="cf-leer">Pick a demo person at the top to comment.</p>
     @endif
 </section>
 @endsection

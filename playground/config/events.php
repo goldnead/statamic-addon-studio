@@ -39,12 +39,12 @@ return [
     ],
 
     'types' => [
-        'workshop' => 'Werkstatt',
-        'masterclass' => 'Meisterkurs',
-        'concert' => 'Konzert',
-        'rehearsal' => 'Probe',
-        'course_session' => 'Kurstermin',
-        'other' => 'Sonstiges',
+        'workshop' => 'Workshop',
+        'masterclass' => 'Masterclass',
+        'concert' => 'Concert',
+        'rehearsal' => 'Rehearsal',
+        'course_session' => 'Course session',
+        'other' => 'Other',
     ],
 
     /*
@@ -68,7 +68,7 @@ return [
 
         // Der Rückfall, wenn keine Marke aufgelöst ist. Ohne ihn heißt der
         // Kalender im Telefon „Statamic", weil das der Anwendungsname ist.
-        'name' => 'Nordlicht Studio, Termine',
+        'name' => 'Nordlicht Studio, Dates',
 
         /*
         | Ein Name je Marke.
@@ -87,10 +87,10 @@ return [
         */
 
         'names_per_brand' => [
-            'nordlicht' => 'Nordlicht Studio, Termine',
-            'chorwerkstatt' => 'Chorwerkstatt Nord, Kurse und Werkstätten',
-            'halbmond' => 'Kollektiv Halbmond, Livetermine',
-            'lindhorst' => 'Praxis Lindhorst, Sprechstunden',
+            'nordlicht' => 'Nordlicht Studio, Dates',
+            'chorwerkstatt' => 'Chorwerkstatt Nord, Courses and workshops',
+            'halbmond' => 'Kollektiv Halbmond, Live dates',
+            'lindhorst' => 'Praxis Lindhorst, Consultation hours',
         ],
 
         'past_days' => 1,

@@ -1,12 +1,12 @@
 ---
 id: 87aabd68-b9f1-416c-9a2e-ac211b6ee958
 blueprint: funnel_page
-title: 'Willkommen im Fanclub.'
+title: 'Welcome to the fan club.'
 slug: fanclub-danke
 brand: halbmond
 body: |
-  Der erste Brief geht diese Woche raus. Ab dem nächsten Vorausverkauf bist du zwei Tage früher dran.
-button_label: 'Zurück zur Band'
+  The first letter goes out this week. From the next advance sale on, you get in two days early.
+button_label: 'Back to the band'
 button_link: '/halbmond'
 noindex: true
 published: true

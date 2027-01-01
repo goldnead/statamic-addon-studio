@@ -1,7 +1,7 @@
-title: Chor
+title: Choir
 tabs:
   main:
-    display: Profil
+    display: Profile
     sections:
       -
         fields:
@@ -16,72 +16,72 @@ tabs:
             handle: city
             field:
               type: text
-              display: Stadt
+              display: City
               validate:
                 - required
           -
             handle: description
             field:
               type: textarea
-              display: Beschreibung
-              instructions: 'Das einzige Freitextfeld, das das Verzeichnis oeffentlich ausgibt.'
+              display: Description
+              instructions: 'The only free-text field the directory publishes publicly.'
           -
             handle: choir_type
             field:
               type: select
-              display: Art
+              display: Type
               options:
-                gemischt: Gemischter Chor
-                frauen: Frauenchor
-                maenner: Männerchor
-                kammer: Kammerchor
-                gospel: Gospel und Pop
-                jugend: Jugendchor
+                gemischt: Mixed choir
+                frauen: Women's choir
+                maenner: Men's choir
+                kammer: Chamber choir
+                gospel: Gospel and pop
+                jugend: Youth choir
           -
             handle: target_group
             field:
               type: select
-              display: Zielgruppe
+              display: 'Target group'
               options:
-                erwachsene: Erwachsene
-                jugend: Jugendliche
-                senioren: Senioren
-                alle: Alle Altersgruppen
+                erwachsene: Adults
+                jugend: Teenagers
+                senioren: Seniors
+                alle: All ages
           -
             handle: rehearsal
             field:
               type: text
-              display: Probe
-              instructions: 'Nur auf der Detailseite der Demo, nicht Teil der Verzeichnis-Ausgabe.'
+              display: Rehearsal
+              instructions: 'Only on the demo detail page, not part of the directory output.'
       -
-        display: Verzeichnis
+        display: Directory
         fields:
           -
             handle: visibility
             field:
               type: select
-              display: Sichtbarkeit
+              display: Visibility
               default: public
               options:
-                public: Öffentlich
-                private: Privat
+                public: Public
+                private: Private
           -
             handle: hidden
             field:
               type: toggle
-              display: 'Aus dem Verzeichnis genommen'
+              display: 'Removed from the directory'
               default: false
           -
             handle: lat
             field:
               type: float
-              display: Breitengrad
+              display: Latitude
               width: 50
           -
             handle: lng
             field:
               type: float
-              display: Längengrad
+              display: Longitude
               width: 50
   sidebar:
     display: Sidebar

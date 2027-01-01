@@ -1,10 +1,10 @@
 ---
 id: 25f3765e-8d7d-4e94-8064-2685d59de3af
 blueprint: email_template
-title: Anmelde-Link
-subject: 'Dein Anmelde-Link, {{ contact.first_name }}'
-preview: 'Ein Klick, und du bist drin.'
-description: 'Passwortloser Login. Trägt absichtlich zwei unbekannte Merge-Variablen, um "unbekannte Tags bleiben stehen" zu zeigen.'
+title: 'Login link'
+subject: 'Your login link, {{ contact.first_name }}'
+preview: 'One click and you are in.'
+description: 'Passwordless login. Deliberately carries two unknown merge variables, to show that "unknown tags stay in place".'
 layout: transactional
 body:
   -
@@ -12,19 +12,19 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'klick auf den Link, dann bist du angemeldet:'
+        text: 'click the link and you will be signed in:'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Jetzt anmelden'
+        text: 'Log in now'
         marks:
           -
             type: link
@@ -35,6 +35,6 @@ body:
     content:
       -
         type: text
-        text: 'Der Link läuft in {{ login.expires_in }} ab. Wenn du das nicht warst, ignorier diese Mail.'
+        text: 'The link expires in {{ login.expires_in }}. If this was not you, ignore this email.'
 brand: nordlicht
 ---

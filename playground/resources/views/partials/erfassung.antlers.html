@@ -68,7 +68,7 @@
 {{ form:create in="{formular}" action="/!/forms/{formular}?brand={marke ?? brand}" class="erfassung" }}
 
     {{ if success }}
-        <p class="erfassung-erfolg" role="status">Danke. Wir melden uns.</p>
+        <p class="erfassung-erfolg" role="status">Thank you. We will be in touch.</p>
     {{ /if }}
 
     {{ if errors }}
@@ -101,11 +101,11 @@
         Bot, der nichts ausfüllt, ist genau der, den diese Falle nicht fängt.
     #}}
     <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
-        <label>Bitte dieses Feld leer lassen
+        <label>Please leave this field empty
             <input type="text" name="{{ honeypot }}" value="" tabindex="-1" autocomplete="off">
         </label>
     </div>
 
-    <button type="submit" class="erfassung__knopf">Absenden</button>
+    <button type="submit" class="erfassung__knopf">Submit</button>
 
 {{ /form:create }}

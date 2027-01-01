@@ -1,16 +1,16 @@
 ---
 id: 77077ebf-2bf8-4db7-a36d-e2425f39d00e
 blueprint: funnel_page
-title: 'Fünf Sitzungen, frei wählbar'
+title: 'Five sessions, chosen freely'
 slug: karte-einstieg
 brand: lindhorst
-eyebrow: 'Vorauszahlung'
-intro: 'Zwei Jahre gültig, übertragbar, kurze Mails zwischendurch inklusive.'
+eyebrow: 'Prepayment'
+intro: 'Valid for two years, transferable, short emails in between included.'
 body: |
-  Fünf Sitzungen im Voraus, eingelöst, wann es passt. Zwei Jahre gültig, damit kein Druck entsteht, und übertragbar, falls jemand anderes sie besser gebrauchen kann.
+  Five sessions paid in advance, used whenever it suits you. Valid for two years so that no pressure builds up, and transferable in case someone else can make better use of them.
 
-  Zwischen den Sitzungen kurze Mails, wenn etwas zu beachten ist. Das gehört zur Karte dazu.
-button_label: 'Karte kaufen'
+  Between the sessions, short emails when something needs attention. That comes with the card.
+button_label: 'Buy the card'
 noindex: true
 published: true
 ---

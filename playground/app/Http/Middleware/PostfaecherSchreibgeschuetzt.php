@@ -33,7 +33,7 @@ class PostfaecherSchreibgeschuetzt
     {
         if (in_array($request->route()?->getName(), self::GESPERRT, true)) {
             return response()->json([
-                'message' => 'In der Demo sind die Postfächer schreibgeschützt. Hier wird kein echtes Postfach verbunden.',
+                'message' => 'Mailboxes are read-only in the demo. No real mailbox is connected here.',
             ], 403);
         }
 

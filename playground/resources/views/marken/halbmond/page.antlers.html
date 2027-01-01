@@ -80,7 +80,7 @@
             {{ if heading }}<h2>{{ heading | sanitize }}</h2>{{ /if }}
             <div class="hm-scroll">
             <table class="hm-dates">
-                <thead><tr><th>Datum</th><th>Stadt</th><th>Laden</th><th>Status</th></tr></thead>
+                <thead><tr><th>Date</th><th>City</th><th>Venue</th><th>Status</th></tr></thead>
                 <tbody>
                 {{ items }}
                     <tr>
@@ -119,5 +119,5 @@
 
 {{ unless sections }}
     <h1 class="hm-lang">{{ title | sanitize }}</h1>
-    <p class="hm-empty">Hier steht noch nichts. Wirklich nichts.</p>
+    <p class="hm-empty">There is nothing here yet. Really nothing.</p>
 {{ /unless }}

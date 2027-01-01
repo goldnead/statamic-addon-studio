@@ -1,16 +1,16 @@
 ---
 id: d28a90c7-64fb-4378-abab-84f06233b60b
 blueprint: funnel_page
-title: 'Ein Jahr Begleitung'
+title: 'A year of ongoing coaching'
 slug: mitgliedschaft-einstieg
 brand: chorwerkstatt
-eyebrow: 'Mitgliedschaft'
-intro: 'Vier Werkstatttage, Sprechstunde, Übungsarchiv. Ein Chorjahr, endet am 31. Juli.'
+eyebrow: 'Membership'
+intro: 'Four workshop days, video consultation, exercise archive. One choir year, ending on 31 July.'
 body: |
-  Die Mitgliedschaft gilt für dein Chor, nicht für eine Person: Wer im Chor singt oder führt, darf alles nutzen. Vier Werkstatttage verteilt übers Jahr, eine Sprechstunde im Monat, das Übungsarchiv mit allen Aufarbeitungen.
+  Membership applies to your choir, not to one person: anyone who sings in or leads the choir may use everything. Four workshop days spread across the year, one video consultation a month, and the exercise archive with all the recordings and their write-ups.
 
-  Abgerechnet wird einmalig für das Chorjahr. Es endet am 31. Juli, ein neues Jahr entscheidest du neu.
-button_label: 'Mitglied werden'
+  Billing is one-off for the choir year. It ends on 31 July; a new year is your decision to make again.
+button_label: 'Become a member'
 noindex: true
 published: true
 ---

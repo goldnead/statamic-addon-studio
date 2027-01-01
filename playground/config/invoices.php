@@ -93,7 +93,7 @@ return [
         ],
         'exemptions' => [
             'exempt_teaching' => [
-                'reason' => 'Steuerfrei nach § 4 Nr. 20 Buchst. a UStG.',
+                'reason' => 'VAT exempt under § 4 Nr. 20 Buchst. a UStG.',
                 'legal_basis' => '§ 4 Nr. 20 Buchst. a UStG',
             ],
         ],

@@ -7,12 +7,12 @@
 #}}
 {{ unless logged_in }}
 <div class="anmelden">
-    <p>Zum Ansehen anmelden als <code>{{ konto }}</code>, Passwort <code>{{ passwort }}</code>.</p>
+    <p>To view this, sign in as <code>{{ konto }}</code>, password <code>{{ passwort }}</code>.</p>
     {{ user:login_form :redirect="page:url" }}
         {{ if errors }}<p class="fehler">{{ errors }}{{ value }} {{ /errors }}</p>{{ /if }}
-        <label>E-Mail <input type="email" name="email" value="{{ konto }}" required></label>
-        <label>Passwort <input type="password" name="password" required></label>
-        <button type="submit">Anmelden</button>
+        <label>Email <input type="email" name="email" value="{{ konto }}" required></label>
+        <label>Password <input type="password" name="password" required></label>
+        <button type="submit">Sign in</button>
     {{ /user:login_form }}
 </div>
 {{ /unless }}

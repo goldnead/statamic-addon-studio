@@ -3,7 +3,7 @@
     nur schmaler, denn eine Kasse soll nicht ablenken. Das Step-Markup liegt
     im Partial, diese Datei ist Gerüst und Kleid. #}}
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +38,7 @@
 </head>
 <body class="marke-chorwerkstatt">
     <header class="fn-top">
-        <a class="fn-brand" href="/chorwerkstatt" aria-label="Zur Chorwerkstatt Nord">
+        <a class="fn-brand" href="/chorwerkstatt" aria-label="Go to Chorwerkstatt Nord">
             <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
                 <circle cx="17" cy="17" r="16" fill="none" stroke="#14504a" stroke-width="1.5"/>
                 <path d="M9 22c0-7 3.5-12 8-12s8 5 8 12" fill="none" stroke="#14504a" stroke-width="1.5"/>
@@ -49,9 +49,9 @@
         {{# Zwei Funnels teilen sich dieses Gewand, und jeder führt zurück zu
             seiner eigenen Tür. #}}
         {{ if funnel:handle == "mitgliedschaft" }}
-            <a class="fn-back" href="/chorwerkstatt/mitgliedschaft">Zurück zur Übersicht</a>
+            <a class="fn-back" href="/chorwerkstatt/mitgliedschaft">Back to the overview</a>
         {{ else }}
-            <a class="fn-back" href="/chorwerkstatt">Zurück zur Chorwerkstatt</a>
+            <a class="fn-back" href="/chorwerkstatt">Back to Chorwerkstatt</a>
         {{ /if }}
     </header>
 
@@ -61,8 +61,8 @@
 
     <footer class="fn-foot">
         <span>&copy; {{ now format="Y" }} Chorwerkstatt Nord</span>
-        <a href="/chorwerkstatt/impressum">Impressum</a>
-        <a href="/chorwerkstatt/datenschutz">Datenschutz</a>
+        <a href="/chorwerkstatt/impressum">Legal notice</a>
+        <a href="/chorwerkstatt/datenschutz">Privacy</a>
         {{ consent:settings_link }}
     </footer>
     {{ consent:banner }}

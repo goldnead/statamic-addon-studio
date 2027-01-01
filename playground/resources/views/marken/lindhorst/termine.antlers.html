@@ -14,36 +14,36 @@
 <div class="lh-col">
 
 <section class="lh-block lh-hero">
-    <p class="lh-label">Termine</p>
-    <h1>Offene Sprechstunde</h1>
+    <p class="lh-label">Dates</p>
+    <h1>Open consultation hour</h1>
     <p class="lh-intro">
-        Einmal im Monat, eine Stunde, online. Keine Anmeldung, keine Tagesordnung.
-        Wer da ist, ist da.
+        Once a month, one hour, online. No registration, no agenda.
+        Whoever is there is there.
     </p>
 </section>
 
 {{ events:next }}
     <section class="lh-block">
         <div class="lh-cta">
-            <h2>Der nächste Termin</h2>
+            <h2>The next date</h2>
             <p>
-                {{ starts_at format="d.m.Y" }}, {{ starts_at format="H:i" }} bis {{ ends_at format="H:i" }} Uhr
+                {{ starts_at format="j M Y" }}, {{ starts_at format="H:i" }} to {{ ends_at format="H:i" }}
                 ({{ timezone }})
             </p>
             {{ if online }}
-                <p class="lh-note">Findet ausschließlich online statt: {{ online_url }}</p>
+                <p class="lh-note">Takes place online only: {{ online_url }}</p>
             {{ /if }}
-            <a class="lh-btn" href="{{ events:ics_url occurrence="{ id }" }}">In den Kalender</a>
+            <a class="lh-btn" href="{{ events:ics_url occurrence="{ id }" }}">Add to calendar</a>
         </div>
     </section>
 {{ /events:next }}
 
 <section class="lh-block">
-    <h2>{{ events:count from="now" include_cancelled="false" }} Termine stehen fest</h2>
+    <h2>{{ events:count from="now" include_cancelled="false" }} dates are set</h2>
     <ul class="lh-events">
         {{ events:upcoming }}
             <li>
-                <span class="lh-when">{{ starts_at format="d.m.Y" }}</span>
+                <span class="lh-when">{{ starts_at format="j M Y" }}</span>
                 <span>
                     <span class="lh-what">{{ event:title }}</span><br>
                     <span class="lh-where">
@@ -56,24 +56,24 @@
 </section>
 
 <section class="lh-block">
-    <h2>Was hier nicht steht</h2>
+    <h2>What you will not find here</h2>
     <p class="lh-note">
-        Konzerte in diesem Kalender: {{ events:count type="concert" }}. Die Praxis gibt
-        keine. Ein Filter, der nichts trifft, liefert eine leere Liste und keine
-        Fehlermeldung, und genau so soll er sich anfühlen.
+        Concerts in this calendar: {{ events:count type="concert" }}. The practice gives
+        none. A filter that matches nothing returns an empty list and no error message,
+        and that is how it should feel.
     </p>
     <p class="lh-note">
-        Die interne Supervision am 24.09. ist ein privater Termin. Sie steht im
-        Control Panel und sonst nirgends: nicht in dieser Liste, nicht im Feed, und
-        auch nicht, wenn jemand ihre Adresse errät.
+        The internal supervision on 24 September is a private date. It exists in the
+        Control Panel and nowhere else: not in this list, not in the feed, and not even
+        if someone guesses its address.
     </p>
 </section>
 
 <section class="lh-block">
     <div class="lh-cta lh-cta--laut">
-        <h2>Kalender abonnieren</h2>
-        <p>Damit die nächste Sprechstunde von allein im Kalender auftaucht.</p>
-        <a class="lh-btn" href="{{ events:feed_url }}?brand=lindhorst">Kalender abonnieren</a>
+        <h2>Subscribe to the calendar</h2>
+        <p>So the next consultation hour shows up in your calendar by itself.</p>
+        <a class="lh-btn" href="{{ events:feed_url }}?brand=lindhorst">Subscribe to the calendar</a>
     </div>
 </section>
 

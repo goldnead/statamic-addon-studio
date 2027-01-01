@@ -1,5 +1,5 @@
 {{# Chorwerkstatt Nord — Randspalte links, Lesespalte rechts. #}}
-<a class="cw-skip" href="#inhalt">Zum Inhalt</a>
+<a class="cw-skip" href="#inhalt">Skip to content</a>
 <div class="cw-shell">
 
     <header class="cw-rail">
@@ -11,11 +11,11 @@
             </svg>
             <span class="cw-mark-text">
                 <b>Chorwerkstatt<br>Nord</b>
-                <span>Stimmbildung im Chor</span>
+                <span>Voice training for choirs</span>
             </span>
         </a>
 
-        <nav class="cw-nav" aria-label="Hauptbereiche">
+        <nav class="cw-nav" aria-label="Main sections">
             <ol>
                 {{ nav:collection:pages from="/chorwerkstatt" }}
                     {{ unless noindex }}<li><a href="{{ url }}"{{ if is_current }} aria-current="page"{{ /if }}>{{ title | sanitize }}</a></li>{{ /unless }}
@@ -24,7 +24,7 @@
         </nav>
 
         <div class="cw-rail-foot">
-            <p>Werkstatt in der Alten Schmiede<br>Bültenweg 14, 24103 Kiel</p>
+            <p>Workshop at Alte Schmiede<br>Bültenweg 14, 24103 Kiel</p>
             <p><a href="mailto:post@chorwerkstatt-nord.example">post@chorwerkstatt-nord.example</a></p>
         </div>
     </header>
@@ -35,8 +35,8 @@
 
     <footer class="cw-foot">
         <span>&copy; {{ now format="Y" }} Chorwerkstatt Nord</span>
-        <a href="/chorwerkstatt/impressum">Impressum</a>
-        <a href="/chorwerkstatt/datenschutz">Datenschutz</a>
+        <a href="/chorwerkstatt/impressum">Legal notice</a>
+        <a href="/chorwerkstatt/datenschutz">Privacy</a>
         {{ consent:settings_link }}
     </footer>
 

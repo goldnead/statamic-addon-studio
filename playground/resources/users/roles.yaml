@@ -1,9 +1,9 @@
-# Eine Agentur mit Kunden hat nicht einen Superuser, sie hat ein Team mit
-# unterschiedlichem Zugriff. Genau das ist der Fall, in dem sich Markenscoping
-# und Berechtigungen entscheiden — mit einem einzigen Superuser sieht jede
-# Berechtigung gleich aus, nämlich erlaubt.
+# An agency with clients does not have one superuser; it has a team with
+# different access. That is exactly the case where brand scoping and
+# permissions matter — with a single superuser every permission looks the
+# same, namely allowed.
 agentur:
-  title: Agentur
+  title: Agency
   permissions:
     - 'access cp'
     - 'view brands'
@@ -30,13 +30,13 @@ agentur:
     - 'revoke entitlements'
     - 'view leadhub'
     - 'manage leadhub contacts'
-    # statamic-inbox: lesen und antworten, NICHT 'manage inbox mailboxes'.
-    # Ein Postfach-Formular auf einer oeffentlichen Demo waere ein IMAP-Pruefer.
+    # statamic-inbox: read and reply, NOT 'manage inbox mailboxes'.
+    # A mailbox form on a public demo would be an IMAP checker.
     - 'view inbox'
     - 'reply inbox'
 
 redaktion:
-  title: Redaktion
+  title: Editorial
   permissions:
     - 'access cp'
     - 'view forms'
@@ -44,12 +44,12 @@ redaktion:
     - 'manage leadhub contacts'
     - 'view activity'
 
-# Chorfinder-Demo (directory, messaging, community, teams-Claims): die
-# Moderation eines Chorverzeichnisses. Sie sieht die drei Bereiche im CP und
-# darf Ansprueche auf Profile entscheiden (App\Claims\DemoClaimPolicy), sonst
-# nichts: kein Zahlungsverkehr, keine Marken, keine Einstellungen.
+# Chorfinder demo (directory, messaging, community, teams claims): the
+# moderation of a choir directory. This role sees the three areas in the CP
+# and may decide claims on profiles (App\Claims\DemoClaimPolicy), nothing
+# else: no payments, no brands, no settings.
 chorfinder_moderation:
-  title: 'Chorfinder-Moderation'
+  title: 'Chorfinder moderation'
   permissions:
     - 'access cp'
     - 'view directory'
@@ -60,7 +60,7 @@ chorfinder_moderation:
     - 'manage messaging'
 
 buchhaltung:
-  title: Buchhaltung
+  title: Accounting
   permissions:
     - 'access cp'
     - 'access payments utility'

@@ -1,10 +1,10 @@
 ---
 id: c4e52ca1-f06a-44a9-9a20-c6acd897a3ee
 blueprint: email_template
-title: 'Workshop-Platz bestätigt'
-subject: 'Dein Platz am {{ date }} steht, {{ contact.first_name }}'
-preview: 'Anmeldung und Zahlung sind da.'
-description: 'Beleg nach Anmeldung und Zahlung für einen Workshop.'
+title: 'Workshop place confirmed'
+subject: 'Your place on {{ date }} is set, {{ contact.first_name }}'
+preview: 'Registration and payment are in.'
+description: 'Receipt after registration and payment for a workshop.'
 layout: transactional
 body:
   -
@@ -18,21 +18,21 @@ body:
     content:
       -
         type: text
-        text: 'dein Platz ist gebucht. Wir haben '
+        text: 'your place is booked. We received '
       -
         type: text
-        text: "19,99\_EUR"
+        text: "€19.99"
         marks:
           -
             type: bold
       -
         type: text
-        text: ' am {{ date }} erhalten.'
+        text: ' on {{ date }}.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Bring bequeme Kleidung und etwas zu trinken mit. Noten stellen wir.'
+        text: 'Bring comfortable clothes and something to drink. We provide the scores.'
 brand: chorwerkstatt
 ---

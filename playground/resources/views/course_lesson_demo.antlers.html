@@ -22,7 +22,7 @@
 </style>
 
 <article class="lektion">
-  <p class="kicker">Lektion{{ course }} · {{ title }}{{ /course }}{{ if logged_in }} · angemeldet als {{ current_user:name }}{{ /if }}</p>
+  <p class="kicker">Lesson{{ course }} · {{ title }}{{ /course }}{{ if logged_in }} · signed in as {{ current_user:name }}{{ /if }}</p>
   <h1>{{ title }}</h1>
 
   {{ course }}
@@ -40,10 +40,10 @@
     <section class="kasten">
       <h2>Quiz: {{ assessment }}</h2>
       {{ if passed }}
-        <p>Bestanden mit {{ score }} Punkten.</p>
+        <p>Passed with {{ score }} points.</p>
       {{ else }}
-        <p>{{ if attempts > 0 }}{{ attempts }} Versuch, {{ score }} Punkte. Bestanden ab {{ pass_score }} Punkten.{{ else }}Noch nicht versucht. Bestanden ab {{ pass_score }} Punkten.{{ /if }}</p>
-        {{ if url }}<p><a href="{{ url }}">Zum Fragebogen</a></p>{{ /if }}
+        <p>{{ if attempts > 0 }}{{ attempts }} attempt(s), {{ score }} points. Pass mark: {{ pass_score }} points.{{ else }}Not attempted yet. Pass mark: {{ pass_score }} points.{{ /if }}</p>
+        {{ if url }}<p><a href="{{ url }}">Take the quiz</a></p>{{ /if }}
       {{ /if }}
     </section>
   {{ /courses:quiz }}
@@ -51,12 +51,12 @@
   {{ course }}
     {{ courses:team :course="slug" }}
       <section class="kasten">
-        <h2>Dein Team</h2>
-        <p>{{ left }} von {{ seats }} Plätzen frei.</p>
+        <h2>Your team</h2>
+        <p>{{ left }} of {{ seats }} seats available.</p>
         <ul>{{ members }}<li>{{ email }}</li>{{ /members }}</ul>
         {{ courses:team_form :course="slug" :redirect="page:url" }}
-          <label>E-Mail <input type="email" name="email" required></label>
-          <button type="submit">Ins Team holen</button>
+          <label>Email <input type="email" name="email" required></label>
+          <button type="submit">Add to team</button>
         {{ /courses:team_form }}
       </section>
     {{ /courses:team }}

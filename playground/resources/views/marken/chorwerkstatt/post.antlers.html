@@ -1,18 +1,18 @@
 <article class="cw-article">
     <header>
-        <p class="cw-label">Aus der Werkstatt</p>
+        <p class="cw-label">From the workshop</p>
         <h1>{{ title | sanitize }}</h1>
         <p class="cw-meta">
-            <time datetime="{{ date format='Y-m-d' }}">{{ date format="d.m.Y" }}</time>
+            <time datetime="{{ date format='Y-m-d' }}">{{ date format="j M Y" }}</time>
             {{ if author }}<span>{{ author }}</span>{{ /if }}
-            {{ unless published }}<span>Entwurf, nicht veröffentlicht</span>{{ /unless }}
+            {{ unless published }}<span>Draft, not published</span>{{ /unless }}
         </p>
     </header>
 
     {{ if standfirst }}<p class="cw-standfirst">{{ standfirst }}</p>{{ /if }}
 
-    <nav class="cw-toc" aria-label="Inhalt dieses Beitrags">
-        <p>Inhalt</p>
+    <nav class="cw-toc" aria-label="Contents of this post">
+        <p>Contents</p>
         <ol>
             {{ toc field="article" depth="4" }}
             <li>
@@ -27,7 +27,7 @@
 
     {{ if verwandt }}
     <section class="cw-block">
-        <h2>Weiterlesen</h2>
+        <h2>Read on</h2>
         <ul class="cw-postlist">
             {{ verwandt }}
             <li><h3><a href="{{ url }}">{{ title | sanitize }}</a></h3></li>

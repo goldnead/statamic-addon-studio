@@ -1,190 +1,186 @@
-# Das Demo-Projekt
+# The demo project
 
-Eine kleine Agentur, **Nordlicht Studio**, mit drei Kunden. Alle Addons der Familie zusammen
-installiert, jede Marke mit eigener Handschrift, der Handel gegen Mollies Testkonto.
+A small agency, **Nordlicht Studio**, with three clients. All addons of the family installed
+together, each brand with its own look, commerce running against Mollie's test account.
 
-Es ist zwei Dinge auf einmal, und das ist Absicht:
+It is two things at once, on purpose:
 
-1. **Ein Schauraum.** Jemandem zeigen, was die Familie kann, ohne eine Kundeninstallation
-   anzufassen.
-2. **Die einzige Probe, die alles gemeinsam fährt.** Jedes Addon hat seine eigene Testsuite und
-   keine davon weiß von den anderen. Zwanzig Addons in einer Site sind eine Lage, die sonst
-   niemand herstellt, und genau dort sind die Fehler.
+1. **A showroom.** Show someone what the family can do without touching a client installation.
+2. **The only test that runs everything together.** Every addon has its own test suite and none of
+   them knows about the others. Twenty addons in one site is a situation nobody else creates, and
+   that is exactly where the bugs are.
 
-Der zweite Zweck ist der wichtigere. Die Seed-Daten sind deshalb **absichtlich unangenehm**, nicht
-hübsch: siehe `app/Demo/DemoData.php`.
+The second purpose is the more important one. The seed data is therefore **deliberately awkward**,
+not pretty: see `app/Demo/DemoData.php`.
 
-## Die drei Kunden
+## The three clients
 
-| Handle | Name | Was sie verkaufen |
+| Handle | Name | What they sell |
 |---|---|---|
-| `chorwerkstatt` | Chorwerkstatt Nord | Kurs, Mitgliedschaft (Abo), Ausbildung (drei Raten), Workshop, ein kostenloses Freebie |
-| `halbmond` | Kollektiv Halbmond | Platte, Ticket, Fanclub (Abo) |
-| `lindhorst` | Praxis Lindhorst | Erstgespräch (gratis), Fünferkarte, Begleitung (Abo mit Testphase) |
+| `chorwerkstatt` | Chorwerkstatt Nord | Course, membership (subscription), training (three instalments), workshop, a free freebie |
+| `halbmond` | Kollektiv Halbmond | Record, ticket, fan club (subscription) |
+| `lindhorst` | Praxis Lindhorst | Intro session (free), five-session card, ongoing coaching (subscription with trial) |
 
-Dazu `nordlicht` als Vorgabemarke der Agentur und `sonderzeichen`, eine Marke, deren Name die
-Zeichen trägt, die eine Mail-Kopfzeile, eine URL und ein HTML-Attribut brechen.
+Plus `nordlicht` as the agency's default brand and `sonderzeichen`, a brand whose name carries the
+characters that break a mail header, a URL and an HTML attribute.
 
-## Aufbauen
+## Setting it up
 
-Das Demo ist aus einem frischen Klon wiederherstellbar, und das ist geprüft, nicht behauptet.
-Voraussetzung: die Geschwister-Repos liegen daneben (`../../statamic-*`) — das Playground bindet sie
-als Pfad-Repos ein, damit eine lokale Änderung sofort hier sichtbar ist.
+The demo can be rebuilt from a fresh clone, and that is tested, not just claimed. Requirement: the
+sibling repos sit next to it (`../../statamic-*`). The playground links them as path repositories, so
+a local change is visible here immediately.
 
 ```bash
 cp .env.example .env
-touch database/database.sqlite      # SQLite legt die Datei nicht selbst an
+touch database/database.sqlite      # SQLite does not create the file itself
 composer install
 php artisan key:generate
 
-# CACHE_STORE=array nur fuer diesen einen Aufruf: die .env stellt den Cache auf
-# `database`, und genau die Cache-Tabelle legt diese Migration erst an. Ohne den
-# Vorsatz laeuft `migrate` in "no such table: cache".
+# CACHE_STORE=array only for this one call: the .env sets the cache to
+# `database`, and this very migration creates the cache table. Without the
+# prefix, `migrate` runs into "no such table: cache".
 CACHE_STORE=array php artisan migrate --force
 
 php artisan demo:seed
 ```
 
-**Anmelden:** `mira@nordlicht.beispiel` / `demo-local-password`. Das Konto legt `SeedsTeam` an; es
-ist das einzige mit Superuser-Recht, die vier anderen sind absichtlich beschränkt. Bis 25.08.2026
-nannten README und diese Datei ein Konto `studio@local`, das kein Schritt erzeugt und das nicht im
-Repo liegt — wer den Klon aufbaute, kam nicht hinein.
+**Sign in:** `mira@nordlicht.beispiel` / `demo-local-password`. `SeedsTeam` creates the account; it
+is the only one with superuser rights, the other four are deliberately restricted. Until 25 August
+2026 the README and this file named an account `studio@local` that no step created and that is not
+in the repo: whoever rebuilt the clone could not get in.
 
-**Kein `vendor:publish --force`.** Seit die `config/` versioniert ist, würde das genau die
-Entscheidungen des Demos überschreiben, die den Aufbau tragen: den Produktkatalog, die
-Markenzuordnung, die Feature-Schalter von LeadHub, den Datei-Treiber für Nutzer. Der erste
-Klon-Aufbau ist daran gescheitert, und der Fehler sah aus wie ein Addon-Fehler. Was ein Addon an
-gebauten Dateien braucht (`public/vendor/…`), liegt bereits im Repo.
+**No `vendor:publish --force`.** Since `config/` is versioned, that would overwrite exactly the
+decisions of the demo that carry the setup: the product catalogue, the brand mapping, the LeadHub
+feature switches, the file driver for users. The first clone build failed on this, and the error
+looked like an addon bug. Whatever built files an addon needs (`public/vendor/…`) are already in the
+repo.
 
-`demo:seed` ist **wiederholbar**. Der zweite Lauf ist der, der die Fehler findet: er stößt auf
-alles, was sich nicht zweimal schreiben lässt, und genau das hat beim Bauen dieses Demos mehrere
-richtige Entscheidungen anderer Addons sichtbar gemacht (der Aktivitätslog lässt sich nicht ändern,
-die Statusspalte eines Zugangs ist vor Massenzuweisung geschützt, ein Schritt-Slug ist je Funnel
-eindeutig).
+`demo:seed` is **repeatable**. The second run is the one that finds the bugs: it hits everything that
+cannot be written twice, and that is exactly what exposed several correct decisions of other addons
+while this demo was being built (the activity log cannot be changed, the status column of an access
+grant is protected against mass assignment, a step slug is unique per funnel).
 
-`demo:seed --fresh` räumt die Handelsdaten vorher weg.
+`demo:seed --fresh` clears the commerce data first.
 
-### Die Reihenfolge ist nicht beliebig
+### The order is not arbitrary
 
-- **Team vor Leuten.** `SeedsCrm` weist Kontakte an CP-Konten zu; in einem frischen Klon gibt es
-  noch keins. Genau daran ist der erste Klon-Aufbau gestorben.
-- **Automationen vor Webhooks.** Die aus der Vorlage installierte Automation hängt am Auslöser
-  `webhook_manager.outbound_failed` und muss stehen, bevor der tote Empfänger feuert.
-- **Identität nach den Leuten.** Die Akteure der Aktivitäten sind die dortigen Kontakte.
+- **Team before people.** `SeedsCrm` assigns contacts to CP accounts; in a fresh clone there are
+  none yet. That is what killed the first clone build.
+- **Automations before webhooks.** The automation installed from the template hangs on the
+  `webhook_manager.outbound_failed` trigger and has to exist before the dead receiver fires.
+- **Identity after the people.** The actors of the activities are the contacts there.
 
-### Was der Aufbau erzeugt
+### What the setup creates
 
-86 der 105 Tabellen tragen Daten (Stand 16.09.2026, nach `demo:seed --fresh`). Die neunzehn
-leeren sind es aus einem Grund:
+86 of the 105 tables carry data (as of 16 September 2026, after `demo:seed --fresh`). The nineteen
+empty ones are empty for a reason:
 
-- `marketing_campaigns`, `marketing_templates` — der flat-Treiber, die Inhalte liegen als YAML
-  unter `content/marketing/` und sind dort **nicht** leer.
+- `marketing_campaigns`, `marketing_templates`: the flat driver, the content lives as YAML under
+  `content/marketing/` and is **not** empty there.
 - `marketing_message_events`, `funnel_mail_deliveries`, `leadhub_sync_logs`,
-  `payment_webhook_events`, `payment_chargebacks` — Laufzeitspuren. Sie entstehen, wenn wirklich
-  gesendet, geklickt, synchronisiert oder zurückgebucht wird, und nicht vorher.
-- `invoice_vat_id_checks` — keine Rechnung wartet auf eine Prüfung. Der Leerzustand sagt genau das.
-- `automation_settings`, `automation_opt_outs`, `leadhub_settings`, `webhook_settings` —
-  Einstellungs- und Abmeldespeicher, die erst beim Benutzen entstehen.
-- `users` (Statamic ist dort ein Datei-Store), `sessions`, `cache_locks`, `jobs`, `job_batches`,
-  `failed_jobs`, `password_reset_tokens` — Laravel und Statamic selbst.
+  `payment_webhook_events`, `payment_chargebacks`: runtime traces. They appear when something is
+  really sent, clicked, synced or charged back, not before.
+- `invoice_vat_id_checks`: no invoice is waiting for a check. The empty state says exactly that.
+- `automation_settings`, `automation_opt_outs`, `leadhub_settings`, `webhook_settings`: settings and
+  opt-out stores that only appear on use.
+- `users` (Statamic is a file store there), `sessions`, `cache_locks`, `jobs`, `job_batches`,
+  `failed_jobs`, `password_reset_tokens`: Laravel and Statamic themselves.
 
-**Diese Zählung gehört auf ein frisch geseedetes Demo, nicht auf die eigene Arbeitskopie.** Die
-lokale SQLite sammelt über viele Läufe Zeilen an, die kein Seeder mehr schreibt, und sieht
-deshalb voller aus als jeder Neuaufbau. Am 16.09.2026 standen lokal Umsatzzeilen, Widerrufe und
-Kündigungen, die auf der öffentlichen Demo nicht existierten. Wer wissen will, was ein Besucher
-sieht, zählt dort: `ssh … docker exec -u www-data … statamic-demo php -r '…'`.
+**This count belongs on a freshly seeded demo, not on your own working copy.** The local SQLite
+collects rows over many runs that no seeder writes any more, and therefore looks fuller than any
+rebuild. On 16 September 2026 there were revenue rows, withdrawals and cancellations locally that
+did not exist on the public demo. To know what a visitor sees, count there:
+`ssh … docker exec -u www-data … statamic-demo php -r '…'`.
 
-Genau ein Fehler steht danach im Log, und der ist gewollt: der Webhook-Ausgang auf `127.0.0.1:9`
-scheitert absichtlich, damit Wiederholungsplan, Fehlerklassifizierung und Sicherung etwas zu tun
-bekommen.
+Exactly one error is in the log afterwards, and it is intended: the outbound webhook to
+`127.0.0.1:9` fails on purpose, so that the retry schedule, error classification and circuit breaker
+have something to do.
 
-### Die Menge, und warum sie eine Ausnahme ist
+### The volume, and why it is an exception
 
-Jeder Seeder hier schreibt Zustände: je eine Zeile pro Fall, den ein Bildschirm rendern können
-muss. `SeedsInsights` ist der einzige, der stattdessen **Menge** schreibt — rund dreihundert
-Zahlungen über achtzehn Monate, mit Wachstum, Sommerloch, Dezemberspitze, Herkünften, zwei
-Währungen, Erstattungen, wiedergeholten Warenkörben und Bumps.
+Every seeder here writes states: one row for each case a screen has to be able to render.
+`SeedsInsights` is the only one that writes **volume** instead: around three hundred payments over
+eighteen months, with growth, a summer dip, a December peak, referral sources, two currencies,
+refunds, recovered carts and bumps.
 
-Der Grund ist `statamic-insights`. Ein Reporting-Addon beantwortet aus elf Zahlungen in drei
-Monaten keine einzige Frage, die jemand an ein Umsatzdiagramm stellt; ein leerer Verlauf sieht
-nicht nach wenig Umsatz aus, sondern nach einem kaputten Addon. Die Daten sind deshalb
-absichtlich **unauffällig** — die hässlichen Einzelfälle stehen weiter in `SeedsCommerce` und
-bleiben dort sichtbar, weil dreihundert Sonderfälle kein Hinweis mehr wären, sondern Rauschen.
+The reason is `statamic-insights`. With eleven payments over three months a reporting addon cannot
+answer a single question anyone asks a revenue chart; an empty history does not look like little
+revenue but like a broken addon. The data is therefore deliberately **unremarkable**. The ugly
+individual cases stay in `SeedsCommerce` and remain visible there, because three hundred special
+cases would no longer be a hint but noise.
 
-Drei Dinge hängen daran und sind beim Bauen aufgefallen:
+Three things depend on this and came up while building:
 
-- **Reihenfolge.** `SeedsInsights` läuft **nach** `SeedsInvoices`. Der Rechnungs-Seeder schreibt
-  jeder bezahlten Zahlung eine Rechnung, und dreihundert Demo-Rechnungen je Lauf wären eine
-  fortlaufende Nummernreihe, die niemand bestellt hat. Beide Stellen, die über alle Zahlungen
-  laufen (`SeedsInvoices`, `SeedsAutomations`), klammern die Menge über
-  `provider_id not like 'demo_ins_%'` aus.
-- **Die Agentur verkauft jetzt selbst.** Nordlicht Studio ist die Vorgabemarke: wer sich anmeldet,
-  landet dort. Ohne eigene Produkte wäre der erste Bildschirm des Schauraums eine leere
-  Umsatzansicht. Deshalb `studio-website` und `studio-betreuung` im Katalog.
-- **Ein Produkt je Bestellung.** `payment_items` ist eindeutig auf `(payment_id, product)` —
-  dieselben Noten als Bump und als Upsell sind kein zweiter Posten, sondern ein Abbruch.
+- **Order.** `SeedsInsights` runs **after** `SeedsInvoices`. The invoice seeder writes an invoice for
+  every paid payment, and three hundred demo invoices per run would be a consecutive number series
+  nobody asked for. Both places that run over all payments (`SeedsInvoices`, `SeedsAutomations`)
+  exclude the volume via `provider_id not like 'demo_ins_%'`.
+- **The agency now sells too.** Nordlicht Studio is the default brand: whoever signs in lands there.
+  Without its own products the first screen of the showroom would be an empty revenue view. Hence
+  `studio-website` and `studio-betreuung` in the catalogue.
+- **One product per order.** `payment_items` is unique on `(payment_id, product)`: the same sheet
+  music as bump and as upsell is not a second line item but an abort.
 
-### Suite-Runde vom 23.09.2026 (ThriveCart-Rundgang)
+### Suite round of 23 September 2026 (ThriveCart tour)
 
-Vier eigene Seeder, alle nach der Menge und nach den Rechnungen, alle wiederholbar. Zahlungen
-schreiben sie per `DB::table()` **ohne `PaymentPaid`**; `SeedsInvoices` und `SeedsAutomations`
-klammern sie über `DemoData::MENGEN_PRAEFIXE` aus (`demo_ins_`, `demo_abo_`, `demo_seats_`,
-`tr_affdemo_`). `--fresh` wischt zusätzlich `affiliate_commissions`, `affiliate_payouts`,
-`affiliate_referrals`, `offer_seats`, `offer_seat_pools`.
+Four own seeders, all after the volume and after the invoices, all repeatable. They write payments
+via `DB::table()` **without `PaymentPaid`**; `SeedsInvoices` and `SeedsAutomations` exclude them via
+`DemoData::MENGEN_PRAEFIXE` (`demo_ins_`, `demo_abo_`, `demo_seats_`, `tr_affdemo_`). `--fresh` also
+wipes `affiliate_commissions`, `affiliate_payouts`, `affiliate_referrals`, `offer_seats`,
+`offer_seat_pools`.
 
-| Seeder | Addon | Was entsteht (Marke Chorwerkstatt) |
+| Seeder | Addon | What gets created (brand Chorwerkstatt) |
 |---|---|---|
-| `SeedsAbos` | insights I1 | 57 Abos, rund 287 bezahlte Zyklen über 18 Monate: Mitgliedschaften mit Kündigungen, Preis rauf (Expansion) und runter (Kontraktion), Jahrespässe, Franken, zwei pausiert (mit `paused_at`, falls payments P1 migriert ist), zwei mit Pausen-Historie, ein ausgesetztes, zwei Testphasen, drei Ratenpläne |
-| `SeedsInvoiceExports` | invoices R1, R2 | Fünf eingefrorene Belege `NL2026-08-901` bis `-905` im August 2026: Inland 19 % und 7 %, OSS AT 20 %, OSS FI 25,5 %, Reverse Charge FR, eine Gutschrift. Nummern außerhalb des Zählers |
-| `SeedsOffers` | offers O1–O7 | `cw-workshop-spende` (Zahl, was du willst, ab 10 €, nur DE/AT/CH, Kurzlink `/go/workshop-herbst`, schaltet in zehn Tagen auf `/warteliste`), `cw-mitglied-monatlich` (Aufnahmegebühr 49 €), Gutschein `CHOR20` (erste drei Zahlungen, nur Hauptprodukt, funnelweit, Link + QR), `cw-stimmgruppe` (10 Plätze) mit einem gekauften Kontingent: Sofie hat angenommen, Alex ist eingeladen. Seiten `/workshop` und `/warteliste` |
-| `SeedsAffiliates` | affiliates X1–X3 | Fünf Partner (aktiv, aktiv mit 40 %, beantragt, Verband, gesperrt), Sätze auf `offer:cw-stimmgruppe` (25 %), `cw-notenpaket` (Bump 10 %), `cw-mitgliedschaft` (5 € fest, 6 Folgezahlungen), JV-Vertrag mit Jonas (30 %, einen Monat alt, noch fünf), 49 Klicks, sieben Verkäufe (Link, Bump, Gutschein `CLARA10`, JV, Festbetrag, einer ohne Partner), sieben Provisionen, eine bezahlte Auszahlung über 287,65 €. Seite `/chorwerkstatt/partner` |
+| `SeedsAbos` | insights I1 | 57 subscriptions, around 287 paid cycles over 18 months: memberships with cancellations, price up (expansion) and down (contraction), annual passes, Swiss francs, two paused (with `paused_at` if payments P1 is migrated), two with a pause history, one suspended, two trials, three instalment plans |
+| `SeedsInvoiceExports` | invoices R1, R2 | Five frozen documents `NL2026-08-901` to `-905` in August 2026: domestic 19 % and 7 %, OSS AT 20 %, OSS FI 25.5 %, reverse charge FR, one credit note. Numbers outside the counter |
+| `SeedsOffers` | offers O1–O7 | `cw-workshop-spende` (pay what you want, from €10, DE/AT/CH only, short link `/go/workshop-herbst`, switches to `/warteliste` in ten days), `cw-mitglied-monatlich` (sign-up fee €49), coupon `CHOR20` (first three payments, main product only, funnel-wide, link + QR), `cw-stimmgruppe` (10 seats) with one purchased allocation: Sofie accepted, Alex is invited. Pages `/workshop` and `/warteliste` |
+| `SeedsAffiliates` | affiliates X1–X3 | Five affiliates (active, active with 40 %, applied, association, blocked), rates on `offer:cw-stimmgruppe` (25 %), `cw-notenpaket` (bump 10 %), `cw-mitgliedschaft` (€5 fixed, 6 follow-up payments), JV contract with Jonas (30 %, one month old, five to go), 49 clicks, seven sales (link, bump, coupon `CLARA10`, JV, fixed amount, one without affiliate), seven commissions, one paid payout of €287.65. Page `/chorwerkstatt/partner` |
 
-`SeedsCourses` trägt seit derselben Runde K1 bis K6 im Kurs `einsingen-leiten`: Lektion
-`warum-einsingen` als Baukasten (Text, Hinweis, Spalten, Download, FAQ, Knopf), Drip am 15. des
-Monats, Woche 3 nur für die Gruppe `team` und den Tag „Chorleitung", Zahlungsausfall pausiert den
-Drip (Mo Lindqvist ist so pausiert), fünf Teamplätze, Paket `chorleitung-paket` (die Käuferin
-`kasse@chor.beispiel` hat es gekauft und eine Chorleiterin im Team). Die Quiz-Lektion
-`quiz-fundament` hängt am Fragebogen `cw-stimm-check` (bestanden ab 13 Punkten), Bärbel ist mit
-9 Punkten durchgefallen. `courses:install` läuft mit `--merge`, damit die neuen Felder in
-bestehende Blueprints kommen. Lektionen rendern über `course_lesson_demo`.
+Since the same round `SeedsCourses` carries K1 to K6 in the course `einsingen-leiten`: lesson
+`warum-einsingen` as a block builder (text, note, columns, download, FAQ, button), drip on the 15th
+of the month, week 3 only for the group `team` and the tag "Chorleitung" (choir direction), a failed
+payment pauses the drip (Mo Lindqvist is paused like that), five team seats, package
+`chorleitung-paket` (the buyer `kasse@chor.beispiel` bought it and has a choir director in the team).
+The quiz lesson `quiz-fundament` hangs on the questionnaire `cw-stimm-check` (pass mark 13 points),
+Bärbel failed with 9 points. `courses:install` runs with `--merge` so the new fields get into
+existing blueprints. Lessons render via `course_lesson_demo`.
 
-**Rundgang** (CP-Seiten mit `?brand=chorwerkstatt`):
+**Tour** (CP pages with `?brand=chorwerkstatt`):
 
-- Abo-Kennzahlen: `/cp/insights/subscriptions`, Berichte unter
-  `/cp/insights/reports/payments.mrr_movements` (und `subscription_cohorts`, `upcoming_charges`,
-  `subscription_forecast`). Nach einem Deploy `cache:clear`, Statamic cached die Nav-Adressen.
-- Steuerbericht: `/cp/utilities/invoice-exports?brand=chorwerkstatt&month=2026-08`
-- Angebote und Plätze: `/cp/utilities/offers` → „Workshop für die Stimmgruppe" → „Verkaufte
-  Plätze"; Gutscheine `/cp/utilities/coupons`; Kurzlink `/go/workshop-herbst?coupon=CHOR20`.
-  Verwaltungs- und Annahme-Link stehen nur im Mail-Log (Tokens sind zufällig, die Demo ist offen).
-- Partner: `/cp/affiliates/partners`, `…/commissions`, `…/payouts` (CSV), `…/jv`, `…/rates`.
-  Partnerbereich `/chorwerkstatt/partner`, angemeldet als `clara.brandt@partner.beispiel`.
-- Kurs: `/courses/einsingen-leiten/warum-einsingen` als `kasse@chor.beispiel`,
-  `/courses/stimme-grundlagen/quiz-fundament` als `baerbel@kurs.beispiel`.
+- Subscription metrics: `/cp/insights/subscriptions`, reports under
+  `/cp/insights/reports/payments.mrr_movements` (and `subscription_cohorts`, `upcoming_charges`,
+  `subscription_forecast`). After a deploy run `cache:clear`, Statamic caches the nav addresses.
+- Tax report: `/cp/utilities/invoice-exports?brand=chorwerkstatt&month=2026-08`
+- Offers and seats: `/cp/utilities/offers` → the workshop for the section → sold seats; coupons
+  `/cp/utilities/coupons`; short link `/go/workshop-herbst?coupon=CHOR20`. The management and accept
+  links are only in the mail log (tokens are random, the demo is open).
+- Affiliates: `/cp/affiliates/partners`, `…/commissions`, `…/payouts` (CSV), `…/jv`, `…/rates`.
+  Affiliate area `/chorwerkstatt/partner`, signed in as `clara.brandt@partner.beispiel`.
+- Course: `/courses/einsingen-leiten/warum-einsingen` as `kasse@chor.beispiel`,
+  `/courses/stimme-grundlagen/quiz-fundament` as `baerbel@kurs.beispiel`.
 
-Frontend-Konten haben alle `demo-local-password`; die Seiten zeigen ein Anmeldeformular
-(`partials/anmelden`). Kurzlinks und QR-Codes zeigen auf `https://demo.adriangoldner.dev`
-(`config/statamic-offers.php`, lokal per `OFFERS_LINKS_BASE_URL` umstellbar). Der Einwilligungsdienst
-`affiliates` steht in `config/statamic-consent.php`; ohne ihn setzt das Partnerprogramm nie einen
-Keks.
+All frontend accounts use `demo-local-password`; the pages show a sign-in form (`partials/anmelden`).
+Short links and QR codes point to `https://demo.adriangoldner.dev` (`config/statamic-offers.php`,
+locally changeable via `OFFERS_LINKS_BASE_URL`). The consent service `affiliates` is in
+`config/statamic-consent.php`; without it the affiliate programme never sets a cookie.
 
-#### Zweite Runde: payments, funnels, automations
+#### Second round: payments, funnels, automations
 
-| Seeder | Addon | Was entsteht |
+| Seeder | Addon | What gets created |
 |---|---|---|
-| `SeedsAbos` (erweitert) | payments P1–P3, O6 | `abo48` pausiert im Kundenkonto bis in fünf Wochen, mit einer früheren Pause im Verlauf; `abo49` im CP pausiert ohne Termin; `abo38` von Plus auf Mitgliedschaft gewechselt (`meta.switches`), Karte läuft in sechs Wochen ab; `abo58` mit `CHOR20` auf den ersten drei Zyklen (zwei bezahlt zu 15,20 €). Die zwei „zurück aus der Pause" zeigen fortgesetzte Abos |
-| `SeedsCommerce` (Katalog) | payments P1, P2, P4, P9 | `cw-mitgliedschaft` pausierbar, wechselbar auf `cw-mitgliedschaft-plus` und `cw-jahrespass` (beide neu im Katalog); der Jahrespass ersetzt eine laufende Mitgliedschaft; die Ausbildung in Raten ist im Kundenkonto nicht selbst kündbar. Zahlungen tragen jetzt ihre Marke |
-| `SeedsKundenkonto` | payments P7, P9 | Markeneinstellungen Chorwerkstatt: Begrüßung, Pausieren und Wechseln erlaubt, Sperrliste `wegwerf.example` |
-| `SeedsSuiteKasse` | funnels F1–F7 | Funnel `suite-kasse`: Angebote `sk-workshop` (zwei Zahlweisen, DE/AT/CH), Bumps `sk-noten` und `sk-aufnahme` mit Regeln je Zahlweise, `sk-spende` (Betragsfeld), A/B-Test auf Kauf mit 200 Besuchen, drei bis zehn Tage alt (B gewinnt 42:10; funnels entscheidet erst ab 100 Besuchen je Fassung, deren letzter einen Tag alt ist), `SUITE10`, In-App-Hinweis, Tracking-Schnipsel, Pixel-ID als Platzhalter. Seite `/einbetten-beispiel` |
-| `SeedsSuiteAutomations` | automations A1, A2 | Zehn Abläufe unter Chorwerkstatt, je ein Auslöser und ein Log-Knoten (keine Mail), alle `sync`. Drei echte Durchläufe mit gesetzter Marke: Abo pausiert, Kurs eingeschrieben, Upsell abgelehnt |
+| `SeedsAbos` (extended) | payments P1–P3, O6 | `abo48` paused in the customer account until five weeks from now, with an earlier pause in the history; `abo49` paused in the CP without a date; `abo38` switched from Plus to membership (`meta.switches`), card expires in six weeks; `abo58` with `CHOR20` on the first three cycles (two paid at €15.20). The two "back from pause" ones show resumed subscriptions |
+| `SeedsCommerce` (catalogue) | payments P1, P2, P4, P9 | `cw-mitgliedschaft` pausable, switchable to `cw-mitgliedschaft-plus` and `cw-jahrespass` (both new in the catalogue); the annual pass replaces a running membership; the instalment training cannot be cancelled by the customer in the account. Payments now carry their brand |
+| `SeedsKundenkonto` | payments P7, P9 | Chorwerkstatt brand settings: greeting, pausing and switching allowed, block list `wegwerf.example` |
+| `SeedsSuiteKasse` | funnels F1–F7 | Funnel `suite-kasse`: offers `sk-workshop` (two payment options, DE/AT/CH), bumps `sk-noten` and `sk-aufnahme` with rules per payment option, `sk-spende` (amount field), A/B test on purchase with 200 visits, three to ten days old (B wins 42:10; funnels only decides from 100 visits per variant, the last of which is one day old), `SUITE10`, in-app notice, tracking snippet, pixel ID as placeholder. Page `/einbetten-beispiel` |
+| `SeedsSuiteAutomations` | automations A1, A2 | Ten workflows under Chorwerkstatt, each with one trigger and one log node (no mail), all `sync`. Three real runs with a set brand: subscription paused, course enrolled, upsell declined |
 
-Der Einwilligungsdienst `meta_pixel` steht in `config/statamic-consent.php`. `FUNNELS_META_CAPI_TOKEN`
-ist auf der Demo **nicht** gesetzt; es geht nichts an Meta. Captcha und Warenkorb-Abbruch-Mails
-bleiben aus (echte Schlüssel, echte Mails).
+The consent service `meta_pixel` is in `config/statamic-consent.php`. `FUNNELS_META_CAPI_TOKEN` is
+**not** set on the demo; nothing goes to Meta. Captcha and abandoned-cart emails stay off (real keys,
+real mail).
 
-**Neue Vorlagen der Addons.** `resources/views/vendor/` ist ignoriert, die veröffentlichten
-Vorlagen kommen nicht mit dem Build. `deploy/rollout.sh` schreibt die von payments (Kundenkonto)
-und funnels (Kasse) deshalb bei jedem Ausrollen mit `--force` neu. Lokal einmal:
+**New addon templates.** `resources/views/vendor/` is ignored, the published templates do not come
+with the build. `deploy/rollout.sh` therefore rewrites those of payments (customer account) and
+funnels (checkout) with `--force` on every rollout. Locally once:
 
 ```bash
 php artisan vendor:publish --tag=statamic-payments-views --force
@@ -192,181 +188,177 @@ php artisan vendor:publish --tag=statamic-funnels-views --force
 php artisan vendor:publish --tag=statamic-funnels --force   # embed.js, funnels.css
 ```
 
-**Rundgang, zweite Runde:**
+**Tour, second round:**
 
-- Abos: `/cp/utilities/subscriptions?brand=chorwerkstatt`, suchen nach `abo48`, `abo38`, `abo58`.
-- Kundenkonto: `/!/statamic-payments/konto/anmelden`, Adresse `abo48@beispiel.de`; der
-  Anmeldelink steht im Mail-Log. Dort „Pausiert bis …" mit „Fortsetzen". Mit `abo38@beispiel.de`
-  der Wechsel.
-- Kasse: `/f/suite-kasse/kasse?coupon=SUITE10` (Fassung B, Gutschein vorbelegt, Land, „Für die
-  Stimmgruppe" kreuzt die Übe-Aufnahmen an), `/f/suite-kasse/aufzeichnung` (Betragsfeld). Mit
-  einem Instagram- oder Facebook-Browser erscheint der Hinweis, im normalen Browser zu öffnen.
-- CP: `/cp/utilities/funnels` → „Suite: Kasse mit Regeln" (A/B, Bump-Regeln, Einstellungen).
-- Abläufe: `/cp/automations`, Durchläufe unter `/cp/automations/runs`.
+- Subscriptions: `/cp/utilities/subscriptions?brand=chorwerkstatt`, search for `abo48`, `abo38`,
+  `abo58`.
+- Customer account: `/!/statamic-payments/konto/anmelden`, address `abo48@beispiel.de`; the sign-in
+  link is in the mail log. There you see the subscription paused until a date, with a resume action.
+  Use `abo38@beispiel.de` for the switch.
+- Checkout: `/f/suite-kasse/kasse?coupon=SUITE10` (variant B, coupon prefilled, country, the section
+  option ticks the practice recordings), `/f/suite-kasse/aufzeichnung` (amount field). With an
+  Instagram or Facebook browser a notice appears to open the page in a normal browser.
+- CP: `/cp/utilities/funnels` → the suite checkout with rules (A/B, bump rules, settings).
+- Workflows: `/cp/automations`, runs under `/cp/automations/runs`.
 
-**Webhook-Brücken (24.09.2026).** `SeedsSuiteWebhooks` legt in Chorwerkstatt drei ausgehende
-Webhooks auf Suite-Momente an: `payments.subscription_paused`, `offers.seat_accepted`,
-`courses.learner_enrolled`. Ziel ist `https://example.invalid/hook`; `.invalid` löst nie auf,
-jede Zustellung scheitert sofort und steht als Zeile mit Fehler in der Lieferliste. Die
-Zustellungen entstehen im Seed-Lauf durch die echten Ereignisse (Plätze von Sofie und Tom,
-pausiertes Abo, Einschreibung). Dazu der Ablauf `platz-angenommen` in automations. Rundgang:
-Webhooks → Ausgehend → „Platz angenommen an die Teamliste" (gruppierte Auslöser, Payload-Vorschau),
-Lieferungen.
+**Webhook bridges (24 September 2026).** `SeedsSuiteWebhooks` creates three outbound webhooks on
+suite moments in Chorwerkstatt: `payments.subscription_paused`, `offers.seat_accepted`,
+`courses.learner_enrolled`. The target is `https://example.invalid/hook`; `.invalid` never resolves,
+every delivery fails immediately and shows as a row with an error in the delivery list. The
+deliveries are created during the seed run by the real events (seats of Sofie and Tom, paused
+subscription, enrolment). Plus the matching seat-accepted workflow in automations. Tour: Webhooks →
+Outbound → the seat-accepted webhook to the team list (grouped triggers, payload preview),
+deliveries.
 
-Veröffentlichte Sprachdateien von webhook-manager (`resources/lang/vendor/webhook-manager`,
-`lang/vendor/webhook-manager`, beide ignoriert) überdecken die Labels des Pakets. Nicht
-veröffentlichen; das Addon braucht sie nicht.
+Published language files of webhook-manager (`resources/lang/vendor/webhook-manager`,
+`lang/vendor/webhook-manager`, both ignored) override the labels of the package. Do not publish them;
+the addon does not need them.
 
-**Einbetten von einer eigenen Seite aus (F4).** Die Demo kann keine fremde Herkunft stellen.
-`/einbetten-beispiel` zeigt den Schnipsel und führt ihn auf derselben Herkunft einmal vor. So
-geht es von außen:
+**Embedding from a page of your own (F4).** The demo cannot provide a foreign origin.
+`/einbetten-beispiel` shows the snippet and runs it once on the same origin. From outside:
 
-1. Im CP unter Funnels → „Suite: Kasse mit Regeln" → Einstellungen die Herkunft der eigenen Seite
-   unter „Einbetten" eintragen, z. B. `http://localhost:8000` (Schema, Host, Port, ohne Pfad).
-2. Eine HTML-Datei mit dem Schnipsel von `/einbetten-beispiel` anlegen und von genau dieser
-   Herkunft ausliefern (`python3 -m http.server 8000`), nicht als `file://`.
-3. Popup und eingebettete Kasse laden. Ohne Eintrag verweigert der Browser den Rahmen
-   (`frame-ancestors` in der Antwort der Kasse), das Popup öffnet sich dann als neues Fenster.
+1. In the CP under Funnels → the suite checkout → Settings, add the origin of your own page under
+   embedding, e.g. `http://localhost:8000` (scheme, host, port, no path).
+2. Create an HTML file with the snippet from `/einbetten-beispiel` and serve it from exactly this
+   origin (`python3 -m http.server 8000`), not as `file://`.
+3. Load the popup and the embedded checkout. Without the entry the browser refuses the frame
+   (`frame-ancestors` in the checkout's response), and the popup then opens as a new window.
 
-Der nächtliche Reset nimmt den Eintrag wieder heraus.
+The nightly reset removes the entry again.
 
-### Postfach (statamic-inbox, 25.09.2026)
+### Inbox (statamic-inbox, 25 September 2026)
 
-`SeedsInbox` legt unter `nordlicht` das Postfach „Studio" (`hallo@nordlicht.beispiel`) mit fünf
-Gesprächen an: ein Verlauf mit Henrike Albers (LeadHub-Kontakt, drei Mails, die letzte mit Zitat
-und ungelesen), ein HTML-Newsletter mit blockierten entfernten Bildern, eine Anfrage ohne Kontakt,
-eine Rechnungsfrage im Status „wartet", ein erledigter Dank. Die Mails laufen durch den echten
-Abrufer des Addons, aber aus einem Server im Speicher. CP: `/cp/inbox`.
+`SeedsInbox` creates the mailbox "Studio" (`hallo@nordlicht.beispiel`) under `nordlicht` with five
+conversations: a thread with Henrike Albers (LeadHub contact, three mails, the last one with a quote
+and unread), an HTML newsletter with blocked remote images, an enquiry without a contact, an invoice
+question in status "waiting", and a completed thank-you. The mails run through the addon's real
+fetcher, but from an in-memory server. CP: `/cp/inbox`.
 
-**Die Demo erreicht nie einen Mailserver.** Drei Sicherungen, jede reicht allein:
+**The demo never reaches a mail server.** Three safeguards, each sufficient on its own:
 
-1. `AppServiceProvider` bindet `MailboxClientFactory` an `App\Demo\Postfach\DemoImapServerFactory`
-   (Speicher, `inbox:fetch` findet nichts, der Verbindungstest gelingt ohne Verbindung) und
-   `TransportFactory` an `DemoSmtp` (Antworten gehen ins Systemlog). Wichtig: das Addon sendet
-   über den SMTP des Postfachs, nicht über den Mailer der Site. `MAIL_MAILER=log` allein griffe
-   hier nicht.
-2. `PostfaecherSchreibgeschuetzt` beantwortet Anlegen, Ändern und Verbindungstest eines Postfachs
-   mit 403. Das Demo-Konto ist Superuser, ein entzogenes Recht griffe dort nicht. Ansehen geht.
-3. Die Hosts des Postfachs liegen unter `.invalid`.
+1. `AppServiceProvider` binds `MailboxClientFactory` to `App\Demo\Postfach\DemoImapServerFactory`
+   (memory, `inbox:fetch` finds nothing, the connection test succeeds without a connection) and
+   `TransportFactory` to `DemoSmtp` (replies go to the system log). Important: the addon sends via
+   the mailbox's SMTP, not via the site mailer. `MAIL_MAILER=log` alone would not catch it.
+2. `PostfaecherSchreibgeschuetzt` answers creating, changing and testing a mailbox with 403. The demo
+   account is a superuser, a revoked permission would not apply there. Viewing works.
+3. The mailbox hosts are under `.invalid`.
 
-Die Rolle `agentur` hat `view inbox` und `reply inbox`, nicht `manage inbox mailboxes`. Einen
-Scheduler hat die Demo nicht; `inbox:fetch` liefe ohnehin gegen den leeren Speicher-Server.
+The role `agentur` has `view inbox` and `reply inbox`, not `manage inbox mailboxes`. The demo has no
+scheduler; `inbox:fetch` would run against the empty in-memory server anyway.
 
 ## Mollie
 
-Der Playground nimmt einen **Testschlüssel** aus `MOLLIE_KEY` und fährt dann gegen Mollies echtes
-Testkonto. Ohne Schlüssel fällt er auf `App\Support\PlaygroundGateway` zurück. Ein **Live-Schlüssel
-wird abgelehnt**: eine Demo, die behauptet echt bezahlt zu haben, während sie eine Attrappe fragt,
-ist schlimmer als eine, die zugibt keinen Schlüssel zu haben.
+The playground takes a **test key** from `MOLLIE_KEY` and then runs against Mollie's real test
+account. Without a key it falls back to `App\Support\PlaygroundGateway`. A **live key is refused**: a
+demo that claims to have paid for real while asking a dummy is worse than one that admits it has no
+key.
 
-Mollie prüft, ob die Webhook-Adresse von **seiner** Seite erreichbar ist, und lehnt `localhost` mit
-422 ab. Der Playground setzt deshalb `webhook_url => false` und **holt** den Zustand statt ihn
-geschoben zu bekommen:
+Mollie checks whether the webhook address is reachable from **its** side and rejects `localhost` with
+422. The playground therefore sets `webhook_url => false` and **fetches** the state instead of having
+it pushed:
 
 ```bash
-php artisan demo:poll        # alles, was noch offen ist
-php artisan demo:poll 49     # eine bestimmte Zahlung
+php artisan demo:poll        # everything still open
+php artisan demo:poll 49     # one specific payment
 ```
 
-Das ist dieselbe Methode, die auch die Webhook-Route ruft. Für den Betrieb ist es **falsch**: wer
-den Tab schließt, wird von einem Webhook nachverfolgt und von nichts anderem.
+This is the same method the webhook route calls. For production it is **wrong**: whoever closes the
+tab is followed up by a webhook and by nothing else.
 
-Testkarte: `4242 4242 4242 4242`, ein Ablaufdatum in der Zukunft, drei beliebige Ziffern als CVC.
+Test card: `4242 4242 4242 4242`, an expiry date in the future, any three digits as CVC.
 
-## Was absichtlich kaputt ist
+## What is broken on purpose
 
-Nicht anfassen, das ist der Punkt:
+Do not touch, that is the point:
 
-- **Angebote**, die auf ein Produkt zeigen, das es nicht gibt oder das der Katalog ablehnt
-- **Produkte** mit negativem Preis, einem Preis als Text, ohne Preis, und eines mit einem Punkt im
-  Handle
-- Eine **Produktzeile, die die Konfiguration überschatten will** (`cw-kurs`, 259,00 statt 249,00:
-  die Konfiguration gewinnt, und der Bildschirm sagt das), und ein **Produktzeiger auf ein Konzert,
-  das nie angelegt wurde** (`sz-phantom`: markiert und über der Tabelle gezählt)
-- **Gutscheine**, die abgelaufen, noch nicht gestartet, aufgebraucht oder auf 500 % getippt sind
-- Ein **Abo**, das der Anbieter nie bestätigt hat, und eines, das er gesperrt hat
-- Der Funnel **`sackgassen`**: eine Schleife, eine Waise, eine Sackgasse, ein abgeschalteter Schritt
-  mittendrin, ein Slug der wie ein Addon-Pfad aussieht, und eine Beschriftung über 200 Zeichen
-- Der Funnel **`vinyl`** hat eine Frist, die schon vorbei ist
-- Ein Beitrag ohne Marke, einer mit Datum in der Zukunft, einer aus 1999, ein Entwurf
-- Ein **Webhook-Ausgang auf `127.0.0.1:9`**, der nie antwortet: er ist der einzige Fehler im Log
-  nach einem Aufbau, und er soll da sein. Ohne ihn hätten Wiederholungsplan,
-  Fehlerklassifizierung und Sicherung nichts zu tun
-- Ein **Termin in der Nacht der Zeitumstellung** (28.03.2027, 02:30 — die Stunde gibt es nicht) und
-  einer in einer anderen Zeitzone als sein Ereignis
-- Ein **Konto ohne jede Rolle** und eines, dessen Name `&`, `<` und Anführungszeichen trägt
-- Eine **Mailvorlage mit einem Platzhalter, den niemand füllt**: unbekannte Tags bleiben stehen,
-  statt still zu verschwinden
+- **Offers** pointing at a product that does not exist or that the catalogue rejects
+- **Products** with a negative price, a price as text, without a price, and one with a dot in the
+  handle
+- A **product row that tries to shadow the configuration** (`cw-kurs`, 259.00 instead of 249.00: the
+  configuration wins and the screen says so), and a **product pointer to a concert that was never
+  created** (`sz-phantom`: flagged and counted above the table)
+- **Coupons** that are expired, not yet started, used up or typed as 500 %
+- A **subscription** the provider never confirmed, and one it suspended
+- The funnel **`sackgassen`**: a loop, an orphan, a dead end, a disabled step in the middle, a slug
+  that looks like an addon path, and a label over 200 characters
+- The funnel **`vinyl`** has a deadline that is already over
+- A post without a brand, one dated in the future, one from 1999, one draft
+- An **outbound webhook to `127.0.0.1:9`** that never answers: it is the only error in the log after
+  a setup, and it is meant to be there. Without it the retry schedule, error classification and
+  circuit breaker would have nothing to do
+- A **date in the night of the clock change** (28 March 2027, 02:30, an hour that does not exist) and
+  one in a different time zone from its event
+- An **account without any role** and one whose name carries `&`, `<` and quotation marks
+- A **mail template with a placeholder nobody fills**: unknown tags stay in place instead of silently
+  disappearing
 
-## Der Aufbau im Code
+## The setup in code
 
 ```
-app/Demo/DemoData.php            Die unangenehmen Werte, an einer Stelle
-app/Demo/SeedsBrands.php         Fünf Marken
-app/Demo/SeedsCommerce.php       Katalog, Angebote, Gutscheine, Zahlungen, Abos
-app/Demo/SeedsProducts.php       Elf Produktdaten, alle sechs Arten, zwei absichtlich krumm
-app/Demo/SeedsTeam.php           Fünf Konten, drei Rollen, vier Markenzuordnungen
-app/Demo/SeedsCrm.php            Kontakte, Firmen, Aufgaben, Pipeline, Tags, Segmente, Sperren,
-                                 Freebies, Zugänge, Meldungen, Spuren
-app/Demo/SeedsFunnels.php        Vier Wege, einer davon absichtlich krumm
-app/Demo/SeedsEvents.php         Tour, Kurs, Sprechstunde, samt abgesagtem Termin
-app/Demo/SeedsEmailTemplates.php Vier Vorlagen, eine mit unbekanntem Platzhalter
-app/Demo/SeedsIdentity.php       Wer was getan hat: Kontakt, Anonym, CP-Konto, System
-app/Demo/SeedsAutomations.php    Sechs Rezepte, zehn der elf Logik-Knoten, ein roter Lauf
-app/Demo/SeedsWebhooks.php       Sechs Eingänge (je ein Prüfverfahren), ein toter Empfänger
-app/Demo/SeedsProof.php          Termine über den Cal.com-Weg, Einwilligungen über den echten Keks
-app/Demo/SeedsCampaign.php       Listen als YAML, eine Kampagne, ein echter Sendelauf
-app/Demo/SeedsAbos.php           57 Abos mit Verlauf für die Abo-Kennzahlen
-app/Demo/SeedsInvoiceExports.php Ein Steuermonat für den Rechnungsexport
-app/Demo/SeedsOffers.php         Spendenpreis, Aufnahmegebühr, Kurzlink, Plätze für Gruppen
-app/Demo/SeedsAffiliates.php     Partnerprogramm: Partner, Sätze, JV, Provisionen, Auszahlung
-app/Demo/SeedsKundenkonto.php    Markeneinstellungen für Kundenkonto und Kassenschutz
-app/Demo/SeedsSuiteKasse.php     Funnel suite-kasse: A/B, Bump-Regeln, Einbetten, Tracking
-app/Demo/SeedsSuiteAutomations.php Zehn Abläufe auf die neuen Auslöser, drei Durchläufe
-app/Demo/DemoSeiten.php          Seite anlegen und in den Baum hängen
+app/Demo/DemoData.php            The awkward values, in one place
+app/Demo/SeedsBrands.php         Five brands
+app/Demo/SeedsCommerce.php       Catalogue, offers, coupons, payments, subscriptions
+app/Demo/SeedsProducts.php       Eleven product records, all six types, two deliberately crooked
+app/Demo/SeedsTeam.php           Five accounts, three roles, four brand assignments
+app/Demo/SeedsCrm.php            Contacts, companies, tasks, pipeline, tags, segments, suppressions,
+                                 freebies, access grants, notifications, traces
+app/Demo/SeedsFunnels.php        Four paths, one of them deliberately crooked
+app/Demo/SeedsEvents.php         Tour, course, consultation hour, including a cancelled date
+app/Demo/SeedsEmailTemplates.php Four templates, one with an unknown placeholder
+app/Demo/SeedsIdentity.php       Who did what: contact, anonymous, CP account, system
+app/Demo/SeedsAutomations.php    Six recipes, ten of the eleven logic nodes, one red run
+app/Demo/SeedsWebhooks.php       Six inbound endpoints (one verification method each), one dead receiver
+app/Demo/SeedsProof.php          Bookings via the Cal.com path, consents via the real cookie
+app/Demo/SeedsCampaign.php       Lists as YAML, one campaign, one real send run
+app/Demo/SeedsAbos.php           57 subscriptions with history for the subscription metrics
+app/Demo/SeedsInvoiceExports.php One tax month for the invoice export
+app/Demo/SeedsOffers.php         Pay-what-you-want price, sign-up fee, short link, group seats
+app/Demo/SeedsAffiliates.php     Affiliate programme: affiliates, rates, JV, commissions, payout
+app/Demo/SeedsKundenkonto.php    Brand settings for customer account and checkout protection
+app/Demo/SeedsSuiteKasse.php     Funnel suite-kasse: A/B, bump rules, embedding, tracking
+app/Demo/SeedsSuiteAutomations.php Ten workflows on the new triggers, three runs
+app/Demo/DemoSeiten.php          Create a page and hang it into the tree
 app/Console/Commands/DemoSeed.php
 app/Console/Commands/DemoPoll.php
 ```
 
-**Alles geht durch die öffentlichen Fassaden der Addons, nie direkt aufs Modell.** Das ist die
-wichtigste Regel hier, und sie ist teuer gelernt: der frühere Seeder schrieb mit
-`Model::withoutGlobalScopes()->updateOrCreate()`. Dabei entstanden Werte, die die Addons gar nicht
-kennen (ein Abonnentenstatus `confirmed`, den es nicht gibt — also zeigte jedes Marketing-Dashboard
-null), falsche Skopierungen (ein hartes Bounce auf einer Marke statt global, also war ein totes
-Postfach anderswo mailbar) und halbe Aggregate (Freigaben ohne Berechtigung). Vor allem aber feuerte
-kein einziges Domain-Ereignis, weshalb `leadhub_events`, `suppression_events` und
-`lead_magnet_downloads` alle auf null standen. Ein Seeder, der die Zeile selbst schreibt, belegt
-nur, dass die Tabelle Spalten hat.
+**Everything goes through the public facades of the addons, never directly to the model.** This is
+the most important rule here, and it was expensive to learn: the earlier seeder wrote with
+`Model::withoutGlobalScopes()->updateOrCreate()`. That created values the addons do not know at all
+(a subscriber status `confirmed` that does not exist, so every marketing dashboard showed zero),
+wrong scoping (a hard bounce on one brand instead of globally, so a dead mailbox was mailable
+elsewhere) and half aggregates (grants without an entitlement). Above all, not a single domain event
+fired, which is why `leadhub_events`, `suppression_events` and `lead_magnet_downloads` were all at
+zero. A seeder that writes the row itself only proves that the table has columns.
 
-Der Katalog wird in `config/statamic-payments.php` geschrieben, nicht in eine Tabelle: ein Produkt
-ist Konfiguration, und ein Zahlungs-Addon, das Preise mitliefert, wäre falsch. Seit
-`statamic-products` liegt der Katalog **zweimal** da — Konfiguration als der alte Wohnsitz,
-Tabelle als der neue —, und eine Zeile existiert absichtlich in beiden. Die Konfiguration gewinnt,
-und genau das zeigt der Bildschirm.
+The catalogue is written into `config/statamic-payments.php`, not into a table: a product is
+configuration, and a payment addon that ships prices would be wrong. Since `statamic-products` the
+catalogue exists **twice** (configuration as the old home, table as the new one), and one row exists
+in both on purpose. The configuration wins, and that is exactly what the screen shows.
 
-## Sprache
+## Language
 
-`APP_LOCALE=de`. Die Addons liefern deutsche Sprachdateien mit, und ein Demo, in dem das Banner
-englisch und der Inhalt deutsch ist, sieht nach Halbfertigem aus statt nach einer Entscheidung. Für
-Screenshots im README eines Addons vorher auf `en` stellen.
+`APP_LOCALE=en`. The demo is public and its audience buys Statamic addons internationally, so the
+content, the templates and the Control Panel are in English. Invented names, street names,
+`.beispiel` domains, slugs and keys stay as they are.
 
-## Wie die Marken aussehen
+## What the brands look like
 
-Jede Marke bringt ihr eigenes Stylesheet in `public/marken/` mit und setzt darin auch die
-`--csnt-*`-Tokens des Einwilligungsbanners. Das ist der Punkt: dieselbe Mechanik, drei Handschriften.
-Chorwerkstatt petrol mit fast scharfen Ecken, Halbmond signalrot und rechtwinklig, Lindhorst salbei
-mit Pillen und Satzschrift. Wenn ein Banner in allen drei Marken gleich aussieht, ist ein Token
-verloren gegangen.
+Every brand brings its own stylesheet in `public/marken/` and sets the `--csnt-*` tokens of the
+consent banner in it. That is the point: the same mechanism, three looks. Chorwerkstatt petrol with
+almost sharp corners, Halbmond signal red and rectangular, Lindhorst sage with pills and sentence
+case. If a banner looks the same in all three brands, a token has been lost.
 
-## Marken umschalten
+## Switching brands
 
-Oben rechts im Control Panel. Das Dashboard begrüßt einen mit einem Wegweiser, der die drei Kunden
-mit ihren echten Zahlen zeigt und direkt dorthin springt — ohne ihn ist das Erste nach dem Anmelden
-ein leeres Dashboard auf einer Installation voller Daten.
+At the top right of the Control Panel. The dashboard greets you with a guide that shows the three
+clients with their real numbers and jumps straight there. Without it the first thing after signing in
+would be an empty dashboard on an installation full of data.
 
-**Was dabei auffällt und eine Entscheidung ist, keine Nebensache:** Kontakte, Termine, Abonnenten,
-Zugänge, Meldungen, Spuren und **Produktdaten** sind markengetrennt — eine Agentur mit drei Marken
-bekommt drei Kataloge. **Zahlungen, Angebote und Abos sind es nicht** —
-der ganze Handelsteil liegt in einem Topf, jeder mit Zahlungsrecht sieht alle Kunden. Fast alles hängt an einer Marke: Kontakte, Abonnenten, Sperren,
-Zugänge, Meldungen, Spuren, Webhooks. Auf der Agenturmarke ist deshalb wenig zu sehen, und das ist
-richtig so.
+**What stands out here, and is a decision, not a detail:** contacts, dates, subscribers, access
+grants, notifications, traces and **product data** are separated by brand: an agency with three brands
+gets three catalogues. **Payments, offers and subscriptions are not**: the whole commerce part is one
+pool, anyone with payment rights sees all clients. Almost everything hangs on a brand: contacts,
+subscribers, suppressions, access grants, notifications, traces, webhooks. That is why there is little
+to see on the agency brand, and that is intended.

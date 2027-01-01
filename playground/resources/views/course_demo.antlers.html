@@ -26,20 +26,20 @@
 </style>
 
 <article class="kurs">
-  <p class="kicker">Kurs{{ if logged_in }} · angemeldet als {{ current_user:name }}{{ else }} · nicht angemeldet{{ /if }}</p>
+  <p class="kicker">Course{{ if logged_in }} · signed in as {{ current_user:name }}{{ else }} · not signed in{{ /if }}</p>
   <h1>{{ title }}</h1>
   <p class="summary">{{ summary }}</p>
 
   {{ courses:progress :course="slug" }}
     <dl class="stand">
-      <div><dt>Fortschritt</dt><dd>{{ percent }} %</dd></div>
-      <div><dt>Lektionen</dt><dd>{{ completed_lessons }} von {{ total_lessons }}</dd></div>
+      <div><dt>Progress</dt><dd>{{ percent }} %</dd></div>
+      <div><dt>Lessons</dt><dd>{{ completed_lessons }} of {{ total_lessons }}</dd></div>
       <div><dt>Status</dt><dd>{{ status }}</dd></div>
     </dl>
   {{ /courses:progress }}
 
   {{ courses:continue :course="slug" }}
-    <a class="weiter" href="{{ url }}">Weiter mit: {{ title }}</a>
+    <a class="weiter" href="{{ url }}">Continue with: {{ title }}</a>
   {{ /courses:continue }}
 
   <ol>
@@ -47,13 +47,13 @@
     <li class="{{ if is_completed }}fertig{{ elseif is_locked }}gesperrt{{ /if }}">
       <strong>{{ title }}</strong>
       <span class="zustand">
-        {{ if is_completed }}erledigt
-        {{ elseif is_locked }}gesperrt: {{ lock_reason }}
-        {{ elseif item_type == 'quiz' }}{{ if is_test_out }}Einstufung offen{{ else }}Quiz offen{{ /if }}
+        {{ if is_completed }}done
+        {{ elseif is_locked }}locked: {{ lock_reason }}
+        {{ elseif item_type == 'quiz' }}{{ if is_test_out }}Placement open{{ else }}Quiz open{{ /if }}
         {{ elseif item_type == 'video' }}
-          {{ courses:form :course="page:slug" :lesson="slug" do="complete" :redirect="page:url" }}<button>Als gesehen markieren</button>{{ /courses:form }}
+          {{ courses:form :course="page:slug" :lesson="slug" do="complete" :redirect="page:url" }}<button>Mark as watched</button>{{ /courses:form }}
         {{ else }}
-          {{ courses:form :course="page:slug" :lesson="slug" do="acknowledge" :redirect="page:url" }}<button>Erledigt</button>{{ /courses:form }}
+          {{ courses:form :course="page:slug" :lesson="slug" do="acknowledge" :redirect="page:url" }}<button>Done</button>{{ /courses:form }}
         {{ /if }}
       </span>
       <span class="meta">{{ section_title }} · {{ item_type }} · {{ status }} · {{ completion_percent }} %</span>
@@ -62,7 +62,7 @@
   </ol>
 
   {{ unless {courses:progress :course="slug"} }}
-    <p class="gast">Die Lektionen sind für angemeldete Teilnehmende mit Zugang sichtbar.</p>
+    <p class="gast">Lessons are visible to signed-in participants with access.</p>
   {{ /unless }}
 
   {{ if slug == 'einsingen-leiten' }}

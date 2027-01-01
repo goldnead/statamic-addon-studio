@@ -111,7 +111,7 @@ class AppServiceProvider extends ServiceProvider
 
         if ($schluessel !== '') {
             throw new \RuntimeException(
-                'Der Playground nimmt nur einen Mollie-TEST-Schlüssel. Ein Live-Schlüssel würde echtes Geld bewegen.'
+                'The playground only accepts a Mollie TEST key. A live key would move real money.'
             );
         }
 
@@ -171,11 +171,11 @@ class AppServiceProvider extends ServiceProvider
     protected function meldungsTypenRegistrieren(): void
     {
         Notifications::registerType('payment.paid', function ($type) {
-            $type->label('Zahlung eingegangen')
+            $type->label('Payment received')
                 ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail', 'digest'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Eine Zahlung ist eingegangen.',
+                    'message' => $item->message ?? 'A payment has been received.',
                     'link' => $item->link ?? '/cp/payments',
                 ]);
         });
@@ -184,42 +184,42 @@ class AppServiceProvider extends ServiceProvider
         // Empfänger erreichen, auch wenn er sonst alles abgeschaltet hat.
         // required() ignoriert Präferenzen — sparsam einzusetzen, hier zu Recht.
         Notifications::registerType('payment.failed', function ($type) {
-            $type->label('Zahlung fehlgeschlagen')
+            $type->label('Payment failed')
                 ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->required()
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Eine Zahlung ist fehlgeschlagen.',
+                    'message' => $item->message ?? 'A payment has failed.',
                     'link' => $item->link ?? '/cp/payments',
                 ]);
         });
 
         Notifications::registerType('funnel.completed', function ($type) {
-            $type->label('Funnel abgeschlossen')
+            $type->label('Funnel completed')
                 ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'digest'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Ein Funnel wurde abgeschlossen.',
+                    'message' => $item->message ?? 'A funnel has been completed.',
                     'link' => $item->link ?? '/cp/funnels',
                 ]);
         });
 
         Notifications::registerType('subscription.cancelled', function ($type) {
-            $type->label('Abo gekündigt')
+            $type->label('Subscription cancelled')
                 ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Ein Abo wurde gekündigt.',
+                    'message' => $item->message ?? 'A subscription has been cancelled.',
                     'link' => $item->link ?? '/cp/payments/subscriptions',
                 ]);
         });
 
         Notifications::registerType('booking.requested', function ($type) {
-            $type->label('Termin angefragt')
+            $type->label('Booking requested')
                 ->appliesTo(self::istTeam(...))
                 ->defaultChannels(['in_app', 'mail'])
                 ->renderUsing(fn ($item) => [
-                    'message' => $item->message ?? 'Ein Termin wurde angefragt.',
+                    'message' => $item->message ?? 'A booking has been requested.',
                     'link' => $item->link ?? '/cp/bookings',
                 ]);
         });

@@ -1,4 +1,4 @@
-title: Beiträge
+title: Posts
 route: '/{brand}/journal/{slug}'
 date: true
 date_behavior:

@@ -16,7 +16,7 @@
     {{ if intro }}<p>{{ intro | sanitize }}</p>{{ /if }}
     <div>{{ body | markdown }}</div>
     {{ if button_link }}
-        <a href="{{ button_link }}">{{ button_label ?: 'Weiter' }}</a>
+        <a href="{{ button_link }}">{{ button_label ?: 'Continue' }}</a>
     {{ else }}
         <form method="POST" action="{{ funnel:action }}">
             {{ csrf_field }}
@@ -30,13 +30,13 @@
                     <input type="text" name="name" value="{{ funnel:visit:name }}" placeholder="Name" autocomplete="name" required>
                 {{ /if }}
                 {{ if funnel:billing:address }}
-                    <input type="text" name="street" value="{{ funnel:billing:street }}" placeholder="Straße und Hausnummer" autocomplete="street-address" required>
-                    <input type="text" name="postal_code" value="{{ funnel:billing:postal_code }}" placeholder="PLZ" autocomplete="postal-code" required>
-                    <input type="text" name="city" value="{{ funnel:billing:city }}" placeholder="Ort" autocomplete="address-level2" required>
-                    <input type="text" name="country" value="{{ funnel:billing:country }}" placeholder="Land (DE)" maxlength="2" size="2" autocomplete="country" required>
+                    <input type="text" name="street" value="{{ funnel:billing:street }}" placeholder="Street and number" autocomplete="street-address" required>
+                    <input type="text" name="postal_code" value="{{ funnel:billing:postal_code }}" placeholder="Postcode" autocomplete="postal-code" required>
+                    <input type="text" name="city" value="{{ funnel:billing:city }}" placeholder="City" autocomplete="address-level2" required>
+                    <input type="text" name="country" value="{{ funnel:billing:country }}" placeholder="Country (DE)" maxlength="2" size="2" autocomplete="country" required>
                 {{ /if }}
             {{ /if }}
-            <button type="submit">{{ button_label ?: 'Weiter' }}</button>
+            <button type="submit">{{ button_label ?: 'Continue' }}</button>
         </form>
     {{ /if }}
     {{ if cta_note }}<p>{{ cta_note | sanitize }}</p>{{ /if }}

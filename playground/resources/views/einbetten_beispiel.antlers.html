@@ -16,20 +16,20 @@
 
 <article class="einbetten">
   <h1>{{ title }}</h1>
-  <p>So bindet eine andere Website die Kasse <code>suite-kasse</code> ein: als Knopf, der ein Popup öffnet, oder direkt in der Seite.</p>
+  <p>This is how another website embeds the <code>suite-kasse</code> checkout: as a button that opens a popup, or directly in the page.</p>
 
 <pre><code>&lt;script src="{{ config:app:url }}/vendor/statamic-funnels/embed.js" async&gt;&lt;/script&gt;
 
-&lt;a href="{{ config:app:url }}/f/suite-kasse" data-funnel-popup&gt;Jetzt anmelden&lt;/a&gt;
+&lt;a href="{{ config:app:url }}/f/suite-kasse" data-funnel-popup&gt;Sign up now&lt;/a&gt;
 
 &lt;div data-funnel-embed="{{ config:app:url }}/f/suite-kasse"&gt;&lt;/div&gt;</code></pre>
 
-  <p>Die Herkunft der einbettenden Seite muss im Funnel unter „Einbetten" stehen. Hier eingetragen ist nur <code>https://demo.adriangoldner.dev</code>.</p>
+  <p>The origin of the embedding page has to be listed in the funnel under "Embedding". Only <code>https://demo.adriangoldner.dev</code> is listed here.</p>
 
   <section class="probe">
-    <h2>Probe auf dieser Seite</h2>
+    <h2>Live test on this page</h2>
     <script src="/vendor/statamic-funnels/embed.js" async></script>
-    <p><a href="/f/suite-kasse" data-funnel-popup>Jetzt anmelden (Popup)</a></p>
+    <p><a href="/f/suite-kasse" data-funnel-popup>Sign up now (popup)</a></p>
     <div data-funnel-embed="/f/suite-kasse"></div>
   </section>
 </article>

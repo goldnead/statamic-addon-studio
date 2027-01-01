@@ -9,46 +9,46 @@
 #}}
 
 <section class="cw-hero">
-    <p class="cw-label">Programm</p>
-    <h1>Termine</h1>
+    <p class="cw-label">Programme</p>
+    <h1>Dates</h1>
     <p class="cw-standfirst">
-        Kurse, Werkstätten und Wochenenden. Was ausgebucht ist, steht trotzdem hier,
-        damit Sie sehen, was wir sonst noch machen.
+        Courses, workshops and weekends. Fully booked ones are still listed here,
+        so you can see what else we do.
     </p>
 </section>
 
 {{ events:next }}
     <section class="cw-block">
         <div class="cw-cta">
-            <h2>Als Nächstes: {{ event:title }}</h2>
+            <h2>Coming up next: {{ event:title }}</h2>
             <p>
-                {{ starts_at format="d.m.Y" }}, {{ starts_at format="H:i" }} Uhr, {{ location }}
+                {{ starts_at format="j M Y" }}, {{ starts_at format="H:i" }}, {{ location }}
             </p>
-            <a class="cw-btn" href="{{ ics_url }}">Termin in den Kalender</a>
+            <a class="cw-btn" href="{{ ics_url }}">Add to calendar</a>
         </div>
     </section>
 {{ /events:next }}
 
 <section class="cw-block cw-block--wide">
-    <h2>Die nächsten {{ events:count from="now" include_cancelled="false" }} Termine</h2>
+    <h2>The next {{ events:count from="now" include_cancelled="false" }} dates</h2>
     <div class="cw-scroll">
         <table class="cw-events">
             <thead>
-                <tr><th>Wann</th><th>Was</th><th>Wo</th><th></th></tr>
+                <tr><th>When</th><th>What</th><th>Where</th><th></th></tr>
             </thead>
             <tbody>
                 {{ events:upcoming }}
                     <tr>
                         <td>
                             {{ if all_day }}
-                                {{ starts_at format="d.m." }} bis {{ ends_at format="d.m.Y" }}
+                                {{ starts_at format="j M" }} to {{ ends_at format="j M Y" }}
                             {{ else }}
-                                {{ starts_at format="d.m.Y, H:i" }}
+                                {{ starts_at format="j M Y, H:i" }}
                             {{ /if }}
                         </td>
                         <td>
                             {{ event:title }}
-                            {{ if all_day }}<span class="cw-note"><br>ganztägig, beide Tage</span>{{ /if }}
+                            {{ if all_day }}<span class="cw-note"><br>all day, both days</span>{{ /if }}
                         </td>
                         <td class="cw-note">{{ location }}</td>
                         <td><a href="{{ ics_url }}">.ics</a></td>
@@ -58,9 +58,9 @@
         </table>
     </div>
     <p class="cw-caption">
-        Der Meisterkurs am 28.03.2027 stand ursprünglich auf 02:30. Diese Uhrzeit gibt
-        es in Mitteleuropa an diesem Tag nicht, die Uhr springt von 02:00 auf 03:00.
-        Oben steht deshalb 03:30, und das ist die richtige Antwort.
+        The masterclass on 28 March 2027 was originally set for 02:30. That time does not
+        exist in Central Europe on that day, the clock jumps from 02:00 to 03:00.
+        That is why it says 03:30 above, and that is the right answer.
     </p>
 </section>
 
@@ -69,7 +69,7 @@
     `listable="false"` nimmt ungelistete dazu — Entwürfe und Privates niemals.
 #}}
 <section class="cw-block">
-    <h2>Alle Angebote</h2>
+    <h2>Everything we offer</h2>
     <ul class="cw-bullets">
         {{ events listable="false" }}
             <li>
@@ -81,17 +81,17 @@
         {{ /events }}
     </ul>
     <p class="cw-caption">
-        „workshop" und „unlisted" stehen hier absichtlich so, wie das Addon sie
-        herausgibt. Die deutschen Bezeichnungen aus <code>config/events.php</code>
-        kennt nur das Control Panel; nach Antlers kommt der Handle. Wer sie auf der
-        Website haben will, übersetzt sie in der Vorlage.
+        "workshop" and "unlisted" appear here on purpose exactly as the addon hands them
+        out. The labels from <code>config/events.php</code> are only known to the Control
+        Panel; Antlers receives the handle. If you want labels on your website, translate
+        them in the template.
     </p>
 </section>
 
 <section class="cw-block">
     <div class="cw-cta cw-cta--leise">
-        <h2>Kalender abonnieren</h2>
-        <p>Alle offenen Kurse und Werkstätten, direkt im eigenen Kalender.</p>
-        <a class="cw-btn" href="{{ events:feed_url }}?brand=chorwerkstatt">Kalender abonnieren</a>
+        <h2>Subscribe to the calendar</h2>
+        <p>All open courses and workshops, straight into your own calendar.</p>
+        <a class="cw-btn" href="{{ events:feed_url }}?brand=chorwerkstatt">Subscribe to the calendar</a>
     </div>
 </section>

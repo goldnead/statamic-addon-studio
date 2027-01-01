@@ -1,14 +1,14 @@
 <article class="hm-article">
     <h1{{ if title | length > 90 }} class="hm-lang"{{ /if }}>{{ title | sanitize }}</h1>
     <p class="hm-meta">
-        <time datetime="{{ date format='Y-m-d' }}">{{ date format="d.m.Y" }}</time>
+        <time datetime="{{ date format='Y-m-d' }}">{{ date format="j M Y" }}</time>
         {{ if author }}<span>{{ author }}</span>{{ /if }}
     </p>
 
     {{ if standfirst }}<p class="hm-standfirst">{{ standfirst }}</p>{{ /if }}
 
-    <nav class="hm-toc" aria-label="Inhalt">
-        <p>Inhalt</p>
+    <nav class="hm-toc" aria-label="Contents">
+        <p>Contents</p>
         <ol>
             {{ toc field="article" depth="4" }}
             <li>
@@ -23,7 +23,7 @@
 
     {{ if verwandt }}
     <section class="hm-block">
-        <h2>Auch das noch</h2>
+        <h2>And also</h2>
         <ul class="hm-postlist">
             {{ verwandt }}<li><h3><a href="{{ url }}">{{ title | sanitize }}</a></h3></li>{{ /verwandt }}
         </ul>

@@ -8,28 +8,28 @@
 @include('chorfinder.partials.beitragsliste', ['liste' => $beitraege])
 @if($beitraege->hasPages())
     <p class="cf-seiten">
-        @if($beitraege->previousPageUrl())<a href="{{ $beitraege->previousPageUrl() }}">‹ neuere</a>@endif
-        <span>Seite {{ $beitraege->currentPage() }} von {{ $beitraege->lastPage() }}</span>
-        @if($beitraege->nextPageUrl())<a href="{{ $beitraege->nextPageUrl() }}">ältere ›</a>@endif
+        @if($beitraege->previousPageUrl())<a href="{{ $beitraege->previousPageUrl() }}">‹ newer</a>@endif
+        <span>Page {{ $beitraege->currentPage() }} of {{ $beitraege->lastPage() }}</span>
+        @if($beitraege->nextPageUrl())<a href="{{ $beitraege->nextPageUrl() }}">older ›</a>@endif
     </p>
 @endif
 
 <section class="cf-block">
-    <h2>Neuer Beitrag</h2>
+    <h2>New post</h2>
     @if($nutzer)
         <form method="post" action="/chorfinder/community/{{ $raum->slug }}/beitrag" class="cf-formular">
             @csrf
-            <label>Titel <input type="text" name="titel" required maxlength="120" value="{{ old('titel') }}"></label>
-            <label>Art
+            <label>Title <input type="text" name="titel" required maxlength="120" value="{{ old('titel') }}"></label>
+            <label>Type
                 <select name="kategorie">
                     @foreach($kategorien as $schluessel => $name)<option value="{{ $schluessel }}" @selected(old('kategorie', 'community') === $schluessel)>{{ $name }}</option>@endforeach
                 </select>
             </label>
             <label>Text <textarea name="text" rows="5" required maxlength="5000">{{ old('text') }}</textarea></label>
-            <button class="cf-knopf">Veröffentlichen</button>
+            <button class="cf-knopf">Publish</button>
         </form>
     @else
-        <p class="cf-leer">Zum Schreiben oben eine Demo-Person wählen.</p>
+        <p class="cf-leer">Pick a demo person at the top to write.</p>
     @endif
 </section>
 @endsection

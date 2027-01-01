@@ -1,4 +1,4 @@
-title: Beitrag
+title: Post
 tabs:
   main:
     display: Main
@@ -10,27 +10,27 @@ tabs:
             field:
               type: text
               required: true
-              display: Titel
+              display: Title
           -
             import: brand
           -
             handle: date
             field:
               type: date
-              display: Datum
+              display: Date
               required: true
               time_enabled: false
           -
             handle: author
             field:
               type: text
-              display: 'Geschrieben von'
+              display: 'Written by'
           -
             handle: standfirst
             field:
               type: textarea
-              display: Vorspann
-              instructions: 'Zwei, drei Sätze über dem Text.'
+              display: Lead
+              instructions: 'Two or three sentences above the text.'
           -
             handle: article
             field:
@@ -45,7 +45,7 @@ tabs:
             handle: verwandt
             field:
               type: entries
-              display: 'Weiterlesen'
+              display: 'Read next'
               collections: [posts, pages]
               max_items: 4
   meta:

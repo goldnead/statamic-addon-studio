@@ -7,20 +7,20 @@
 </style>
 <h1>{{ title }}</h1>
 
-<h2>Nächste Termine</h2>
+<h2>Upcoming dates</h2>
 <ul class="termine">
 {{ bookings endpoint="beratung" limit="10" }}
     <li>
-        <strong>{{ scheduled_at format="d.m.Y, H:i" }} Uhr</strong>
-        <span>{{ duration_minutes }} Minuten</span>
+        <strong>{{ scheduled_at format="j M Y, H:i" }}</strong>
+        <span>{{ duration_minutes }} minutes</span>
         <em>{{ status }}</em>
     </li>
 {{ /bookings }}
 </ul>
 
-<h2>Leerer Endpunkt</h2>
+<h2>Empty endpoint</h2>
 <ul class="leer">
 {{ bookings endpoint="gibtesnicht" }}
-{{ if no_results }}<li class="hinweis">Zurzeit sind keine Termine eingetragen.</li>{{ else }}<li>{{ scheduled_at }}</li>{{ /if }}
+{{ if no_results }}<li class="hinweis">There are no dates listed at the moment.</li>{{ else }}<li>{{ scheduled_at }}</li>{{ /if }}
 {{ /bookings }}
 </ul>

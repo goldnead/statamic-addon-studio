@@ -1,10 +1,10 @@
 ---
 id: 93678daa-7d52-4281-af41-751c9895fd49
 blueprint: email_template
-title: 'Erinnerung an den Probentag'
-subject: 'Übermorgen, {{ contact.first_name }}'
-preview: 'Kurze Erinnerung an deinen Termin.'
-description: 'Erinnerung zwei Tage vor dem Workshop.'
+title: 'Reminder: rehearsal day'
+subject: 'In two days, {{ contact.first_name }}'
+preview: 'A short reminder about your appointment.'
+description: 'Reminder two days before the workshop.'
 layout: transactional
 body:
   -
@@ -12,18 +12,18 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'am {{ date }} sehen wir uns. Wir fangen pünktlich an, also plan ein paar Minuten Puffer ein.'
+        text: 'we will see you on {{ date }}. We start on time, so please allow a few extra minutes.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Wenn du doch nicht kannst, sag kurz Bescheid. Dann rückt jemand von der Warteliste nach.'
+        text: 'If you cannot make it after all, just let us know. Then someone from the waiting list moves up.'
 brand: chorwerkstatt
 ---

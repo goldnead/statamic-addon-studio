@@ -1,11 +1,11 @@
-banner_title: 'Cookies auf dieser Seite'
+banner_title: 'Cookies on this site'
 services:
   -
     id: ERljsVUT
     type: service
     enabled: true
     handle: youtube
-    name: 'Konzertmitschnitte (YouTube)'
+    name: 'Concert recordings (YouTube)'
     category: external_media
     policy_url: 'https://policies.google.com/privacy'
     block_content: true

@@ -10,7 +10,7 @@ tabs:
             field:
               type: text
               required: true
-              display: Titel
+              display: Title
           -
             import: brand
           -

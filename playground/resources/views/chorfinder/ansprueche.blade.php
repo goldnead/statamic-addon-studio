@@ -1,16 +1,16 @@
 @extends('chorfinder.layout')
-@section('titel', 'Ansprüche')
-@php($statusText = ['pending' => 'offen', 'approved' => 'angenommen', 'rejected' => 'abgelehnt', 'withdrawn' => 'zurückgezogen'])
+@section('titel', 'Claims')
+@php($statusText = ['pending' => 'open', 'approved' => 'approved', 'rejected' => 'rejected', 'withdrawn' => 'withdrawn'])
 @section('inhalt')
-<p class="cf-krumen"><a href="/chorfinder/verzeichnis">‹ Verzeichnis</a></p>
-<h1>Ansprüche auf Chorprofile</h1>
+<p class="cf-krumen"><a href="/chorfinder/verzeichnis">‹ Directory</a></p>
+<h1>Claims on choir profiles</h1>
 <p class="cf-lead">
     @if($moderation)
-        Du bist Moderation und siehst alle Ansprüche. Entscheiden darfst du jeden, nur nicht deinen eigenen.
+        You are a moderator and see all claims. You may decide any of them except your own.
     @elseif($nutzer)
-        Du siehst deine eigenen Ansprüche. Wer sie entscheidet, ist die Moderation: melde dich oben als „Moderation Chorfinder“ an.
+        You see your own claims. Moderators decide them: sign in as "Moderation Chorfinder" at the top.
     @else
-        Melde dich oben an, um Ansprüche zu sehen. Die Moderation sieht alle.
+        Sign in at the top to see claims. Moderators see all of them.
     @endif
 </p>
 
@@ -20,21 +20,21 @@
             <h2><a href="/chorfinder/verzeichnis/{{ $z['chor_id'] }}">{{ $z['chor'] }}</a></h2>
             <span class="cf-status cf-status--{{ $z['status'] }}">{{ $statusText[$z['status']] ?? $z['status'] }}</span>
         </header>
-        <p class="cf-klein">von {{ $z['wer'] }}, {{ $z['zeit']?->format('d.m.Y H:i') }}@if($z['team']) · Team „{{ $z['team'] }}“ entstanden @endif</p>
+        <p class="cf-klein">by {{ $z['wer'] }}, {{ $z['zeit']?->format('j M Y, H:i') }}@if($z['team']) · team "{{ $z['team'] }}" created @endif</p>
         <p>{{ $z['begruendung'] }}</p>
-        <p class="cf-klein">Kontakt: {{ $z['kontakt'] }}</p>
-        @if($z['notiz'])<p class="cf-klein">Entscheidung: <em>{{ $z['notiz'] }}</em></p>@endif
+        <p class="cf-klein">Contact: {{ $z['kontakt'] }}</p>
+        @if($z['notiz'])<p class="cf-klein">Decision: <em>{{ $z['notiz'] }}</em></p>@endif
 
         @if($moderation && $z['status'] === 'pending')
             <form method="post" action="/chorfinder/ansprueche/{{ $z['id'] }}/entscheiden" class="cf-formular cf-formular--zeile">
                 @csrf
-                <label>Notiz <input type="text" name="notiz" maxlength="2000" placeholder="bei „Ablehnen“ Pflicht"></label>
-                <button class="cf-knopf" name="entscheidung" value="annehmen">Annehmen</button>
-                <button class="cf-knopf cf-knopf--leise" name="entscheidung" value="ablehnen">Ablehnen</button>
+                <label>Note <input type="text" name="notiz" maxlength="2000" placeholder="required when rejecting"></label>
+                <button class="cf-knopf" name="entscheidung" value="annehmen">Approve</button>
+                <button class="cf-knopf cf-knopf--leise" name="entscheidung" value="ablehnen">Reject</button>
             </form>
         @endif
     </article>
 @empty
-    <p class="cf-leer">Noch keine Ansprüche{{ $nutzer ? ' von dir' : '' }}.</p>
+    <p class="cf-leer">{{ $nutzer ? 'You have no claims yet.' : 'No claims yet.' }}</p>
 @endforelse
 @endsection

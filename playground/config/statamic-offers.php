@@ -151,23 +151,23 @@ return [
     'withdrawal' => [
         'days' => 14,
 
-        'text' => "Widerrufsrecht\n\n"
-            .'Sie haben das Recht, diesen Vertrag binnen {days} Tagen ohne Angabe von Gründen zu widerrufen. '
-            ."Die Widerrufsfrist beträgt {days} Tage ab dem Tag des Vertragsschlusses.\n\n"
-            .'Um Ihr Widerrufsrecht auszuüben, müssen Sie uns ({seller_name}, {seller_contact}) mittels einer eindeutigen Erklärung '
-            .'(z. B. per E-Mail oder Brief) über Ihren Entschluss informieren, diesen Vertrag zu widerrufen. '
-            .'Sie können dafür das Muster-Widerrufsformular verwenden, das ist jedoch nicht vorgeschrieben. '
-            ."Sie können den Vertrag auch über die Schaltfläche „Vertrag widerrufen“ auf unserer Website widerrufen.\n\n"
-            ."Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Erklärung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.\n\n"
-            ."Folgen des Widerrufs\n\n"
-            .'Wenn Sie diesen Vertrag widerrufen, erstatten wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, '
-            .'unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag, an dem die Mitteilung über Ihren Widerruf bei uns eingegangen ist. '
-            .'Für die Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, '
-            .'sofern mit Ihnen nicht ausdrücklich etwas anderes vereinbart wurde.',
+        'text' => "Right of withdrawal\n\n"
+            .'You have the right to withdraw from this contract within {days} days without giving any reason. '
+            ."The withdrawal period is {days} days from the day the contract is concluded.\n\n"
+            .'To exercise your right of withdrawal, you must inform us ({seller_name}, {seller_contact}) of your decision '
+            .'to withdraw from this contract by means of a clear statement (for example by email or letter). '
+            .'You may use the model withdrawal form for this, but you do not have to. '
+            ."You can also withdraw using the \"Withdraw from contract\" button on our website.\n\n"
+            ."To meet the withdrawal deadline, it is enough to send your notice before the period has expired.\n\n"
+            ."Effects of withdrawal\n\n"
+            .'If you withdraw from this contract, we will reimburse all payments we have received from you '
+            .'without undue delay and at the latest within fourteen days from the day we received your notice of withdrawal. '
+            .'We use the same means of payment you used for the original transaction, '
+            .'unless expressly agreed otherwise with you.',
 
         // § 356 Abs. 5 BGB. Entwurf, anwaltlich prüfen.
-        'waiver_text' => 'Ich verlange ausdrücklich, dass mit der Ausführung vor Ablauf der Widerrufsfrist begonnen wird, '
-            .'und weiß, dass ich mit Beginn der Ausführung mein Widerrufsrecht verliere.',
+        'waiver_text' => 'I expressly request that performance begins before the withdrawal period expires, '
+            .'and I know that I lose my right of withdrawal once performance begins.',
 
         // Whether the checkout may not proceed until the waiver is ticked. Off
         // only makes sense for a product that is not delivered before the

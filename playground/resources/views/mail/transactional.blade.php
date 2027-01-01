@@ -19,7 +19,7 @@
     $absender = $marke->name ?? '';
 @endphp
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,7 +45,7 @@
                     </tr>
                     <tr>
                         <td style="padding:16px 32px 28px 32px; border-top:1px solid #f4f4f5; font-size:12px; line-height:1.5; color:#a1a1aa;">
-                            Diese Nachricht wurde automatisch verschickt. Antworten landen bei einem Menschen.
+                            This message was sent automatically. Replies reach a real person.
                         </td>
                     </tr>
                 </table>

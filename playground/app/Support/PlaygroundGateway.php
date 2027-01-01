@@ -30,7 +30,7 @@ class PlaygroundGateway implements FollowUpGateway
         $state = $this->state();
 
         if (! in_array($customerReference, $state['_mandates'] ?? [], true)) {
-            throw new \RuntimeException('kein Mandat');
+            throw new \RuntimeException('no mandate');
         }
 
         $id = 'pg_folge_'.substr(md5((string) mt_rand()), 0, 8);
