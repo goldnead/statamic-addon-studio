@@ -1,10 +1,10 @@
 ---
 id: 5a019cb7-8451-4b62-8e44-e8edb30121ff
 blueprint: email_template
-title: 'Abo gekündigt'
-subject: 'Schade, {{ contact.first_name }} — dein Abo endet'
-preview: 'Deine Kündigung ist eingegangen.'
-description: 'Bestätigung nach einer Abo-Kündigung.'
+title: 'Subscription cancelled'
+subject: 'Sorry to see you go, {{ contact.first_name }} — your subscription ends'
+preview: 'We have received your cancellation.'
+description: 'Confirmation after a subscription cancellation.'
 layout: transactional
 body:
   -
@@ -12,18 +12,18 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'deine Kündigung ist eingegangen. Dein Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen, danach ist Schluss.'
+        text: 'we have received your cancellation. Your access stays open until the end of the paid period, and then it ends.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Wenn du zurückwillst, weißt du, wo wir sind.'
+        text: 'If you want to come back, you know where we are.'
 brand: nordlicht
 ---

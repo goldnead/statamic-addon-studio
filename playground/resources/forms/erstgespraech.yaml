@@ -1,7 +1,7 @@
-title: 'Erstgespräch'
+title: 'Intro session'
 store: true
 email:
   -
     to: 'praxis@lindhorst.beispiel'
-    subject: 'Neue Anfrage: Erstgespräch'
+    subject: 'New request: Intro session'
 honeypot: website

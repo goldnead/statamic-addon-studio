@@ -1,7 +1,7 @@
-title: E-Mail-Vorlage
+title: Email template
 tabs:
   main:
-    display: Inhalt
+    display: Content
     sections:
       -
         fields:
@@ -12,40 +12,40 @@ tabs:
               required: true
               validate:
                 - required
-              display: Titel
+              display: Title
               localizable: true
           -
             handle: subject
             field:
               type: text
-              display: Betreff
-              instructions: 'Die Betreffzeile der E-Mail. Unterstützt Merge-Variablen wie {{ contact.first_name }}.'
+              display: Subject
+              instructions: 'The subject line of the email. Supports merge variables such as {{ contact.first_name }}.'
               localizable: true
           -
             handle: preview
             field:
               type: text
-              display: Vorschautext
-              instructions: 'Preheader: kurzer Vorschautext, den Mail-Clients neben dem Betreff anzeigen. Unterstützt Merge-Variablen wie {{ contact.first_name }}.'
+              display: 'Preview text'
+              instructions: 'Preheader: a short preview text that mail clients show next to the subject. Supports merge variables such as {{ contact.first_name }}.'
               localizable: true
           -
             handle: layout
             field:
               type: select
               display: Layout
-              instructions: 'Welches Layout diese E-Mail umschließt. Leer = Standard-Layout.'
+              instructions: 'Which layout wraps this email. Empty = default layout.'
               options:
                 transactional: Transactional
-                kampagne: Kampagne
+                kampagne: Campaign
               clearable: true
-              placeholder: Standard-Layout
+              placeholder: 'Default layout'
               localizable: false
           -
             handle: body
             field:
               type: bard
-              display: Inhalt
-              instructions: 'Der E-Mail-Inhalt, als Rich-Text verfasst. Wird für Versand und Vorschau zu HTML gerendert.'
+              display: Content
+              instructions: 'The email content, written as rich text. It is rendered to HTML for sending and preview.'
               buttons:
                 - h2
                 - h3
@@ -66,15 +66,15 @@ tabs:
             handle: plain_text
             field:
               type: textarea
-              display: Nur-Text
-              instructions: 'Optionale Nur-Text-Variante für Clients, die kein HTML darstellen.'
+              display: 'Plain text'
+              instructions: 'Optional plain-text version for clients that cannot display HTML.'
               localizable: true
           -
             handle: brand
             field:
               type: select
-              display: Marke
-              instructions: 'Zu welcher Marke diese Vorlage gehört. Gefunden wird sie nur von ihrer eigenen Marke, deshalb können zwei Marken je eine eigene Vorlage unter demselben Slug haben.'
+              display: Brand
+              instructions: 'Which brand this template belongs to. It is only found from its own brand, so two brands can each have their own template under the same slug.'
               options:
                 chorwerkstatt: 'Chorwerkstatt Nord'
                 halbmond: 'Kollektiv Halbmond'
@@ -90,5 +90,5 @@ tabs:
             handle: description
             field:
               type: textarea
-              display: Beschreibung
-              instructions: 'Interne Notiz. Wird nicht an Empfänger gesendet.'
+              display: Description
+              instructions: 'Internal note. It is not sent to recipients.'

@@ -2,31 +2,31 @@
 @section('titel', 'Start')
 @section('inhalt')
 <section class="cf-hero">
-    <p class="cf-vorspann">Eine erfundene Chorplattform auf Statamic-Addons</p>
-    <h1>Chorfinder: Chöre finden, ansprechen, miteinander reden.</h1>
+    <p class="cf-vorspann">A made-up choir platform built on Statamic addons</p>
+    <h1>Chorfinder: find choirs, get in touch, talk to each other.</h1>
     <p class="cf-lead">
-        Diese Seiten gibt es nur in der Demo. Sie sind auf sechs Addons gebaut, von denen drei
-        bewusst keine eigene öffentliche Oberfläche mitbringen. Die Seiten rufen nur deren Dienste
-        auf; jede Regel (wer darf was) liegt im Addon.
+        These pages only exist in the demo. They are built on six addons, three of which deliberately
+        ship no public interface of their own. The pages only call their services; every rule (who may
+        do what) lives in the addon.
     </p>
     <p class="cf-zahlen">
-        <span><strong>{{ $zahlen['profile'] }}</strong> öffentliche Chorprofile</span>
-        <span><strong>{{ $zahlen['gespraeche'] }}</strong> Gespräche</span>
-        <span><strong>{{ $zahlen['beitraege'] }}</strong> Beiträge</span>
-        <span><strong>{{ $zahlen['zusagen'] }}</strong> Zusagen</span>
+        <span><strong>{{ $zahlen['profile'] }}</strong> public choir profiles</span>
+        <span><strong>{{ $zahlen['gespraeche'] }}</strong> conversations</span>
+        <span><strong>{{ $zahlen['beitraege'] }}</strong> posts</span>
+        <span><strong>{{ $zahlen['zusagen'] }}</strong> RSVPs</span>
     </p>
 </section>
 
 <section class="cf-block">
-    <h2>Wer bist du?</h2>
-    <p>Oben stehen vier Personen zur Wahl. Sie haben bestätigte Adressen, aber unterschiedliche Rollen. Das ändert, was die Seiten anbieten.</p>
+    <h2>Who are you?</h2>
+    <p>Four people are available at the top. They have verified addresses but different roles. That changes what the pages offer.</p>
     <dl class="cf-personen">
         @foreach($personen as $p)
             <div>
                 <dt>{{ $p['name'] }}</dt>
                 <dd>{{ $p['rolle'] }}</dd>
                 <form method="post" action="/chorfinder/anmelden">@csrf<input type="hidden" name="weiter" value="/chorfinder">
-                    <button name="person" value="{{ $p['schluessel'] }}" class="cf-knopf cf-knopf--klein">Als {{ explode(' ', $p['name'])[0] }} anmelden</button>
+                    <button name="person" value="{{ $p['schluessel'] }}" class="cf-knopf cf-knopf--klein">Sign in as {{ explode(' ', $p['name'])[0] }}</button>
                 </form>
             </div>
         @endforeach
@@ -34,42 +34,42 @@
 </section>
 
 <section class="cf-block">
-    <h2>Sechs Bereiche, sechs Addons</h2>
+    <h2>Six areas, six addons</h2>
     <div class="cf-raster">
         <a class="cf-kachel" href="/chorfinder/verzeichnis">
-            <h3>Verzeichnis</h3>
-            <p><code>statamic-directory</code> 0.1.1. Suche nach Name, Stadt und Art, mit Umkreis um sechs Städte. Der Tag <code>&#123;&#123; directory:search &#125;&#125;</code> liefert die Liste.</p>
+            <h3>Directory</h3>
+            <p><code>statamic-directory</code> 0.1.1. Search by name, city and type, with a radius around six cities. The <code>&#123;&#123; directory:search &#125;&#125;</code> tag returns the list.</p>
         </a>
         <a class="cf-kachel" href="/chorfinder/verzeichnis/ansprueche">
-            <h3>Ansprüche</h3>
-            <p><code>statamic-teams</code> 0.4.0. Ein Chor beansprucht sein Profil; die Moderation entscheidet, bei „Annehmen“ entsteht das Team. Offen ist einer.</p>
+            <h3>Claims</h3>
+            <p><code>statamic-teams</code> 0.4.0. A choir claims its profile; a moderator decides, and approving creates the team. One claim is open.</p>
         </a>
         <a class="cf-kachel" href="/chorfinder/nachrichten">
-            <h3>Nachrichten</h3>
-            <p><code>statamic-messaging</code> 0.1.1. Gespräche an ein Team, anonym oder offen, mit „Profil freigeben“. Verschlüsselt gespeichert.</p>
+            <h3>Messages</h3>
+            <p><code>statamic-messaging</code> 0.1.1. Conversations with a team, anonymous or open, with "Reveal profile". Stored encrypted.</p>
         </a>
         <a class="cf-kachel" href="/chorfinder/community">
             <h3>Community</h3>
-            <p><code>statamic-community</code> 0.1.1. Sechs Räume, Beiträge, Kommentare, Reaktionen und ein angehefteter Beitrag. Ein Beitrag ist ausgeblendet.</p>
+            <p><code>statamic-community</code> 0.1.1. Six rooms, posts, comments, reactions and a pinned post. One post is hidden.</p>
         </a>
         <a class="cf-kachel" href="/chorfinder/veranstaltungen">
-            <h3>Veranstaltungen</h3>
-            <p><code>statamic-events</code> 2.8.0. Zusagen („ich komme“, „interessiert“, „nicht dabei“) mit Zahlen für alle und Namen nur für den Kalender-Pfleger. Dazu das Programm.</p>
+            <h3>Events</h3>
+            <p><code>statamic-events</code> 2.8.0. RSVPs ("coming", "interested", "not attending") with counts for everyone and names only for the calendar manager. Plus the programme.</p>
         </a>
         <a class="cf-kachel" href="/chorfinder/meldungen">
-            <h3>Meldungen</h3>
-            <p><code>statamic-notifications</code> 1.11.0. Meldungen gehen verzögert hinaus; die Warteschlange zeigt zugestellt, übersprungen und offen.</p>
+            <h3>Notifications</h3>
+            <p><code>statamic-notifications</code> 1.11.0. Notifications go out with a delay; the queue shows delivered, skipped and pending.</p>
         </a>
     </div>
 </section>
 
 <section class="cf-block">
-    <h2>Im Control Panel</h2>
+    <h2>In the Control Panel</h2>
     <p>
-        Dieselben Daten, von der anderen Seite: <a href="/cp/auth/login">Control Panel</a> mit
-        <code>mira@nordlicht.beispiel</code> / <code>demo-local-password</code>. Dort liegen
-        <a href="/cp/directory">Directory</a>, <a href="/cp/messaging">Nachrichten</a> (nur Metadaten, nie der Text),
-        <a href="/cp/community/posts">Community</a>, Veranstaltungen mit Zusagen und Programm, und die Teams.
+        The same data from the other side: <a href="/cp/auth/login">Control Panel</a> with
+        <code>mira@nordlicht.beispiel</code> / <code>demo-local-password</code>. There you find
+        <a href="/cp/directory">Directory</a>, <a href="/cp/messaging">Messages</a> (metadata only, never the text),
+        <a href="/cp/community/posts">Community</a>, events with RSVPs and programme, and the teams.
     </p>
 </section>
 @endsection

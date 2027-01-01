@@ -67,24 +67,24 @@ class ChorfinderController extends Controller
     private const ORTE = [
         'hamburg' => ['Hamburg', 53.5511, 9.9937],
         'berlin' => ['Berlin', 52.5200, 13.4050],
-        'koeln' => ['Köln', 50.9375, 6.9603],
+        'koeln' => ['Cologne', 50.9375, 6.9603],
         'frankfurt' => ['Frankfurt', 50.1109, 8.6821],
-        'muenchen' => ['München', 48.1351, 11.5820],
+        'muenchen' => ['Munich', 48.1351, 11.5820],
         'leipzig' => ['Leipzig', 51.3397, 12.3731],
     ];
 
     private const ARTEN = [
-        'gemischt' => 'Gemischter Chor',
-        'frauen' => 'Frauenchor',
-        'maenner' => 'Männerchor',
-        'kammer' => 'Kammerchor',
-        'gospel' => 'Gospel und Pop',
-        'jugend' => 'Jugendchor',
+        'gemischt' => 'Mixed choir',
+        'frauen' => "Women's choir",
+        'maenner' => "Men's choir",
+        'kammer' => 'Chamber choir',
+        'gospel' => 'Gospel and pop',
+        'jugend' => 'Youth choir',
     ];
 
-    private const REAKTIONEN = ['like' => 'Gefällt mir', 'helpful' => 'Hilfreich', 'thanks' => 'Danke'];
+    private const REAKTIONEN = ['like' => 'Like', 'helpful' => 'Helpful', 'thanks' => 'Thanks'];
 
-    private const KATEGORIEN = ['community' => 'Allgemein', 'question' => 'Frage', 'offer' => 'Angebot', 'announcement' => 'Ankündigung'];
+    private const KATEGORIEN = ['community' => 'General', 'question' => 'Question', 'offer' => 'Offer', 'announcement' => 'Announcement'];
 
     // ------------------------------------------------------------------ Hilfen
 
@@ -138,16 +138,16 @@ class ChorfinderController extends Controller
     {
         if ($e instanceof ClaimException) {
             return match ($e->reason) {
-                ClaimException::RATE_LIMITED => 'Zu viele Anträge in kurzer Zeit. In dieser Demo sind es zwei je Konto und Tag.',
-                ClaimException::COOLDOWN => 'Dein Antrag auf dieses Profil wurde abgelehnt. Frage erst nach einer Wartezeit erneut.',
-                ClaimException::RESOURCE_UNAVAILABLE => 'Dieses Profil ist nicht beanspruchbar: es gehört schon einem Team oder ist ausgeblendet.',
-                ClaimException::CONFLICT => 'Das geht nicht: Entschieden ist entschieden, und den eigenen Antrag entscheidet niemand selbst.',
-                ClaimException::INVALID => 'Die Angaben passen nicht: Begründung mindestens 20 Zeichen, Kontakt mindestens 3.',
-                default => 'Der Anspruch konnte nicht verarbeitet werden ('.$e->reason.').',
+                ClaimException::RATE_LIMITED => 'Too many claims in a short time. This demo allows two per account and day.',
+                ClaimException::COOLDOWN => 'Your claim on this profile was rejected. Wait a while before you ask again.',
+                ClaimException::RESOURCE_UNAVAILABLE => 'This profile cannot be claimed: it already belongs to a team or is hidden.',
+                ClaimException::CONFLICT => 'That is not possible: a decision is final, and nobody decides their own claim.',
+                ClaimException::INVALID => 'Please check your input: at least 20 characters for the reason, at least 3 for the contact.',
+                default => 'The claim could not be processed ('.$e->reason.').',
             };
         }
 
-        return $e->getMessage() !== '' ? $e->getMessage() : 'Das ist dir hier nicht erlaubt.';
+        return $e->getMessage() !== '' ? $e->getMessage() : 'You are not allowed to do that here.';
     }
 
     // ------------------------------------------------------------------ Einstieg
@@ -177,7 +177,7 @@ class ChorfinderController extends Controller
         Auth::guard()->login($nutzer);
         $request->session()->regenerate();
 
-        return redirect($this->zurueck($request))->with('ok', 'Angemeldet als '.$person['name'].'.');
+        return redirect($this->zurueck($request))->with('ok', 'Signed in as '.$person['name'].'.');
     }
 
     public function abmelden(Request $request)
@@ -215,7 +215,7 @@ class ChorfinderController extends Controller
         $tag = <<<'ANTLERS'
 {{ directory:search :q="q" :lat="lat" :lng="lng" :radius_km="radius" :choir_type="art" :page="page" per_page="6" }}
   {{ if no_results }}
-    <p class="cf-leer">Kein Chor passt zu dieser Suche. Weiter hinaus suchen oder den Filter lösen.</p>
+    <p class="cf-leer">No choir matches this search. Widen the radius or clear the filter.</p>
   {{ else }}
     <ul class="cf-liste">
       {{ profiles }}
@@ -227,9 +227,9 @@ class ChorfinderController extends Controller
       {{ /profiles }}
     </ul>
     <p class="cf-seiten">
-      {{ if page > 1 }}<a href="/chorfinder/verzeichnis?{{ base_query }}&amp;seite={{ page | subtract:1 }}">‹ zurück</a>{{ /if }}
-      <span>Seite {{ page }} von {{ last_page }} · {{ total }} Chöre</span>
-      {{ if page < last_page }}<a href="/chorfinder/verzeichnis?{{ base_query }}&amp;seite={{ page | add:1 }}">weiter ›</a>{{ /if }}
+      {{ if page > 1 }}<a href="/chorfinder/verzeichnis?{{ base_query }}&amp;seite={{ page | subtract:1 }}">‹ previous</a>{{ /if }}
+      <span>Page {{ page }} of {{ last_page }} · {{ total }} choirs</span>
+      {{ if page < last_page }}<a href="/chorfinder/verzeichnis?{{ base_query }}&amp;seite={{ page | add:1 }}">next ›</a>{{ /if }}
     </p>
   {{ /if }}
 {{ /directory:search }}
@@ -299,7 +299,7 @@ ANTLERS;
 
         return $this->versuche(function () use ($id, $nutzer, $daten) {
             app(ClaimService::class)->request('directory', $id, Site::default()->handle(), $nutzer, $daten['begruendung'], $daten['kontakt']);
-        }, 'Dein Anspruch liegt jetzt bei der Moderation. Melde dich als Moderation an, um ihn zu entscheiden.');
+        }, 'Your claim is now with the moderators. Sign in as moderator to decide on it.');
     }
 
     public function ansprueche()
@@ -316,9 +316,9 @@ ANTLERS;
         $zeilen = $abfrage->get()->map(function (TeamClaim $c) use ($moderation) {
             return [
                 'id' => $c->id,
-                'chor' => Entry::find($c->resource_key)?->get('title') ?? 'unbekannt',
+                'chor' => Entry::find($c->resource_key)?->get('title') ?? 'unknown',
                 'chor_id' => $c->resource_key,
-                'wer' => $c->claimantUser() ? (Users::name($c->claimantUser()) ?? '—') : 'Konto gelöscht',
+                'wer' => $c->claimantUser() ? (Users::name($c->claimantUser()) ?? '—') : 'Account deleted',
                 'status' => $c->status,
                 'begruendung' => $c->justification,
                 'kontakt' => $c->contact,
@@ -343,11 +343,11 @@ ANTLERS;
             $claims = app(ClaimService::class);
 
             if ($entscheidung === 'ablehnen') {
-                $claims->reject($id, $nutzer, $notiz !== '' ? $notiz : 'Abgelehnt ohne weitere Begründung.');
+                $claims->reject($id, $nutzer, $notiz !== '' ? $notiz : 'Rejected without further explanation.');
             } else {
                 $claims->approve($id, $nutzer, $notiz);
             }
-        }, $entscheidung === 'ablehnen' ? 'Der Anspruch ist abgelehnt.' : 'Angenommen: das Team ist angelegt, das Profil gebunden.');
+        }, $entscheidung === 'ablehnen' ? 'The claim has been rejected.' : 'Approved: the team has been created and the profile linked.');
     }
 
     // ------------------------------------------------------------------ Nachrichten
@@ -425,7 +425,7 @@ ANTLERS;
         $text = (string) $request->validate(['text' => ['required', 'string', 'max:10000']])['text'];
         $k = Conversation::query()->findOrFail($id);
 
-        return $this->versuche(fn () => app(ConversationService::class)->reply($k, $nutzer, $text), 'Gesendet.');
+        return $this->versuche(fn () => app(ConversationService::class)->reply($k, $nutzer, $text), 'Sent.');
     }
 
     public function freigeben(int $id)
@@ -434,7 +434,7 @@ ANTLERS;
         abort_unless($nutzer, 403);
         $k = Conversation::query()->findOrFail($id);
 
-        return $this->versuche(fn () => app(ConversationService::class)->shareProfile($k, $nutzer), 'Dein Name ist jetzt für das Team sichtbar.');
+        return $this->versuche(fn () => app(ConversationService::class)->shareProfile($k, $nutzer), 'The team can now see your name.');
     }
 
     public function neueNachricht(Request $request, string $id)
@@ -452,7 +452,7 @@ ANTLERS;
             $k = app(ConversationService::class)->start($nutzer, $team, $text, $request->boolean('anonym'), ['choir', $id]);
 
             return redirect('/chorfinder/nachrichten/'.$k->id);
-        }, 'Gesendet.');
+        }, 'Sent.');
     }
 
     // ------------------------------------------------------------------ Community
@@ -481,7 +481,7 @@ ANTLERS;
     {
         return [
             'p' => $p,
-            'autor' => Users::name($p->author_user_id) ?? 'Konto gelöscht',
+            'autor' => Users::name($p->author_user_id) ?? 'Account deleted',
             'team' => $p->author_team_id ? Team::query()->find($p->author_team_id)?->name : null,
             'kommentare' => Comment::query()->where('post_id', $p->id)->where('hidden', false)->count(),
             'reaktionen' => Reaction::query()->where('target_type', Post::TYPE)->where('target_id', $p->id)->count(),
@@ -498,7 +498,7 @@ ANTLERS;
         $kommentare = Comment::query()->where('post_id', $p->id)->where('hidden', false)->orderBy('id')->get()
             ->map(fn (Comment $c) => [
                 'c' => $c,
-                'autor' => Users::name($c->author_user_id) ?? 'Konto gelöscht',
+                'autor' => Users::name($c->author_user_id) ?? 'Account deleted',
                 'reaktionen' => $this->zaehlen(Comment::TYPE, $c->id),
             ]);
 
@@ -536,7 +536,7 @@ ANTLERS;
             $p = app(PostService::class)->create($nutzer, $this->absaetze($daten['text']), $raum, $daten['kategorie'], '', $daten['titel']);
 
             return redirect('/chorfinder/community/beitrag/'.$p->id);
-        }, 'Veröffentlicht.');
+        }, 'Published.');
     }
 
     public function kommentieren(Request $request, int $id)
@@ -547,7 +547,7 @@ ANTLERS;
         $p = Post::query()->visible()->findOrFail($id);
         $eltern = $request->integer('antwort_auf') ? Comment::query()->where('post_id', $p->id)->find($request->integer('antwort_auf')) : null;
 
-        return $this->versuche(fn () => app(CommentService::class)->create($p, $nutzer, $this->absaetze($text), $eltern), 'Kommentar gespeichert.');
+        return $this->versuche(fn () => app(CommentService::class)->create($p, $nutzer, $this->absaetze($text), $eltern), 'Comment saved.');
     }
 
     public function reagieren(Request $request, string $typ, int $id)
@@ -567,14 +567,14 @@ ANTLERS;
     {
         $nutzer = User::current();
         abort_unless($nutzer && $this->moderiert($nutzer), 403);
-        $grund = trim((string) $request->input('grund')) ?: 'Von der Moderation ausgeblendet.';
+        $grund = trim((string) $request->input('grund')) ?: 'Hidden by a moderator.';
         $p = Post::query()->findOrFail($id);
 
         return $this->versuche(function () use ($p, $nutzer, $grund) {
             app(PostService::class)->hide($p, $nutzer, true, $grund);
 
             return redirect('/chorfinder/community');
-        }, 'Der Beitrag ist ausgeblendet. Im Control Panel steht der Grund.');
+        }, 'The post is hidden. The reason is shown in the Control Panel.');
     }
 
     /** Freitext in Absaetze: die Dienste nehmen HTML, ein Formular liefert Zeilen. */
@@ -612,7 +612,7 @@ ANTLERS;
                     'tag' => BrandContext::runFor(
                         Brand::query()->findOrFail($e->brand_id),
                         fn () => (string) Antlers::parse(
-                            '{{ events:rsvp :event="id" }}{{ if enabled }}{{ going }} sagen zu, {{ interested }} interessiert, {{ not_going }} sagen ab{{ if status }} · deine Antwort: {{ status | replace:not_going,Nicht dabei | replace:going,Ich komme | replace:interested,Interessiert }}{{ /if }}{{ else }}Zusagen sind aus.{{ /if }}{{ /events:rsvp }}',
+                            '{{ events:rsvp :event="id" }}{{ if enabled }}{{ going }} going, {{ interested }} interested, {{ not_going }} not attending{{ if status }} · your reply: {{ status | replace:not_going,Not attending | replace:going,Coming | replace:interested,Interested }}{{ /if }}{{ else }}RSVPs are off.{{ /if }}{{ /events:rsvp }}',
                             ['id' => (string) $e->uuid],
                             true,
                         ),
@@ -634,7 +634,7 @@ ANTLERS;
 
         return $this->versuche(function () use ($rsvps, $event, $nutzer, $antwort) {
             $antwort === 'remove' ? $rsvps->remove($event, $nutzer) : $rsvps->set($event, $nutzer, $antwort);
-        }, 'Gespeichert.');
+        }, 'Saved.');
     }
 
     // ------------------------------------------------------------------ Meldungen
@@ -673,12 +673,12 @@ ANTLERS;
     {
         // Eine Zustellung je zehn Sekunden fuer alle: ein Knopf auf einer offenen Demo.
         if (! Cache::add('chorfinder:zustellen', 1, 10)) {
-            return back()->with('fehler', 'Eben wurde schon zugestellt. Warte ein paar Sekunden.');
+            return back()->with('fehler', 'A delivery run just happened. Wait a few seconds.');
         }
 
         Artisan::call('notifications:dispatch-pending', ['--limit' => 50]);
 
-        return back()->with('ok', trim(Artisan::output()) ?: 'Zustellung gelaufen.');
+        return back()->with('ok', trim(Artisan::output()) ?: 'Delivery run finished.');
     }
 
     public function mailEinstellung(Request $request)
@@ -688,6 +688,6 @@ ANTLERS;
 
         Notifications::preferences()->set(IdentityContext::resolve($nutzer), 'community.comment', 'mail', $request->boolean('an'));
 
-        return back()->with('ok', 'Gespeichert. Gilt für die nächsten Meldungen und für alles, was noch wartet.');
+        return back()->with('ok', 'Saved. Applies to upcoming notifications and to everything still waiting.');
     }
 }

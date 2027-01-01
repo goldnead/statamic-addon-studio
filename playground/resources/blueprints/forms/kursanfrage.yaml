@@ -1,4 +1,4 @@
-title: Kursanfrage
+title: 'Course request'
 tabs:
   main:
     display: Main
@@ -10,16 +10,16 @@ tabs:
             field: { type: text, display: Name, validate: [required] }
           -
             handle: email
-            field: { type: text, input_type: email, display: 'E-Mail', validate: [required, email] }
+            field: { type: text, input_type: email, display: 'Email', validate: [required, email] }
           -
             handle: stimmlage
             field:
               type: select
-              display: Stimmlage
-              options: { sopran: Sopran, alt: Alt, tenor: Tenor, bass: Bass, weiss_nicht: 'Weiß ich nicht' }
+              display: 'Voice part'
+              options: { sopran: Soprano, alt: Alto, tenor: Tenor, bass: Bass, weiss_nicht: 'Not sure' }
           -
             handle: nachricht
-            field: { type: textarea, display: Nachricht }
+            field: { type: textarea, display: Message }
           -
             handle: utm_source
             field: { type: hidden, display: utm_source }

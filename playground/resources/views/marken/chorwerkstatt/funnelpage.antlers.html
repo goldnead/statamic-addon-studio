@@ -15,7 +15,7 @@
     {{ if button_link }}
     {{# Der letzte Schritt führt nirgends mehr hin: ein Link statt einem
         Formular, das ins Leere schaltet. #}}
-    <p><a class="cw-btn" href="{{ button_link }}">{{ button_label ?: 'Weiter' }}</a></p>
+    <p><a class="cw-btn" href="{{ button_link }}">{{ button_label ?: 'Continue' }}</a></p>
     {{ else }}
     <form method="POST" action="{{ funnel:action }}" class="erfassung">
         {{ csrf_field }}
@@ -23,7 +23,7 @@
         {{# Der Formularschritt: der Advance-Controller nimmt email/name aus
             dem Post und merkt sich beides am Besuch. #}}
         <label>
-            <span>E-Mail-Adresse</span>
+            <span>Email address</span>
             <input type="email" name="email" value="{{ funnel:visit:email }}" required autocomplete="email">
         </label>
 
@@ -38,24 +38,24 @@
         {{ /if }}
         {{ if funnel:billing:address }}
         <label>
-            <span>Straße und Hausnummer</span>
+            <span>Street and number</span>
             <input type="text" name="street" value="{{ funnel:billing:street }}" required autocomplete="street-address">
         </label>
         <label>
-            <span>Postleitzahl</span>
+            <span>Postcode</span>
             <input type="text" name="postal_code" value="{{ funnel:billing:postal_code }}" required autocomplete="postal-code">
         </label>
         <label>
-            <span>Ort</span>
+            <span>City</span>
             <input type="text" name="city" value="{{ funnel:billing:city }}" required autocomplete="address-level2">
         </label>
         <label>
-            <span>Land (zwei Buchstaben, z. B. DE)</span>
+            <span>Country (two letters, e.g. DE)</span>
             <input type="text" name="country" value="{{ funnel:billing:country }}" maxlength="2" size="2" required autocomplete="country">
         </label>
         {{ /if }}
         {{ /if }}
-        <button type="submit" class="cw-btn">{{ button_label ?: 'Weiter' }}</button>
+        <button type="submit" class="cw-btn">{{ button_label ?: 'Continue' }}</button>
     </form>
     {{ /if }}
     {{ if cta_note }}<p class="cw-label" style="margin-top: 1rem;">{{ cta_note | sanitize }}</p>{{ /if }}

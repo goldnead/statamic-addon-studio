@@ -1,7 +1,7 @@
 ---
 'id': '107de774-e74d-5fb0-81a7-c58034ba5e9a'
-'title': 'Termine & Werkstätten'
+'title': 'Dates & workshops'
 'brand': 'chorwerkstatt'
 'template': 'marken/chorwerkstatt/termine'
-'meta_description': 'Alle offenen Kurse, Werkstätten und Wochenenden der Chorwerkstatt Nord, mit Kalenderabo.'
+'meta_description': 'All open courses, workshops and weekends from Chorwerkstatt Nord, with a calendar subscription.'
 ---

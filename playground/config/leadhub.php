@@ -15,12 +15,12 @@ return [
     */
 
     'statuses' => [
-        'new' => 'Neu',
-        'contacted' => 'Kontaktiert',
-        'qualified' => 'Qualifiziert',
-        'won' => 'Gewonnen',
-        'lost' => 'Verloren',
-        'archived' => 'Archiviert',
+        'new' => 'New',
+        'contacted' => 'Contacted',
+        'qualified' => 'Qualified',
+        'won' => 'Won',
+        'lost' => 'Lost',
+        'archived' => 'Archived',
     ],
 
     'default_status' => 'new',

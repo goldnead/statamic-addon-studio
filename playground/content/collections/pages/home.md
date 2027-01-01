@@ -3,7 +3,7 @@ title: Home
 id: 049ed0c0-9796-43f7-b158-4f6129328c12
 template: home
 blueprint: pages
-meta_title: 'Nordlicht Studio: die Demo der Statamic-Addon-Suite'
-meta_description: 'Demo-Playground mit drei Kundenwebsites, Funnel und Kasse im Mollie-Testmodus. Login, Testkarte und alle Einstiege auf einer Seite.'
+meta_title: 'Nordlicht Studio: the demo of the Statamic addon suite'
+meta_description: 'Demo playground with three client websites, funnels and checkout in Mollie test mode. Login, test card and all entry points on one page.'
 ---
-Hub der Demo: Login, drei Kundenwebsites, Abläufe und alle Einstiege auf einer Seite.
+Demo hub: login, three client websites, flows and all entry points on one page.

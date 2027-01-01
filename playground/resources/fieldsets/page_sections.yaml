@@ -1,35 +1,35 @@
-title: Seitenbausteine
+title: 'Page blocks'
 fields:
   -
     handle: sections
     field:
       type: replicator
-      display: Bausteine
-      instructions: 'Der Seitenbaukasten, den diese Site sowieso hat. Ein Funnel-Schritt zeigt auf eine Seite, er ersetzt sie nicht.'
+      display: Blocks
+      instructions: 'The page builder this site already has. A funnel step points to a page, it does not replace it.'
       collapse: accordion
       sets:
         aufmacher:
-          display: Aufmacher
+          display: Opener
           sets:
             hero:
               display: Hero
               icon: text-align-left
               fields:
                 - { handle: eyebrow, field: { type: text, display: Kicker } }
-                - { handle: heading, field: { type: text, display: Überschrift } }
-                - { handle: intro, field: { type: textarea, display: Vorspann } }
-                - { handle: media, field: { type: assets, container: assets, max_files: 1, display: Bild } }
-                - { handle: link_label, field: { type: text, display: 'Button-Text' } }
-                - { handle: link_url, field: { type: text, display: 'Button-Ziel' } }
+                - { handle: heading, field: { type: text, display: Heading } }
+                - { handle: intro, field: { type: textarea, display: Lead } }
+                - { handle: media, field: { type: assets, container: assets, max_files: 1, display: Image } }
+                - { handle: link_label, field: { type: text, display: 'Button text' } }
+                - { handle: link_url, field: { type: text, display: 'Button target' } }
             cta:
               display: 'Call to Action'
               icon: hyperlink
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
+                - { handle: heading, field: { type: text, display: Heading } }
                 - { handle: text, field: { type: textarea, display: Text } }
-                - { handle: link_label, field: { type: text, display: 'Button-Text' } }
-                - { handle: link_url, field: { type: text, display: 'Button-Ziel' } }
-                - { handle: tone, field: { type: select, display: Tonlage, default: normal, options: { normal: Normal, laut: Laut, leise: Leise } } }
+                - { handle: link_label, field: { type: text, display: 'Button text' } }
+                - { handle: link_url, field: { type: text, display: 'Button target' } }
+                - { handle: tone, field: { type: select, display: Tone, default: normal, options: { normal: Normal, laut: Loud, leise: Soft } } }
         text:
           display: Text
           sets:
@@ -39,75 +39,75 @@ fields:
               fields:
                 - { handle: text, field: { type: textarea, display: Text } }
             bullets:
-              display: Aufzählung
+              display: List
               icon: list-bullet
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
-                - { handle: items, field: { type: list, display: Punkte } }
+                - { handle: heading, field: { type: text, display: Heading } }
+                - { handle: items, field: { type: list, display: Items } }
             quote:
-              display: Zitat
+              display: Quote
               icon: quote
               fields:
-                - { handle: quote, field: { type: textarea, display: Zitat } }
-                - { handle: source, field: { type: text, display: Quelle } }
+                - { handle: quote, field: { type: textarea, display: Quote } }
+                - { handle: source, field: { type: text, display: Source } }
             faq:
-              display: Fragen
+              display: Questions
               icon: help
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
+                - { handle: heading, field: { type: text, display: Heading } }
                 -
                   handle: items
                   field:
                     type: grid
-                    display: 'Frage und Antwort'
+                    display: 'Question and answer'
                     mode: stacked
                     fields:
-                      - { handle: question, field: { type: text, display: Frage } }
-                      - { handle: answer, field: { type: textarea, display: Antwort } }
+                      - { handle: question, field: { type: text, display: Question } }
+                      - { handle: answer, field: { type: textarea, display: Answer } }
         listen:
-          display: Listen
+          display: Lists
           sets:
             gallery:
-              display: Bildband
+              display: Gallery
               icon: assets
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
-                - { handle: images, field: { type: assets, container: assets, display: Bilder, mode: grid } }
-                - { handle: caption, field: { type: text, display: Bildunterschrift } }
+                - { handle: heading, field: { type: text, display: Heading } }
+                - { handle: images, field: { type: assets, container: assets, display: Images, mode: grid } }
+                - { handle: caption, field: { type: text, display: Caption } }
             pricing:
-              display: Preistafel
+              display: 'Price table'
               icon: tags
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
-                - { handle: note, field: { type: text, display: 'Hinweis unter der Tafel' } }
+                - { handle: heading, field: { type: text, display: Heading } }
+                - { handle: note, field: { type: text, display: 'Note below the table' } }
                 -
                   handle: plans
                   field:
                     type: grid
-                    display: Angebote
+                    display: Offers
                     mode: stacked
                     fields:
                       - { handle: name, field: { type: text, display: Name } }
-                      - { handle: price, field: { type: text, display: Preis } }
-                      - { handle: period, field: { type: text, display: Zeitraum } }
-                      - { handle: features, field: { type: list, display: Enthalten } }
-                      - { handle: highlight, field: { type: toggle, display: Hervorheben } }
-                      - { handle: link_label, field: { type: text, display: 'Button-Text' } }
-                      - { handle: link_url, field: { type: text, display: 'Button-Ziel' } }
+                      - { handle: price, field: { type: text, display: Price } }
+                      - { handle: period, field: { type: text, display: Period } }
+                      - { handle: features, field: { type: list, display: Included } }
+                      - { handle: highlight, field: { type: toggle, display: Highlight } }
+                      - { handle: link_label, field: { type: text, display: 'Button text' } }
+                      - { handle: link_url, field: { type: text, display: 'Button target' } }
             events:
-              display: Termine
+              display: Dates
               icon: calendar
               fields:
-                - { handle: heading, field: { type: text, display: Überschrift } }
+                - { handle: heading, field: { type: text, display: Heading } }
                 -
                   handle: items
                   field:
                     type: grid
-                    display: Termine
+                    display: Dates
                     mode: stacked
                     fields:
-                      - { handle: day, field: { type: text, display: Datum } }
-                      - { handle: name, field: { type: text, display: Was } }
-                      - { handle: place, field: { type: text, display: Wo } }
-                      - { handle: note, field: { type: text, display: Notiz } }
-                      - { handle: link_url, field: { type: text, display: Ziel } }
+                      - { handle: day, field: { type: text, display: Date } }
+                      - { handle: name, field: { type: text, display: What } }
+                      - { handle: place, field: { type: text, display: Where } }
+                      - { handle: note, field: { type: text, display: Note } }
+                      - { handle: link_url, field: { type: text, display: Target } }

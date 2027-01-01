@@ -1,10 +1,10 @@
 ---
 id: 5a6ec591-d84d-4079-9feb-0007656a20ed
 blueprint: email_template
-title: 'Abmeldung bestätigt'
-subject: 'Du bist abgemeldet, {{ contact.first_name }}'
-preview: 'Wir schreiben dir nicht mehr.'
-description: 'Bestätigung nach der Abmeldung von der Liste.'
+title: 'Unsubscribe confirmed'
+subject: 'You are unsubscribed, {{ contact.first_name }}'
+preview: 'We will not write to you any more.'
+description: 'Confirmation after unsubscribing from the list.'
 layout: transactional
 body:
   -
@@ -12,18 +12,18 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'deine Abmeldung ist eingegangen. Wir schreiben dir ab sofort nicht mehr.'
+        text: 'we have received your unsubscribe request. From now on we will no longer write to you.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Die Termine stehen weiter öffentlich auf unserer Seite.'
+        text: 'The dates are still listed publicly on our website.'
 brand: chorwerkstatt
 ---

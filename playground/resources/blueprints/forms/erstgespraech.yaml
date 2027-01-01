@@ -1,4 +1,4 @@
-title: Erstgespräch
+title: 'Intro session'
 tabs:
   main:
     display: Main
@@ -10,16 +10,16 @@ tabs:
             field: { type: text, display: Name, validate: [required] }
           -
             handle: email
-            field: { type: text, input_type: email, display: 'E-Mail', validate: [required, email] }
+            field: { type: text, input_type: email, display: 'Email', validate: [required, email] }
           -
             handle: anliegen
             field:
               type: select
-              display: Anliegen
-              options: { heiserkeit: Heiserkeit, umfang: Umfang, buehne: Bühnenangst, sonstiges: Sonstiges }
+              display: Concern
+              options: { heiserkeit: Hoarseness, umfang: Range, buehne: Stage fright, sonstiges: Other }
           -
             handle: nachricht
-            field: { type: textarea, display: Nachricht }
+            field: { type: textarea, display: Message }
           -
             handle: utm_source
             field: { type: hidden, display: utm_source }

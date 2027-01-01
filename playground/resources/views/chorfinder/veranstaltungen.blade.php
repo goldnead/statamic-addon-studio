@@ -1,12 +1,12 @@
 @extends('chorfinder.layout')
-@section('titel', 'Veranstaltungen')
-@php($antworten = ['going' => 'Ich komme', 'interested' => 'Interessiert', 'not_going' => 'Nicht dabei'])
+@section('titel', 'Events')
+@php($antworten = ['going' => 'Coming', 'interested' => 'Interested', 'not_going' => 'Not attending'])
 @section('inhalt')
-<h1>Veranstaltungen</h1>
+<h1>Events</h1>
 <p class="cf-lead">
-    Zusagen und Programm (<code>statamic-events</code> 2.8.0). Alle sehen die Zahlen, die Namen sieht nur,
-    wer <code>manage events</code> hat: Melde dich dafür im <a href="/cp/auth/login">Control Panel</a> als Mira an
-    und lade diese Seite neu.
+    RSVPs and programme (<code>statamic-events</code> 2.8.0). Everyone sees the counts, the names are only visible to
+    someone with <code>manage events</code>: sign in to the <a href="/cp/auth/login">Control Panel</a> as Mira
+    and reload this page.
 </p>
 
 @foreach($ereignisse as $x)
@@ -14,14 +14,14 @@
         <header>
             <h2>{{ $x['e']->title }}</h2>
             <p class="cf-unter">
-                @if($x['wann']){{ $x['wann']->format('d.m.Y, H:i') }} Uhr @endif
+                @if($x['wann']){{ $x['wann']->format('j M Y, H:i') }} @endif
                 @if($x['wo']) · {{ $x['wo'] }}@endif
             </p>
         </header>
         @if($x['e']->description)<p>{{ $x['e']->description }}</p>@endif
 
         @if($x['programm'])
-            <h3>Programm</h3>
+            <h3>Programme</h3>
             <ol class="cf-programm">
                 @foreach($x['programm'] as $zeile)
                     <li><span>{{ $zeile['time'] }}</span> {{ $zeile['title'] }}</li>
@@ -29,7 +29,7 @@
             </ol>
         @endif
 
-        <h3>Zusagen</h3>
+        <h3>RSVPs</h3>
         <p class="cf-zusage-zahlen">{{ $x['tag'] }}</p>
 
         @if($nutzer)
@@ -38,14 +38,14 @@
                 @foreach($antworten as $schluessel => $name)
                     <button name="antwort" value="{{ $schluessel }}" class="cf-knopf cf-knopf--klein {{ $x['meine'] === $schluessel ? '' : 'cf-knopf--leise' }}" @if($x['meine'] === $schluessel) aria-pressed="true" @endif>{{ $name }}</button>
                 @endforeach
-                @if($x['meine'])<button name="antwort" value="remove" class="cf-link">Antwort zurücknehmen</button>@endif
+                @if($x['meine'])<button name="antwort" value="remove" class="cf-link">Withdraw reply</button>@endif
             </form>
         @else
-            <p class="cf-leer">Zum Antworten oben eine Demo-Person wählen.</p>
+            <p class="cf-leer">Pick a demo person at the top to reply.</p>
         @endif
 
         @if($x['namen'])
-            <details class="cf-code"><summary>Namen (nur mit <code>manage events</code>)</summary>
+            <details class="cf-code"><summary>Names (only with <code>manage events</code>)</summary>
                 <ul>@foreach($x['namen'] as [$wer, $status])<li>{{ $wer }}: {{ $antworten[$status] ?? $status }}</li>@endforeach</ul>
             </details>
         @endif

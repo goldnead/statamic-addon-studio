@@ -31,9 +31,9 @@ class DemoWegweiser extends Widget
     /** @return list<array<string, mixed>> */
     private function marken(): array
     {
-        $kunden = ['chorwerkstatt' => 'Kurse, Mitgliedschaft, Ausbildung in Raten',
-            'halbmond' => 'Platten, Tickets, Fanclub',
-            'lindhorst' => 'Erstgespräch, Fünferkarte, Begleitung'];
+        $kunden = ['chorwerkstatt' => 'Courses, membership, training in instalments',
+            'halbmond' => 'Records, tickets, fan club',
+            'lindhorst' => 'Intro session, five-session card, ongoing coaching'];
 
         return Brand::query()
             ->whereIn('handle', array_keys($kunden))

@@ -4,7 +4,7 @@
     <ul class="hm-postlist">
         {{ collection:posts brand:is="halbmond" sort="date:desc" }}
             <li>
-                <span class="hm-when">{{ date format="d.m.Y" }}</span>
+                <span class="hm-when">{{ date format="j M Y" }}</span>
                 <h3><a href="{{ url }}">{{ title | sanitize }}</a></h3>
                 {{ if standfirst }}<p>{{ standfirst | truncate:180 }}</p>{{ /if }}
             </li>

@@ -1,6 +1,6 @@
 ---
 'id': 'f784f263-69ce-524d-a46e-4e3ba6dac373'
-'title': 'Datenschutz'
+'title': 'Privacy'
 'brand': 'chorwerkstatt'
 'template': 'brandpage'
 'noindex': true
@@ -8,12 +8,12 @@
 - 'id': 'ddabb491-3649-5e57-b722-5559fce29ce0'
   'type': 'hero'
   'enabled': true
-  'heading': 'Datenschutz'
+  'heading': 'Privacy'
 - 'id': 'd6e60b2e-67ed-5e4b-bad7-ca74fee9031b'
   'type': 'prose'
   'enabled': true
   'text': |-
-    Diese Seite läuft ohne Analysedienste. Wenn Sie uns schreiben, speichern wir Ihre Mail so lange, wie wir für die Bearbeitung brauchen, und danach noch so lange, wie das Steuerrecht es verlangt.
+    This site runs without analytics services. If you write to us, we store your email for as long as we need it to deal with your request, and after that for as long as tax law requires.
 
-    Eingebettete Inhalte von Dritten laden erst nach Ihrer Einwilligung. Die Einwilligung können Sie über den Link im Fußbereich jederzeit widerrufen.
+    Embedded third-party content only loads after your consent. You can withdraw that consent at any time via the link in the footer.
 ---

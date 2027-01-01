@@ -1,7 +1,7 @@
-title: 'Fanclub'
+title: 'Fan club'
 store: true
 email:
   -
     to: 'crew@halbmond.beispiel'
-    subject: 'Neue Anfrage: Fanclub'
+    subject: 'New request: Fan club'
 honeypot: website

@@ -1,4 +1,4 @@
-title: Fanclub
+title: 'Fan club'
 tabs:
   main:
     display: Main
@@ -10,16 +10,16 @@ tabs:
             field: { type: text, display: Name, validate: [required] }
           -
             handle: email
-            field: { type: text, input_type: email, display: 'E-Mail', validate: [required, email] }
+            field: { type: text, input_type: email, display: 'Email', validate: [required, email] }
           -
             handle: gefunden
             field:
               type: select
-              display: Wie gefunden
-              options: { konzert: Konzert, freunde: Freunde, radio: Radio, zufall: Zufall }
+              display: 'How did you find us'
+              options: { konzert: Concert, freunde: Friends, radio: Radio, zufall: Chance }
           -
             handle: nachricht
-            field: { type: textarea, display: Nachricht }
+            field: { type: textarea, display: Message }
           -
             handle: utm_source
             field: { type: hidden, display: utm_source }

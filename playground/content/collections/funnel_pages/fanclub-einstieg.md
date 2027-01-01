@@ -1,16 +1,16 @@
 ---
 id: be842758-5c8a-4f88-83d3-5da83182f55f
 blueprint: funnel_page
-title: 'Kein Newsletter. Fanclub.'
+title: 'No newsletter. Fan club.'
 slug: fanclub-einstieg
 brand: halbmond
-eyebrow: 'Ein Jahr'
-intro: 'Vorausverkauf zwei Tage früher, Brief im Jahr, ein Jahr Laufzeit.'
+eyebrow: 'One year'
+intro: 'Advance tickets two days early, one letter a year, one-year term.'
 body: |
-  Der Newsletter bleibt, was er ist: Terminliste. Der Fanclub ist das andere: Vorausverkauf zwei Tage vor allen, ein echter Brief im Jahr mit dem, was nicht auf die Website gehört, und Zugang zu den Probenmitschnitten.
+  The newsletter stays what it is: a list of dates. The fan club is the other thing: advance tickets two days before everyone else, a real letter once a year with what does not belong on the website, and access to the rehearsal recordings.
 
-  Einmal im Jahr kündbar, läuft sonst ruhig weiter.
-button_label: 'Dabei sein'
+  Cancellable once a year; otherwise it carries on quietly.
+button_label: 'Join in'
 noindex: true
 published: true
 ---

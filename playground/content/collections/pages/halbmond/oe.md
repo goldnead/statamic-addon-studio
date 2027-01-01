@@ -3,21 +3,21 @@
 'title': 'Ø'
 'brand': 'halbmond'
 'template': 'brandpage'
-'meta_description': 'Ø — die Platte, die es nie gab.'
+'meta_description': 'Ø, the record that never came out.'
 'sections':
 - 'id': '949fc628-d93f-5df5-b931-5b654b63957d'
   'type': 'hero'
   'enabled': true
-  'eyebrow': '2022, nie erschienen'
+  'eyebrow': '2022, never released'
   'heading': 'Ø'
-  'intro': 'Sieben Stücke, aufgenommen im Sommer 2022, nie veröffentlicht. Der Titel war ein Platzhalter und ist dann geblieben.'
+  'intro': 'Seven tracks, recorded in summer 2022, never released. The title was a placeholder and then stuck.'
 - 'id': 'c4aa976f-174e-571c-9bce-4afc8da420d4'
   'type': 'prose'
   'enabled': true
-  'text': 'Wir haben die Aufnahme ein Jahr liegen lassen und dann entschieden, sie nicht zu veröffentlichen. Nicht, weil sie schlecht ist, sondern weil sie von einer Band ist, die es so nicht mehr gibt. Zwei Stücke davon sind auf **Tiefdruck** gelandet, in einer anderen Fassung.'
+  'text': 'We left the recording sitting for a year and then decided not to release it. Not because it is bad, but because it is by a band that no longer exists in that form. Two of the tracks ended up on **Tiefdruck**, in a different version.'
 - 'id': '8abb92d2-56df-5473-b8a5-235e22d143f1'
   'type': 'quote'
   'enabled': true
-  'quote': 'Manchmal ist die richtige Entscheidung, eine Platte im Regal zu lassen.'
-  'source': 'Jarek, Schlagzeug'
+  'quote': 'Sometimes the right decision is to leave a record on the shelf.'
+  'source': 'Jarek, drums'
 ---

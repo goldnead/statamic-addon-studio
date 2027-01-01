@@ -1,13 +1,13 @@
 ---
 id: bf38770e-1c78-4ba5-aa41-a4c332e82628
 blueprint: funnel_page
-title: 'Auch gut'
+title: 'That''s fine too'
 slug: fk-auch-gut
 brand: chorwerkstatt
-intro: 'Die drei Übungen kommen trotzdem.'
+intro: 'The three exercises still come.'
 body: |
-  Der Kurs ist nicht für jeden das Richtige, und das sagt niemand besser aus als du. Die Übungen gehören dir, egal ob du den Kurs kaufst.
-button_label: 'Fertig'
+  The course is not right for everyone, and nobody can tell that better than you. The exercises are yours, whether or not you buy the course.
+button_label: 'Done'
 noindex: true
 published: true
 ---

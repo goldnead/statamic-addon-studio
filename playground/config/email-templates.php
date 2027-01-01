@@ -105,7 +105,7 @@ return [
                 'last_name' => 'Beispiel',
                 'full_name' => 'Maria Beispiel',
                 'email' => 'maria.beispiel@example.com',
-                'salutation' => 'Hallo Maria',
+                'salutation' => 'Hello Maria',
             ],
             'unsubscribe_url' => 'https://example.com/newsletter/abmelden',
         ],

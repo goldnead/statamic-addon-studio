@@ -1,16 +1,16 @@
 <div class="lh-col">
 <article class="lh-article">
-    <p class="lh-label">Notiz</p>
+    <p class="lh-label">Note</p>
     <h1>{{ title | sanitize }}</h1>
     <p class="lh-meta">
-        <time datetime="{{ date format='Y-m-d' }}">{{ date format="d.m.Y" }}</time>
+        <time datetime="{{ date format='Y-m-d' }}">{{ date format="j M Y" }}</time>
         {{ if author }}<span>{{ author }}</span>{{ /if }}
     </p>
 
     {{ if standfirst }}<p class="lh-standfirst">{{ standfirst }}</p>{{ /if }}
 
-    <nav class="lh-toc" aria-label="Inhalt">
-        <p>Auf dieser Seite</p>
+    <nav class="lh-toc" aria-label="Contents">
+        <p>On this page</p>
         <ol>
             {{ toc field="article" depth="4" }}
             <li>
@@ -25,7 +25,7 @@
 
     {{ if verwandt }}
     <section class="lh-block">
-        <h2>Dazu passt</h2>
+        <h2>Related</h2>
         <ul class="lh-postlist">
             {{ verwandt }}<li><h3><a href="{{ url }}">{{ title | sanitize }}</a></h3></li>{{ /verwandt }}
         </ul>

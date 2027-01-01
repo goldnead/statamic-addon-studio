@@ -1,6 +1,6 @@
 ---
 'id': '908fdfed-2872-5940-8052-173325963c49'
-'title': 'Datenschutz'
+'title': 'Privacy'
 'brand': 'lindhorst'
 'template': 'brandpage'
 'noindex': true
@@ -8,12 +8,12 @@
 - 'id': 'ddabb491-3649-5e57-b722-5559fce29ce0'
   'type': 'hero'
   'enabled': true
-  'heading': 'Datenschutz'
+  'heading': 'Privacy'
 - 'id': '930811b1-b933-5196-aa46-72b5f5832a47'
   'type': 'prose'
   'enabled': true
   'text': |-
-    Diese Seite setzt keine Cookies, solange Sie nichts einwilligen, und misst nichts. Wenn Sie mir schreiben, liegt Ihre Mail auf einem Server in Deutschland und wird gelöscht, sobald ich sie nicht mehr brauche.
+    This site sets no cookies unless you consent, and measures nothing. If you write to me, your email sits on a server in Germany and is deleted as soon as I no longer need it.
 
-    Gesprächsnotizen entstehen auf Papier, liegen verschlossen und werden am Ende der Zusammenarbeit vernichtet.
+    Session notes are made on paper, kept locked away and destroyed at the end of our work together.
 ---

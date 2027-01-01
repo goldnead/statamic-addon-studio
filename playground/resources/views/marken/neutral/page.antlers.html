@@ -4,5 +4,5 @@
     {{ if type == "hero" }}<p><strong>{{ heading }}</strong></p><p>{{ intro }}</p>{{ /if }}
     {{ if type == "prose" }}{{ text | markdown }}{{ /if }}
     {{ if type == "bullets" }}<ul>{{ items }}<li>{{ value }}</li>{{ /items }}</ul>{{ /if }}
-    {{ if no_results }}<p>Diese Seite hat noch keine Bausteine.</p>{{ /if }}
+    {{ if no_results }}<p>This page has no blocks yet.</p>{{ /if }}
 {{ /sections }}

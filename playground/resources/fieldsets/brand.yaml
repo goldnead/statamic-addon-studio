@@ -1,13 +1,13 @@
-title: Marke
+title: Brand
 fields:
   -
     handle: brand
     field:
       type: select
-      display: Marke
-      instructions: 'Welcher Kunde diese Seite gehört. Leer = Nordlicht Studio selbst.'
+      display: Brand
+      instructions: 'Which client this page belongs to. Empty = Nordlicht Studio itself.'
       clearable: true
-      placeholder: 'Nordlicht Studio (keine Kundenmarke)'
+      placeholder: 'Nordlicht Studio (no client brand)'
       options:
         chorwerkstatt: 'Chorwerkstatt Nord'
         halbmond: 'Kollektiv Halbmond'

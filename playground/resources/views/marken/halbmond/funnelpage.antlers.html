@@ -11,7 +11,7 @@
     {{ if button_link }}
     {{# Der letzte Schritt führt nirgends mehr hin: ein Link statt einem
         Formular, das ins Leere schaltet. #}}
-    <p><a class="hm-btn" href="{{ button_link }}">{{ button_label ?: 'Weiter' }}</a></p>
+    <p><a class="hm-btn" href="{{ button_link }}">{{ button_label ?: 'Continue' }}</a></p>
     {{ else }}
     <form method="POST" action="{{ funnel:action }}" class="erfassung">
         {{ csrf_field }}
@@ -19,11 +19,11 @@
         {{# Der Formularschritt: der Advance-Controller nimmt email/name aus
             dem Post und merkt sich beides am Besuch. #}}
         <label>
-            <span>E-Mail-Adresse</span>
+            <span>Email address</span>
             <input type="email" name="email" value="{{ funnel:visit:email }}" required autocomplete="email">
         </label>
         {{ /if }}
-        <button type="submit" class="hm-btn">{{ button_label ?: 'Weiter' }}</button>
+        <button type="submit" class="hm-btn">{{ button_label ?: 'Continue' }}</button>
     </form>
     {{ /if }}
     {{ if cta_note }}<p class="hm-kicker" style="margin-top: 1.2rem;">{{ cta_note | sanitize }}</p>{{ /if }}

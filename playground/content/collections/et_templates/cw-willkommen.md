@@ -1,10 +1,10 @@
 ---
 id: 2c7e15c0-19f7-49cb-a09b-c68d0e3aef19
 blueprint: email_template
-title: 'Willkommen in der Chorwerkstatt'
-subject: 'Willkommen in der Chorwerkstatt, {{ contact.first_name }}'
-preview: 'Was dich erwartet und wann wir schreiben.'
-description: 'Begrüßung nach der Eintragung. Kampagnen-Hülle, Marke Chorwerkstatt.'
+title: 'Welcome to Chorwerkstatt'
+subject: 'Welcome to Chorwerkstatt, {{ contact.first_name }}'
+preview: 'What to expect and when we will write.'
+description: 'Welcome after sign-up. Campaign layout, Chorwerkstatt brand.'
 layout: kampagne
 body:
   -
@@ -14,25 +14,25 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'du stehst jetzt auf der Liste von {{ sender.name }}. Wir schreiben dir an {{ contact.email }}, wenn ein neuer Workshoptermin steht.'
+        text: 'you are now on the list of {{ sender.name }}. We will write to you at {{ contact.email }} when a new workshop date is set.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Einmal im Monat, dazu eine Übung, die auch ohne Chor funktioniert. Mehr kommt nicht.'
+        text: 'Once a month, plus an exercise that also works without a choir. Nothing more.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Wenn es zu viel wird, hier abmelden.'
+        text: 'If it becomes too much, unsubscribe here.'
         marks:
           -
             type: link

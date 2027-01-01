@@ -78,7 +78,7 @@
             {{ if heading }}<h2>{{ heading | sanitize }}</h2>{{ /if }}
             <div class="cw-scroll">
             <table class="cw-events">
-                <thead><tr><th>Wann</th><th>Was</th><th>Wo</th></tr></thead>
+                <thead><tr><th>When</th><th>What</th><th>Where</th></tr></thead>
                 <tbody>
                 {{ items }}
                     <tr>
@@ -115,5 +115,5 @@
 
 {{ unless sections }}
     <h1 class="cw-hero-leer">{{ title | sanitize }}</h1>
-    <p class="cw-empty">Für diese Seite ist noch kein Baustein angelegt. Sie ist im Menü sichtbar, aber leer.</p>
+    <p class="cw-empty">No block has been added to this page yet. It is visible in the menu but empty.</p>
 {{ /unless }}

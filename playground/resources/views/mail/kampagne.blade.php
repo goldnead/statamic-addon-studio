@@ -24,7 +24,7 @@
     $absender = $marke->name ?? '';
 @endphp
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,7 +50,7 @@
                     </tr>
                     <tr>
                         <td style="padding:20px 40px 40px 40px; border-top:1px solid #e7e5e4; font-size:13px; line-height:1.6; color:#78716c;">
-                            Du bekommst diese Mail, weil du dich eingetragen hast. Der Abmelde-Link steht am Ende des Textes.
+                            You are receiving this email because you signed up. The unsubscribe link is at the end of the text.
                         </td>
                     </tr>
                 </table>

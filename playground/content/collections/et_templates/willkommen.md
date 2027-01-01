@@ -1,10 +1,10 @@
 ---
 id: 71732d48-00ec-4c08-ad10-23c7de3890e4
 blueprint: email_template
-title: Willkommen
-subject: 'Willkommen bei {{ sender.name }}, {{ contact.first_name }}'
-preview: 'Schön, dass du da bist.'
-description: 'Begrüßung nach der Eintragung. Kampagnen-Hülle.'
+title: 'Welcome'
+subject: 'Welcome to {{ sender.name }}, {{ contact.first_name }}'
+preview: 'Glad you are here.'
+description: 'Welcome after sign-up. Campaign layout.'
 layout: kampagne
 body:
   -
@@ -14,25 +14,25 @@ body:
     content:
       -
         type: text
-        text: 'Hallo {{ contact.first_name }},'
+        text: 'Hello {{ contact.first_name }},'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'schön, dass du dich eingetragen hast. Wir schreiben dir als {{ contact.full_name }} an {{ contact.email }}.'
+        text: 'glad you signed up. We will write to you as {{ contact.full_name }} at {{ contact.email }}.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Alle zwei Wochen eine Übung zum Mitnehmen, mehr nicht.'
+        text: 'An exercise to take away every two weeks, nothing more.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Wenn es doch zu viel wird, hier abmelden.'
+        text: 'If it does become too much, unsubscribe here.'
         marks:
           -
             type: link
