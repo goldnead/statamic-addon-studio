@@ -157,7 +157,7 @@ return [
             .'To exercise your right of withdrawal, you must inform us ({seller_name}, {seller_contact}) of your decision '
             .'to withdraw from this contract by means of a clear statement (for example by email or letter). '
             .'You may use the model withdrawal form for this, but you do not have to. '
-            ."You can also withdraw using the \"Withdraw from contract\" button on our website.\n\n"
+            ."You can also withdraw using the \"Vertrag widerrufen\" (withdraw from contract) button on our website.\n\n"
             ."To meet the withdrawal deadline, it is enough to send your notice before the period has expired.\n\n"
             ."Effects of withdrawal\n\n"
             .'If you withdraw from this contract, we will reimburse all payments we have received from you '
