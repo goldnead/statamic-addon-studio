@@ -502,6 +502,23 @@ check('a detail method that reads no database is left alone', ! fires($detail($r
 check('a query one find() helper away is reported', fires($detail($route, "public function edit(int \$thing) { return \$this->find(\$thing); } private function find(int \$id) { return Thing::query()->findOrFail(\$id); }"), 'code.cp-detail-setup-guard'));
 check('a find() helper over flat files is left alone', ! fires($detail($route, "public function edit(string \$thing) { return \$this->find(\$thing); } private function find(string \$id) { return \$this->roles[\$id]; }"), 'code.cp-detail-setup-guard'));
 
+// The shapes the first version missed in real addons (review 01.01.2027).
+check('use ($guard) on a group is no protection', fires($detail("\$guard = GuardSetup::using(Setup::class, 'T', 'things');\nRoute::prefix('a')->group(function () use (\$guard) {\n{$route}\n});", $bound), 'code.cp-detail-setup-guard'));
+check('a guard one helper away is accepted', ! fires($detail($route, "public function edit(int \$thing) { if (\$s = \$this->setup()) { return \$s; } return Thing::query()->findOrFail(\$thing); } private function setup() { return Setup::guard('T', 'things'); }"), 'code.cp-detail-setup-guard'));
+check('a controller from a loop variable is followed', fires($detail("foreach (['things' => ThingController::class] as \$path => \$controller) {\nRoute::prefix(\$path)->group(function () use (\$controller) {\nRoute::get('{thing}/edit', [\$controller, 'edit']);\n});\n}", $bound), 'code.cp-detail-setup-guard'));
+check('a controller from ->controller() is followed', fires($detail("Route::controller(ThingController::class)->group(function () {\nRoute::get('{thing}/edit', 'edit');\n});", $bound), 'code.cp-detail-setup-guard'));
+check('a brace inside a string does not end the method', fires($detail($route, "public function edit(int \$thing) { \$x = '}'; return Thing::query()->findOrFail(\$thing); }"), 'code.cp-detail-setup-guard'));
+check('a very long method is still read', fires($detail($route, "public function edit(int \$thing) { ".str_repeat("\$a = ['b' => fn () => 1];\n", 2000)."return Thing::query()->findOrFail(\$thing); }"), 'code.cp-detail-setup-guard'));
+check('a flat-file facade is not a query', ! fires($detail($route, "public function edit(string \$thing) { return User::find(\$thing); }"), 'code.cp-detail-setup-guard'));
+
+$report = lint($linter, [
+    'composer.json' => $goodComposer,
+    'routes/cp.php' => "<?php\nuse Acme\\Thing\\Http\\Controllers\\Cp\\ThingController;\n{$route}\n",
+    'src/Http/Controllers/Cp/ThingController.php' => "<?php\nnamespace Acme\\Thing\\Http\\Controllers\\Cp;\nclass ThingController { use Concerns\\FindsThings; public function edit(int \$thing) { return \$this->findThing(\$thing); } }\n",
+    'src/Http/Controllers/Cp/Concerns/FindsThings.php' => "<?php\nnamespace Acme\\Thing\\Http\\Controllers\\Cp\\Concerns;\ntrait FindsThings { private function findThing(int \$id) { return Thing::query()->findOrFail(\$id); } }\n",
+]);
+check('a query helper in a trait is found', fires($report, 'code.cp-detail-setup-guard'));
+
 // --- code.unescaped-template-variables -------------------------------------
 // Shape of statamic-payments/src/Support/AbandonedReminder.php before 02.09.2026:
 // the name from the checkout went raw into an HTML mail. Note the e() further up
