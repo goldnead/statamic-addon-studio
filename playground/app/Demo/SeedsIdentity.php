@@ -143,13 +143,13 @@ class SeedsIdentity
         $zeilen = [
             // [Marke, Typ, E-Mail des Empfängers, Text, dedupe]
             ['chorwerkstatt', 'community.comment', 'a@b.de',
-                'Jemand hat deinen Beitrag zum Frühlingskurs kommentiert.', 'meld-community-comment'],
+                'Someone commented on your spring course post.', 'meld-community-comment'],
             ['chorwerkstatt', 'message.received', 'BÄRBEL.Öztürk@Beispiel.DE',
-                'Neue Nachricht zum Frühlingskurs.', 'meld-message-chorwerkstatt'],
+                'New message about the spring course.', 'meld-message-chorwerkstatt'],
             ['halbmond', 'message.received', 'DOPPELT@beispiel.de',
-                'Neue Nachricht zu deinem Fanclub-Abo.', 'meld-message-halbmond'],
+                'New message about your fan club subscription.', 'meld-message-halbmond'],
             ['lindhorst', 'message.received', 'a@b.de',
-                'Neue Nachricht zu deinem Erstgespräch.', 'meld-message-lindhorst'],
+                'New message about your intro call.', 'meld-message-lindhorst'],
         ];
 
         foreach ($zeilen as [$marke, $typ, $email, $text, $dedupe]) {

@@ -39,14 +39,14 @@ class SeedsSuiteWebhooks extends SeedsWebhooks
     {
         $this->fuerMarke('chorwerkstatt', function () {
             foreach ([
-                ['cw-abo-pausiert', 'Abo pausiert an die Buchhaltung', 'payments.subscription_paused'],
-                ['cw-platz-angenommen', 'Platz angenommen an die Teamliste', 'offers.seat_accepted'],
-                ['cw-kurs-eingeschrieben', 'Kurs-Einschreibung ans CRM', 'courses.learner_enrolled'],
+                ['cw-abo-pausiert', 'Subscription paused to accounting', 'payments.subscription_paused'],
+                ['cw-platz-angenommen', 'Seat accepted to the team list', 'offers.seat_accepted'],
+                ['cw-kurs-eingeschrieben', 'Course enrolment to the CRM', 'courses.learner_enrolled'],
             ] as [$handle, $name, $ausloeser]) {
                 $this->ausgang([
                     'name' => $name,
                     'handle' => $handle,
-                    'description' => 'Demo: Beispieladresse, die nie auflöst. Jede Zustellung scheitert mit Absicht.',
+                    'description' => 'Demo: an example address that never resolves. Every delivery fails on purpose.',
                     'enabled' => true,
                     'trigger_type' => $ausloeser,
                     'url' => self::ZIEL,

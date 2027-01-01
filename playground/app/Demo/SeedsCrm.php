@@ -211,9 +211,9 @@ class SeedsCrm
     protected function formularZuordnungen(array $marken): void
     {
         $zuordnungen = [
-            'chorwerkstatt' => ['kursanfrage', 'Kursanfrage', ['kurs', 'chorwerkstatt']],
-            'halbmond' => ['fanclub', 'Fanclub', ['fanclub']],
-            'lindhorst' => ['erstgespraech', 'Erstgespräch', ['erstgespraech']],
+            'chorwerkstatt' => ['kursanfrage', 'Course enquiry', ['kurs', 'chorwerkstatt']],
+            'halbmond' => ['fanclub', 'Fan club', ['fanclub']],
+            'lindhorst' => ['erstgespraech', 'Intro call', ['erstgespraech']],
         ];
 
         foreach ($zuordnungen as $marke => [$formular, $quelle, $etiketten]) {
@@ -267,7 +267,7 @@ class SeedsCrm
                 'name' => 'Bärbel Öztürk-Weiß',
                 'email' => 'BÄRBEL.Öztürk@Beispiel.DE',
                 'stimmlage' => 'alt',
-                'nachricht' => 'Wir sind ein Kammerchor und suchen jemanden für einen Stimmbildungstag.',
+                'nachricht' => 'We are a chamber choir looking for someone to run a voice training day.',
                 'utm_source' => 'newsletter',
                 'utm_medium' => 'email',
                 'utm_campaign' => 'fruehlingsbrief',
@@ -286,16 +286,16 @@ class SeedsCrm
             // NICHT ab — das ist die Zusage aus PRD §19.5, und sie gehört
             // vorgeführt.
             ['chorwerkstatt', 'kursanfrage', 'demo-kursanfrage-3-ohne-adresse', [
-                'name' => 'Ohne Adresse',
+                'name' => 'No Address',
                 'email' => 'keine-adresse',
-                'nachricht' => 'Rufen Sie mich einfach an.',
+                'nachricht' => 'Just give me a call.',
                 'utm_source' => 'plakat',
             ]],
             ['halbmond', 'fanclub', 'demo-fanclub-1', [
                 'name' => 'Ægir Þórsson',
                 'email' => 'doppelt@beispiel.de',
                 'gefunden' => 'konzert',
-                'nachricht' => 'Wann kommt die Platte?',
+                'nachricht' => 'When is the record coming out?',
                 'utm_source' => 'instagram',
                 'utm_medium' => 'social',
                 'utm_campaign' => 'vinyl-vorbestellung',
@@ -312,7 +312,7 @@ class SeedsCrm
                 'name' => 'Ana María Ñuñez',
                 'email' => 'a@b.de',
                 'anliegen' => 'heiserkeit',
-                'nachricht' => 'Seit drei Wochen belegt nach jeder Probe.',
+                'nachricht' => 'Hoarse after every rehearsal for three weeks.',
                 'utm_source' => 'empfehlung',
                 'utm_medium' => 'mundpropaganda',
                 'utm_campaign' => 'praxis',
@@ -321,7 +321,7 @@ class SeedsCrm
                 'name' => "Sängerin's Ännchen",
                 'email' => 'aennchen@beispiel.de',
                 'anliegen' => 'buehne',
-                'nachricht' => 'Vor Publikum wird die Stimme eng.',
+                'nachricht' => 'My voice tightens up in front of an audience.',
                 'utm_source' => 'newsletter',
                 'utm_medium' => 'email',
                 'utm_campaign' => 'praxisbrief',
@@ -448,7 +448,7 @@ class SeedsCrm
                 'name' => 'Chorverband Nord e. V.',
                 'domain' => 'chorverband-nord.beispiel',
                 'website' => 'https://chorverband-nord.beispiel',
-                'industry' => 'Verband',
+                'industry' => 'Association',
                 'employee_range' => '11-50',
             ]);
 
@@ -457,12 +457,12 @@ class SeedsCrm
             // ihren Namen dedupliziert werden kann.
             LeadHub::createCompany([
                 'name' => 'Müller & Söhne <Chor> „Ännchen"',
-                'industry' => 'Chor',
+                'industry' => 'Choir',
                 'employee_range' => '1-10',
             ]);
 
             if ($kontakt = LeadHub::findByEmail('BÄRBEL.Öztürk@Beispiel.DE')) {
-                LeadHub::linkCompany($kontakt['uuid'], $verband['id'], 'Vorstand', primary: true);
+                LeadHub::linkCompany($kontakt['uuid'], $verband['id'], 'Board member', primary: true);
             }
         });
     }
@@ -514,7 +514,7 @@ class SeedsCrm
         $segmente = [
             'chorwerkstatt' => [
                 [
-                    'name' => 'Heiße Leads',
+                    'name' => 'Hot leads',
                     'handle' => 'heisse-leads',
                     'rules' => ['match' => 'all', 'conditions' => [
                         ['type' => 'field', 'field' => 'engagement_score', 'operator' => 'gte', 'value' => 40],
@@ -522,7 +522,7 @@ class SeedsCrm
                     ]],
                 ],
                 [
-                    'name' => 'Aus dem Kursformular',
+                    'name' => 'From the course form',
                     'handle' => 'aus-dem-kursformular',
                     'rules' => ['match' => 'all', 'conditions' => [
                         ['type' => 'field', 'field' => 'source_form', 'operator' => 'eq', 'value' => 'kursanfrage'],
@@ -572,16 +572,16 @@ class SeedsCrm
             // gegen den zweiten Lauf gehört deshalb hierher.
             if (! Pipeline::query()->where('slug', 'workshops')->exists()) {
                 LeadHub::createPipeline('Workshops', [
-                    ['name' => 'Anfrage', 'slug' => 'anfrage'],
-                    ['name' => 'Gespräch', 'slug' => 'gespraech'],
-                    ['name' => 'Angebot raus', 'slug' => 'angebot'],
-                    ['name' => 'Gewonnen', 'slug' => 'gewonnen', 'is_terminal' => true, 'terminal_outcome' => 'won'],
+                    ['name' => 'Enquiry', 'slug' => 'anfrage'],
+                    ['name' => 'Call', 'slug' => 'gespraech'],
+                    ['name' => 'Quote sent', 'slug' => 'angebot'],
+                    ['name' => 'Won', 'slug' => 'gewonnen', 'is_terminal' => true, 'terminal_outcome' => 'won'],
                 ], 'workshops');
             }
 
             $deals = [
-                ['BÄRBEL.Öztürk@Beispiel.DE', 'Stimmbildungstag Kammerchor', 85000, 'demo-deal-1', ['gespraech', 'angebot', 'gewonnen']],
-                ['plus+tag@beispiel.de', 'Probenwochenende', 45000, 'demo-deal-2', ['gespraech']],
+                ['BÄRBEL.Öztürk@Beispiel.DE', 'Chamber choir voice training day', 85000, 'demo-deal-1', ['gespraech', 'angebot', 'gewonnen']],
+                ['plus+tag@beispiel.de', 'Rehearsal weekend', 45000, 'demo-deal-2', ['gespraech']],
                 ['taktstock@beispiel.de', DemoData::tooLong(120), 1, 'demo-deal-3', ['gespraech', 'angebot']],
             ];
 
@@ -622,15 +622,15 @@ class SeedsCrm
     protected function aufgaben(array $marken): void
     {
         $zeilen = [
-            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', 'Angebot für den Stimmbildungstag schicken', '-2 days', 'high', 'jonas@nordlicht.beispiel', false],
-            ['chorwerkstatt', 'plus+tag@beispiel.de', 'Rückruf wegen Probenwochenende', 'heute', 'normal', 'jonas@nordlicht.beispiel', false],
-            ['halbmond', 'doppelt@beispiel.de', 'Vinyl-Vorbestellung bestätigen', '-5 days', 'low', 'said@nordlicht.beispiel', true],
+            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', 'Send the quote for the voice training day', '-2 days', 'high', 'jonas@nordlicht.beispiel', false],
+            ['chorwerkstatt', 'plus+tag@beispiel.de', 'Call back about the rehearsal weekend', 'heute', 'normal', 'jonas@nordlicht.beispiel', false],
+            ['halbmond', 'doppelt@beispiel.de', 'Confirm the vinyl pre-order', '-5 days', 'low', 'said@nordlicht.beispiel', true],
             // Fällig am 31. Januar, 23:59. Das ist einer der Werte aus
             // `DemoData::awkwardDates()` und er steht hier mit Absicht: wer auf
             // ein Monatsende einen Monat addiert, landet im übernächsten Monat.
             // Eine Aufgabenliste, die „nächsten Monat" anbietet, findet das hier
             // oder gar nicht.
-            ['lindhorst', 'a@b.de', 'Fünferkarte zum Monatsende abrechnen', 'monatsende', 'normal', 'said@nordlicht.beispiel', false],
+            ['lindhorst', 'a@b.de', 'Bill the five-session pass at month end', 'monatsende', 'normal', 'said@nordlicht.beispiel', false],
         ];
 
         foreach ($zeilen as [$marke, $adresse, $titel, $faellig, $rang, $nutzer, $erledigt]) {
@@ -672,17 +672,17 @@ class SeedsCrm
     {
         $regeln = [
             'chorwerkstatt' => [
-                [ScoringRule::CATCH_ALL, 1, 'Alles andere'],
-                ['submission_received', 5, 'Formular ausgefüllt'],
-                ['purchase.completed', 25, 'Gekauft'],
-                ['email_link_clicked', 3, 'Link in einer Mail geklickt'],
+                [ScoringRule::CATCH_ALL, 1, 'Everything else'],
+                ['submission_received', 5, 'Form submitted'],
+                ['purchase.completed', 25, 'Purchased'],
+                ['email_link_clicked', 3, 'Clicked a link in an email'],
             ],
             'halbmond' => [
-                [ScoringRule::CATCH_ALL, 2, 'Alles andere'],
-                ['submission_received', 10, 'Formular ausgefüllt'],
+                [ScoringRule::CATCH_ALL, 2, 'Everything else'],
+                ['submission_received', 10, 'Form submitted'],
             ],
             'lindhorst' => [
-                [ScoringRule::CATCH_ALL, 1, 'Alles andere'],
+                [ScoringRule::CATCH_ALL, 1, 'Everything else'],
             ],
         ];
 
@@ -721,7 +721,7 @@ class SeedsCrm
                         ->exists();
 
                     if (! $schonGesetzt) {
-                        LeadHub::setScore($kontakt['uuid'], $wert, 'Demo-Ausgangswert');
+                        LeadHub::setScore($kontakt['uuid'], $wert, 'Demo starting value');
                     }
                 }
             });
@@ -736,10 +736,10 @@ class SeedsCrm
     protected function notizenUndNachfassen(array $marken): void
     {
         $notizen = [
-            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', 'Chor probt dienstags, Termin muss ein Samstag sein.'],
-            ['chorwerkstatt', 'plus+tag@beispiel.de', 'Will erst im Herbst entscheiden. Budget steht noch nicht.'],
-            ['halbmond', 'doppelt@beispiel.de', 'Hat auf dem Konzert in Kiel nach der Platte gefragt.'],
-            ['sonderzeichen', 'a@b.de', 'Notiz mit „Anführungszeichen", <spitzen Klammern> & einem Ampersand.'],
+            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', 'Choir rehearses on Tuesdays, the date has to be a Saturday.'],
+            ['chorwerkstatt', 'plus+tag@beispiel.de', 'Will not decide before autumn. No budget yet.'],
+            ['halbmond', 'doppelt@beispiel.de', 'Asked about the record at the concert in Kiel.'],
+            ['sonderzeichen', 'a@b.de', 'Note with „quotation marks", <angle brackets> & an ampersand.'],
         ];
 
         foreach ($notizen as [$marke, $adresse, $text]) {
@@ -765,8 +765,8 @@ class SeedsCrm
         $nachfassen = [
             // `FollowupService::set()` räumt das aktive Nachfassen vorher weg,
             // ist also von selbst wiederholbar.
-            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', '-3 days', 'Angebot ist raus, seitdem nichts gehört.'],
-            ['halbmond', 'doppelt@beispiel.de', 'heute', 'Heute anrufen, Karten gehen weg.'],
+            ['chorwerkstatt', 'BÄRBEL.Öztürk@Beispiel.DE', '-3 days', 'Quote sent, nothing heard since.'],
+            ['halbmond', 'doppelt@beispiel.de', 'heute', 'Call today, tickets are going fast.'],
         ];
 
         foreach ($nachfassen as [$marke, $adresse, $faellig, $notiz]) {
@@ -1001,7 +1001,7 @@ class SeedsCrm
             'source' => 'demo',
             'provider' => 'demo',
             'provider_event_id' => 'demo-hard-bounce-1',
-            'notes' => 'Postfach existiert nicht mehr.',
+            'notes' => 'Mailbox no longer exists.',
         ]);
 
         // Fünf weiche Bounces im Fenster. Der fünfte hebt die Adresse auf
@@ -1051,7 +1051,7 @@ class SeedsCrm
             if ($eintrag && $eintrag->released_at === null) {
                 Suppression::release('freigegeben@beispiel.de', [
                     'actor' => 'studio@local',
-                    'reason' => 'Kundin hat sich gemeldet, Adresse war ein Tippfehler.',
+                    'reason' => 'Customer got in touch, the address was a typo.',
                 ]);
             }
         });
@@ -1081,11 +1081,11 @@ class SeedsCrm
     {
         $zeilen = [
             // [Marke, Handle, Titel, Bestätigung?, TTL Tage, max. Downloads, Liste, Adresse, Zustand]
-            ['chorwerkstatt', 'stimm-check', 'Der Stimm-Check als PDF', true, 14, 3, 'chorbrief', 'BÄRBEL.Öztürk@Beispiel.DE', 'heruntergeladen'],
-            ['chorwerkstatt', 'drei-uebungen', 'Drei Übungen für den nächsten Probenabend', false, null, null, 'chorbrief', 'plus+tag@beispiel.de', 'aktiv'],
-            ['halbmond', 'demo-track', 'Ein Stück, bevor es erscheint', true, 2, 1, 'tourmail', 'doppelt@beispiel.de', 'wartet'],
-            ['lindhorst', 'atem-blatt', 'Ein Blatt zum Atem', false, null, null, 'praxisbrief', 'a@b.de', 'entzogen'],
-            ['sonderzeichen', 'zeichen-pdf', 'Ännchens PDF mit „allem" & <allem>', false, null, null, 'zeichenbrief', 'a@b.de', 'aktiv'],
+            ['chorwerkstatt', 'stimm-check', 'The voice check as a PDF', true, 14, 3, 'chorbrief', 'BÄRBEL.Öztürk@Beispiel.DE', 'heruntergeladen'],
+            ['chorwerkstatt', 'drei-uebungen', 'Three exercises for your next rehearsal', false, null, null, 'chorbrief', 'plus+tag@beispiel.de', 'aktiv'],
+            ['halbmond', 'demo-track', 'A track before its release', true, 2, 1, 'tourmail', 'doppelt@beispiel.de', 'wartet'],
+            ['lindhorst', 'atem-blatt', 'A sheet on breathing', false, null, null, 'praxisbrief', 'a@b.de', 'entzogen'],
+            ['sonderzeichen', 'zeichen-pdf', 'Ännchen\'s PDF with „everything" & <everything>', false, null, null, 'zeichenbrief', 'a@b.de', 'aktiv'],
         ];
 
         foreach ($zeilen as [$marke, $handle, $titel, $bestaetigung, $tage, $max, $liste, $adresse, $zustand]) {
@@ -1097,7 +1097,7 @@ class SeedsCrm
                     ['handle' => $handle],
                     [
                         'title' => $titel,
-                        'description' => 'Kostenlos, gegen die Adresse.',
+                        'description' => 'Free, in exchange for your email address.',
                         'delivery_type' => 'link',
                         'link_url' => 'https://beispiel.de/'.$handle.'.pdf',
                         'requires_confirmation' => $bestaetigung,
@@ -1136,7 +1136,7 @@ class SeedsCrm
 
                 if ($zustand === 'entzogen') {
                     if ($freigabe->entitlement?->state()->grantsAccess()) {
-                        LeadMagnets::revoke($freigabe, 'Adresse stammt aus einer eingekauften Liste.');
+                        LeadMagnets::revoke($freigabe, 'Address comes from a purchased list.');
                     }
 
                     return;
@@ -1202,7 +1202,7 @@ class SeedsCrm
                 );
 
                 if ($entzogen && $zugang->revoked_at === null) {
-                    Entitlements::revoke($zugang, 'Rückerstattung nach Widerruf');
+                    Entitlements::revoke($zugang, 'Refund after withdrawal');
                 }
             });
         }
@@ -1221,14 +1221,14 @@ class SeedsCrm
     protected function meldungen(array $marken): void
     {
         $zeilen = [
-            ['chorwerkstatt', 'jonas@nordlicht.beispiel', 'payment.paid', 'Bärbel Öztürk-Weiß hat den Frühlingskurs gekauft.', false],
-            ['chorwerkstatt', 'jonas@nordlicht.beispiel', 'funnel.completed', '🎵 Der Taktstock ist durch den Funnel gelaufen.', false],
-            ['halbmond', 'said@nordlicht.beispiel', 'subscription.cancelled', 'Ein Fanclub-Abo wurde gekündigt.', true],
-            ['lindhorst', 'said@nordlicht.beispiel', 'booking.requested', 'Ein Erstgespräch wurde angefragt.', false],
-            ['chorwerkstatt', 'mira@nordlicht.beispiel', 'payment.failed', 'Eine Zahlung über 450,00 EUR ist fehlgeschlagen.', false],
+            ['chorwerkstatt', 'jonas@nordlicht.beispiel', 'payment.paid', 'Bärbel Öztürk-Weiß bought the spring course.', false],
+            ['chorwerkstatt', 'jonas@nordlicht.beispiel', 'funnel.completed', '🎵 Der Taktstock completed the funnel.', false],
+            ['halbmond', 'said@nordlicht.beispiel', 'subscription.cancelled', 'A fan club subscription was cancelled.', true],
+            ['lindhorst', 'said@nordlicht.beispiel', 'booking.requested', 'An intro call was requested.', false],
+            ['chorwerkstatt', 'mira@nordlicht.beispiel', 'payment.failed', 'A payment of EUR 450.00 failed.', false],
             // An Mira, nicht an a@b.de: das Konto hat keine Rolle, und
             // Zahlungsmeldungen gehen nur ans Team (AppServiceProvider::istTeam).
-            ['sonderzeichen', 'mira@nordlicht.beispiel', 'payment.paid','Müller & Söhne <Chor> „Ännchen" hat bezahlt.', false],
+            ['sonderzeichen', 'mira@nordlicht.beispiel', 'payment.paid','Müller & Söhne <Chor> „Ännchen" has paid.', false],
         ];
 
         foreach ($zeilen as $i => [$marke, $adresse, $typ, $text, $gelesen]) {

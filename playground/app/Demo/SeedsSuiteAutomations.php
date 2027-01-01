@@ -59,41 +59,41 @@ class SeedsSuiteAutomations extends SeedsAutomations
             // Vorlage: die pausierbaren Demo-Abos sind Mitgliedschaften, ein
             // Angebotsfilter liesse den Durchlauf unten nie entstehen. Den
             // Angebots-/Zahlweisen-Filter (A2) zeigt `nur-zahlweise-team`.
-            ['abo-pausiert', 'Abo pausiert: Rückkehr ankündigen', 'payments.subscription_paused', ['product' => 'cw-mitgliedschaft'],
-                'Pausiert: {{ subscription.name }}, zurück am {{ resumes_at }}, von {{ by }}.'],
-            ['abbuchung-naht', 'Abbuchung naht: Erinnerung', 'payments.subscription_payment_upcoming', [],
-                'Abbuchung am {{ due_at }} über {{ subscription.amount_cent }} Cent.'],
-            ['dritter-fehlversuch', 'Dritter Fehlversuch: persönlich melden', 'payments.subscription_attempt_failed', ['attempt' => 3],
-                'Fehlversuch {{ attempt }} bei {{ subscription.email }}: anrufen.'],
-            ['raten-komplett', 'Raten komplett: Danke', 'payments.subscription_plan_completed', [],
-                'Alle Raten bezahlt für {{ subscription.product }}.'],
-            ['nur-zahlweise-team', 'Workshop für die Stimmgruppe gekauft', 'payments.paid', ['pricing_option' => 'offer:sk-workshop:team'],
-                'Stimmgruppe gebucht: {{ payment.product }}.'],
-            ['kurs-willkommen', 'Eingeschrieben: Willkommen im Kurs', 'courses.learner_enrolled', array_filter(['course' => $kurs]),
-                'Willkommen {{ user.name }} ({{ user.email }}) im Kurs {{ course.title }}.'],
-            ['quiz-hilfe', 'Quiz nicht bestanden: Hilfe anbieten', 'courses.quiz_failed', [],
-                'Quiz {{ lesson.slug }} mit {{ quiz.score }} Punkten nicht bestanden.'],
-            ['team-einladung', 'Teamplatz vergeben: Einladung', 'courses.team_member_added', [],
-                'Einladung an {{ member.email }} von {{ owner.name }}.'],
-            ['upsell-nach-kauf', 'Upsell nach Kauf abgelehnt: Aufnahmen anbieten', 'funnels.upsell_declined', ['offer' => 'sk-spende'],
-                'Abgelehnt: {{ step.offer }} nach {{ payment.product }}, an {{ email }}.'],
+            ['abo-pausiert', 'Subscription paused: announce the return', 'payments.subscription_paused', ['product' => 'cw-mitgliedschaft'],
+                'Paused: {{ subscription.name }}, back on {{ resumes_at }}, by {{ by }}.'],
+            ['abbuchung-naht', 'Charge coming up: reminder', 'payments.subscription_payment_upcoming', [],
+                'Charge on {{ due_at }} for {{ subscription.amount_cent }} cents.'],
+            ['dritter-fehlversuch', 'Third failed attempt: get in touch personally', 'payments.subscription_attempt_failed', ['attempt' => 3],
+                'Failed attempt {{ attempt }} for {{ subscription.email }}: call them.'],
+            ['raten-komplett', 'Instalments complete: thank you', 'payments.subscription_plan_completed', [],
+                'All instalments paid for {{ subscription.product }}.'],
+            ['nur-zahlweise-team', 'Section workshop bought', 'payments.paid', ['pricing_option' => 'offer:sk-workshop:team'],
+                'Section booked: {{ payment.product }}.'],
+            ['kurs-willkommen', 'Enrolled: welcome to the course', 'courses.learner_enrolled', array_filter(['course' => $kurs]),
+                'Welcome {{ user.name }} ({{ user.email }}) to the course {{ course.title }}.'],
+            ['quiz-hilfe', 'Quiz failed: offer help', 'courses.quiz_failed', [],
+                'Quiz {{ lesson.slug }} failed with {{ quiz.score }} points.'],
+            ['team-einladung', 'Team seat assigned: invitation', 'courses.team_member_added', [],
+                'Invitation to {{ member.email }} from {{ owner.name }}.'],
+            ['upsell-nach-kauf', 'Upsell declined after purchase: offer the recordings', 'funnels.upsell_declined', ['offer' => 'sk-spende'],
+                'Declined: {{ step.offer }} after {{ payment.product }}, to {{ email }}.'],
         ];
 
         // Suite-Nachtrag 24.09.2026 (automations 2.21): Momente aus offers.
-        $ablaeufe[] = ['platz-angenommen', 'Platz angenommen: Willkommen im Workshop', 'offers.seat_accepted', [],
-            'Platz angenommen von {{ seat.email }} ({{ seat.name }}), Kontingent {{ pool.taken }} von {{ pool.seats }}.'];
+        $ablaeufe[] = ['platz-angenommen', 'Seat accepted: welcome to the workshop', 'offers.seat_accepted', [],
+            'Seat accepted by {{ seat.email }} ({{ seat.name }}), pool {{ pool.taken }} of {{ pool.seats }}.'];
 
         if (class_exists(\Goldnead\Affiliates\ServiceProvider::class)) {
-            $ablaeufe[] = ['partner-freigegeben', 'Partner freigegeben: Code schicken', 'affiliates.partner_approved', [],
-                'Freigegeben: {{ partner.name }}, Code {{ partner.code }}.'];
+            $ablaeufe[] = ['partner-freigegeben', 'Partner approved: send the code', 'affiliates.partner_approved', [],
+                'Approved: {{ partner.name }}, code {{ partner.code }}.'];
         }
 
         foreach ($ablaeufe as [$handle, $name, $ausloeser, $filter, $nachricht]) {
             $this->automation('chorwerkstatt', $handle, $name, true,
-                'Suite-Runde 23.09.2026: Auslöser '.$ausloeser.', Log statt Mail.',
+                'Suite round 23.09.2026: trigger '.$ausloeser.', log instead of email.',
                 [
                     $this->knoten('ausloeser', $ausloeser, $name, 0, 0, [...$filter, '_dispatch_mode' => 'sync']),
-                    $this->knoten('log', 'add_log_entry', 'Vermerken', 300, 0, ['level' => 'info', 'message' => $nachricht]),
+                    $this->knoten('log', 'add_log_entry', 'Log it', 300, 0, ['level' => 'info', 'message' => $nachricht]),
                 ],
                 [['ausloeser', 'log']],
             );

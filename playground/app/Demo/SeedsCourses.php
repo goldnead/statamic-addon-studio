@@ -66,16 +66,16 @@ class SeedsCourses
     public function kurse(): array
     {
         $grundlagen = $this->eintrag('courses', 'stimme-grundlagen', [
-            'title' => 'Stimme zuerst: Grundlagen',
-            'summary' => 'Atem, Stütze, Resonanz. Wer die Grundlagen schon kann, springt über den Einstufungstest in die zweite Phase.',
+            'title' => 'Voice first: the basics',
+            'summary' => 'Breath, support, resonance. If you already know the basics, the placement test takes you straight into the second phase.',
             'sequencing_mode' => 'none',
             'drip_mode' => 'none',
             'template' => 'course_demo',
         ]);
 
         $einsingen = $this->eintrag('courses', 'einsingen-leiten', [
-            'title' => 'Einsingen leiten',
-            'summary' => 'Ein Einsingen, das die Probe trägt. Lektion für Lektion, jeden Monat am 15. ein Schritt weiter.',
+            'title' => 'Leading a warm-up',
+            'summary' => 'A warm-up that carries the rehearsal. Lesson by lesson, one step further on the 15th of every month.',
             'sequencing_mode' => 'lesson',
             // K2: Drip nach Kalender. `drip_after` an der Lektion zählt die
             // Monate nach der Einschreibung, geöffnet wird am 15.
@@ -103,28 +103,28 @@ class SeedsCourses
 
         $lektionen = [
             // Kurs 1, Phase 1 „Fundament"
-            [$grundlagen, 'atem-und-haltung', 'Atem und Haltung', 'video', ['video_duration' => '08:00', 'est_minutes' => 8], 'fundament', 'Fundament', 1, 1, 'fundament', 1],
-            [$grundlagen, 'stuetze-verstehen', 'Stütze verstehen', 'text', ['est_minutes' => 6], 'fundament', 'Fundament', 1, 2, 'fundament', 1],
+            [$grundlagen, 'atem-und-haltung', 'Breath and posture', 'video', ['video_duration' => '08:00', 'est_minutes' => 8], 'fundament', 'Foundation', 1, 1, 'fundament', 1],
+            [$grundlagen, 'stuetze-verstehen', 'Understanding breath support', 'text', ['est_minutes' => 6], 'fundament', 'Foundation', 1, 2, 'fundament', 1],
             // K4: der Fragebogen aus statamic-assessments. Bestanden ab 13
             // Punkten oder mit einem der beiden oberen Ergebnisse.
-            [$grundlagen, 'quiz-fundament', 'Quiz: Fundament', 'quiz', [
+            [$grundlagen, 'quiz-fundament', 'Quiz: Foundation', 'quiz', [
                 'est_minutes' => 5,
                 'assessment' => 'cw-stimm-check',
                 'assessment_min_score' => 13,
                 'assessment_pass_levels' => ['unterwegs', 'sicher'],
-            ], 'fundament', 'Fundament', 1, 3, 'fundament', 1],
+            ], 'fundament', 'Foundation', 1, 3, 'fundament', 1],
             // Kurs 1, Phase 2 „Klang"
-            [$grundlagen, 'einstufung-klang', 'Einstufungstest: Fundament überspringen', 'quiz', ['is_test_out' => true, 'est_minutes' => 10], 'klang', 'Klang', 2, 1, 'klang', 2],
-            [$grundlagen, 'resonanz-finden', 'Resonanz finden', 'video', ['video_duration' => '12:30', 'est_minutes' => 13], 'klang', 'Klang', 2, 2, 'klang', 2],
-            [$grundlagen, 'erster-freier-ton', 'Meilenstein: der erste freie Ton', 'milestone', [], 'klang', 'Klang', 2, 3, 'klang', 2],
+            [$grundlagen, 'einstufung-klang', 'Placement test: skip the foundation', 'quiz', ['is_test_out' => true, 'est_minutes' => 10], 'klang', 'Sound', 2, 1, 'klang', 2],
+            [$grundlagen, 'resonanz-finden', 'Finding resonance', 'video', ['video_duration' => '12:30', 'est_minutes' => 13], 'klang', 'Sound', 2, 2, 'klang', 2],
+            [$grundlagen, 'erster-freier-ton', 'Milestone: the first free note', 'milestone', [], 'klang', 'Sound', 2, 3, 'klang', 2],
             // Kurs 2, Drip am 15. des Monats. `warum-einsingen` ist die
             // Lektion als Baukasten (K1).
-            [$einsingen, 'warum-einsingen', 'Warum überhaupt einsingen', 'text', ['blocks' => $this->bausteine()], 'woche-1', 'Woche 1', 1, 1, null, null],
-            [$einsingen, 'aufbau-einsingen', 'Aufbau eines Einsingens', 'text', ['drip_after' => 2], 'woche-1', 'Woche 1', 1, 2, null, null],
-            [$einsingen, 'einsingen-mit-atem', 'Übung: Einsingen mit Atem beginnen', 'exercise', ['drip_after' => 1], 'woche-2', 'Woche 2', 2, 1, null, null],
+            [$einsingen, 'warum-einsingen', 'Why warm up at all', 'text', ['blocks' => $this->bausteine()], 'woche-1', 'Week 1', 1, 1, null, null],
+            [$einsingen, 'aufbau-einsingen', 'How a warm-up is built', 'text', ['drip_after' => 2], 'woche-1', 'Week 1', 1, 2, null, null],
+            [$einsingen, 'einsingen-mit-atem', 'Exercise: start the warm-up with breathing', 'exercise', ['drip_after' => 1], 'woche-2', 'Week 2', 2, 1, null, null],
             // K3: Woche 3 ist dem Team vorbehalten (Regel am Kurs), die
             // Lektion sagt es zusätzlich selbst.
-            [$einsingen, 'einsingen-fuer-die-stimmgruppe', 'Einsingen für die eigene Stimmgruppe', 'text', ['audience_groups' => ['team']], 'woche-3', 'Woche 3', 3, 1, null, null],
+            [$einsingen, 'einsingen-fuer-die-stimmgruppe', 'A warm-up for your own section', 'text', ['audience_groups' => ['team']], 'woche-3', 'Week 3', 3, 1, null, null],
         ];
 
         foreach ($lektionen as [$kurs, $slug, $titel, $typ, $extra, $sektion, $sektionTitel, $sektionOrder, $sort, $phase, $phaseOrder]) {
@@ -137,9 +137,9 @@ class SeedsCourses
                 'section_order' => $sektionOrder,
                 'sort_order' => $sort,
                 'phase_key' => $phase,
-                'phase_title' => $phase ? ucfirst($phase) : null,
+                'phase_title' => $phase ? $sektionTitel : null,
                 'phase_order' => $phaseOrder,
-                'content' => 'Lektionstext für „'.$titel.'".',
+                'content' => 'Lesson text for "'.$titel.'".',
                 ...$extra,
             ], fn ($wert) => $wert !== null));
         }
@@ -161,22 +161,22 @@ class SeedsCourses
     {
         return [
             ['id' => 'k1text', 'type' => 'text', 'enabled' => true,
-                'text' => 'Einsingen ist kein Aufwärmen der Stimmbänder, sondern das Einstellen des Instruments auf den Raum und die Gruppe.'],
+                'text' => 'A warm-up is not about heating up the vocal folds, it is about tuning the instrument to the room and the group.'],
             ['id' => 'k1hinweis', 'type' => 'callout', 'enabled' => true, 'tone' => 'tip',
-                'heading' => 'Vor dem Start', 'text' => 'Ein Glas Wasser bereitstellen und stehend üben.'],
+                'heading' => 'Before you start', 'text' => 'Have a glass of water ready and practise standing up.'],
             ['id' => 'k1spalten', 'type' => 'columns', 'enabled' => true, 'columns' => [
-                ['id' => 'k1sp1', 'text' => "**Körper**\n\nStand, Atem, Lockerung."],
-                ['id' => 'k1sp2', 'text' => "**Klang**\n\nResonanz, Vokale, Register."],
+                ['id' => 'k1sp1', 'text' => "**Body**\n\nStance, breath, loosening up."],
+                ['id' => 'k1sp2', 'text' => "**Sound**\n\nResonance, vowels, registers."],
             ]],
             ['id' => 'k1download', 'type' => 'download', 'enabled' => true, 'private' => false,
-                'file' => ['kurs/einsingen-ablauf.pdf'], 'label' => 'Ablauf zum Ausdrucken'],
+                'file' => ['kurs/einsingen-ablauf.pdf'], 'label' => 'Printable running order'],
             ['id' => 'k1faq', 'type' => 'faq', 'enabled' => true, 'items' => [
-                ['id' => 'k1f1', 'question' => 'Wann öffnet die nächste Lektion?',
-                    'answer' => 'Am 15. des Monats: die zweite Übung einen Monat nach der Einschreibung, der Aufbau zwei Monate danach.'],
-                ['id' => 'k1f2', 'question' => 'Was passiert, wenn eine Abbuchung nicht klappt?',
-                    'answer' => 'Der Kurs bleibt offen, nur neue Lektionen kommen nicht dazu. Sobald die Zahlung durchgeht, geht es weiter.'],
+                ['id' => 'k1f1', 'question' => 'When does the next lesson open?',
+                    'answer' => 'On the 15th of the month: the second exercise one month after enrolment, the structure lesson two months after.'],
+                ['id' => 'k1f2', 'question' => 'What happens if a payment does not go through?',
+                    'answer' => 'The course stays open, only new lessons are not added. As soon as the payment goes through, it carries on.'],
             ]],
-            ['id' => 'k1knopf', 'type' => 'button', 'enabled' => true, 'label' => 'Zur nächsten Lektion',
+            ['id' => 'k1knopf', 'type' => 'button', 'enabled' => true, 'label' => 'To the next lesson',
                 'link' => '/courses/einsingen-leiten/aufbau-einsingen', 'style' => 'primary'],
         ];
     }

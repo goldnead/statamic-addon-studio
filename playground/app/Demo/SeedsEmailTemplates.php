@@ -92,16 +92,16 @@ class SeedsEmailTemplates
             // (dort gehört sie hin, nicht in die Blade-Hülle).
             EmailTemplateData::fromArray([
                 'slug' => 'willkommen',
-                'title' => 'Willkommen',
-                'subject' => 'Willkommen bei {{ sender.name }}, {{ contact.first_name }}',
-                'preview' => 'Schön, dass du da bist.',
+                'title' => 'Welcome',
+                'subject' => 'Welcome to {{ sender.name }}, {{ contact.first_name }}',
+                'preview' => 'Good to have you here.',
                 'layout' => 'kampagne',
-                'body' => '<h2>Hallo {{ contact.first_name }},</h2>'
-                    .'<p>schön, dass du dich eingetragen hast. Wir schreiben dir '
-                    .'als {{ contact.full_name }} an {{ contact.email }}.</p>'
-                    .'<p>Alle zwei Wochen eine Übung zum Mitnehmen, mehr nicht.</p>'
-                    .'<p><a href="{{ unsubscribe_url }}">Wenn es doch zu viel wird, hier abmelden.</a></p>',
-                'description' => 'Begrüßung nach der Eintragung. Kampagnen-Hülle.',
+                'body' => '<h2>Hello {{ contact.first_name }},</h2>'
+                    .'<p>good to have you on the list. We write to you as '
+                    .'{{ contact.full_name }} at {{ contact.email }}.</p>'
+                    .'<p>One exercise to take away every two weeks, nothing more.</p>'
+                    .'<p><a href="{{ unsubscribe_url }}">If it gets too much, unsubscribe here.</a></p>',
+                'description' => 'Greeting after signing up. Campaign layout.',
             ]),
 
             // Transaktional: Beleg nach einer Zahlung. Der Betrag steht als
@@ -109,30 +109,30 @@ class SeedsEmailTemplates
             // Zahl mit Nachkommastelle geprüft wird.
             EmailTemplateData::fromArray([
                 'slug' => 'zahlung-bestaetigt',
-                'title' => 'Zahlung bestätigt',
-                'subject' => 'Zahlung bestätigt, {{ contact.first_name }}',
-                'preview' => 'Wir haben deine Zahlung erhalten.',
+                'title' => 'Payment confirmed',
+                'subject' => 'Payment confirmed, {{ contact.first_name }}',
+                'preview' => 'We have received your payment.',
                 'layout' => 'transactional',
                 'body' => '<p>{{ contact.salutation }},</p>'
-                    .'<p>wir haben deine Zahlung über <strong>'
-                    .number_format(DemoData::AWKWARD_AMOUNTS['krumm'] / 100, 2, ',', '.')
-                    .'&nbsp;EUR</strong> am {{ date }} erhalten. Danke.</p>'
-                    .'<p>Dein Zugang steht dir ab sofort offen.</p>',
-                'description' => 'Beleg nach erfolgreicher Zahlung.',
+                    .'<p>we received your payment of <strong>'
+                    .number_format(DemoData::AWKWARD_AMOUNTS['krumm'] / 100, 2, '.', ',')
+                    .'&nbsp;EUR</strong> on {{ date }}. Thank you.</p>'
+                    .'<p>Your access is open from now on.</p>',
+                'description' => 'Receipt after a successful payment.',
             ]),
 
             // Transaktional: Kündigungsbestätigung. Ruhig, keine Rückgewinnung.
             EmailTemplateData::fromArray([
                 'slug' => 'abo-gekuendigt',
-                'title' => 'Abo gekündigt',
-                'subject' => 'Schade, {{ contact.first_name }} — dein Abo endet',
-                'preview' => 'Deine Kündigung ist eingegangen.',
+                'title' => 'Subscription cancelled',
+                'subject' => 'Sorry to see you go, {{ contact.first_name }}: your subscription is ending',
+                'preview' => 'We have received your cancellation.',
                 'layout' => 'transactional',
-                'body' => '<p>Hallo {{ contact.first_name }},</p>'
-                    .'<p>deine Kündigung ist eingegangen. Dein Zugang bleibt bis zum '
-                    .'Ende des bezahlten Zeitraums bestehen, danach ist Schluss.</p>'
-                    .'<p>Wenn du zurückwillst, weißt du, wo wir sind.</p>',
-                'description' => 'Bestätigung nach einer Abo-Kündigung.',
+                'body' => '<p>Hello {{ contact.first_name }},</p>'
+                    .'<p>we have received your cancellation. Your access stays until the '
+                    .'end of the paid period, then it ends.</p>'
+                    .'<p>If you want to come back, you know where to find us.</p>',
+                'description' => 'Confirmation after a subscription cancellation.',
             ]),
 
             // Transaktional, und absichtlich mit unbekannten Merge-Variablen:
@@ -141,17 +141,17 @@ class SeedsEmailTemplates
             // stehen — der dokumentierte Fall, den der Schauraum zeigen soll.
             EmailTemplateData::fromArray([
                 'slug' => 'magic-link',
-                'title' => 'Anmelde-Link',
-                'subject' => 'Dein Anmelde-Link, {{ contact.first_name }}',
-                'preview' => 'Ein Klick, und du bist drin.',
+                'title' => 'Sign-in link',
+                'subject' => 'Your sign-in link, {{ contact.first_name }}',
+                'preview' => 'One click and you are in.',
                 'layout' => 'transactional',
-                'body' => '<p>Hallo {{ contact.first_name }},</p>'
-                    .'<p>klick auf den Link, dann bist du angemeldet:</p>'
-                    .'<p><a href="{{ login.magic_url }}">Jetzt anmelden</a></p>'
-                    .'<p>Der Link läuft in {{ login.expires_in }} ab. Wenn du das '
-                    .'nicht warst, ignorier diese Mail.</p>',
-                'description' => 'Passwortloser Login. Trägt absichtlich zwei unbekannte '
-                    .'Merge-Variablen, um "unbekannte Tags bleiben stehen" zu zeigen.',
+                'body' => '<p>Hello {{ contact.first_name }},</p>'
+                    .'<p>click the link and you are signed in:</p>'
+                    .'<p><a href="{{ login.magic_url }}">Sign in now</a></p>'
+                    .'<p>The link expires in {{ login.expires_in }}. If this was not '
+                    .'you, ignore this email.</p>',
+                'description' => 'Passwordless login. Deliberately carries two unknown '
+                    .'merge variables to show that "unknown tags stay in place".',
             ]),
         ];
     }
@@ -175,61 +175,61 @@ class SeedsEmailTemplates
             // Die einzige mit der Kampagnen-Hülle, Gegenstück zu `willkommen`.
             EmailTemplateData::fromArray([
                 'slug' => 'cw-willkommen',
-                'title' => 'Willkommen in der Chorwerkstatt',
-                'subject' => 'Willkommen in der Chorwerkstatt, {{ contact.first_name }}',
-                'preview' => 'Was dich erwartet und wann wir schreiben.',
+                'title' => 'Welcome to Chorwerkstatt',
+                'subject' => 'Welcome to Chorwerkstatt, {{ contact.first_name }}',
+                'preview' => 'What to expect and when we write.',
                 'layout' => 'kampagne',
-                'body' => '<h2>Hallo {{ contact.first_name }},</h2>'
-                    .'<p>du stehst jetzt auf der Liste von {{ sender.name }}. Wir schreiben '
-                    .'dir an {{ contact.email }}, wenn ein neuer Workshoptermin steht.</p>'
-                    .'<p>Einmal im Monat, dazu eine Übung, die auch ohne Chor funktioniert. '
-                    .'Mehr kommt nicht.</p>'
-                    .'<p><a href="{{ unsubscribe_url }}">Wenn es zu viel wird, hier abmelden.</a></p>',
-                'description' => 'Begrüßung nach der Eintragung. Kampagnen-Hülle, Marke Chorwerkstatt.',
+                'body' => '<h2>Hello {{ contact.first_name }},</h2>'
+                    .'<p>you are now on the {{ sender.name }} list. We write to you at '
+                    .'{{ contact.email }} when a new workshop date is set.</p>'
+                    .'<p>Once a month, plus an exercise that works without a choir too. '
+                    .'Nothing else.</p>'
+                    .'<p><a href="{{ unsubscribe_url }}">If it gets too much, unsubscribe here.</a></p>',
+                'description' => 'Greeting after signing up. Campaign layout, Chorwerkstatt brand.',
             ]),
 
             // Beleg nach der Anmeldung. Wieder der krumme Betrag, damit die
             // Formatierung an einer Nachkommastelle geprüft wird.
             EmailTemplateData::fromArray([
                 'slug' => 'cw-workshop-bestaetigt',
-                'title' => 'Workshop-Platz bestätigt',
-                'subject' => 'Dein Platz am {{ date }} steht, {{ contact.first_name }}',
-                'preview' => 'Anmeldung und Zahlung sind da.',
+                'title' => 'Workshop place confirmed',
+                'subject' => 'Your place on {{ date }} is confirmed, {{ contact.first_name }}',
+                'preview' => 'Registration and payment have arrived.',
                 'layout' => 'transactional',
                 'body' => '<p>{{ contact.salutation }},</p>'
-                    .'<p>dein Platz ist gebucht. Wir haben <strong>'
-                    .number_format(DemoData::AWKWARD_AMOUNTS['krumm'] / 100, 2, ',', '.')
-                    .'&nbsp;EUR</strong> am {{ date }} erhalten.</p>'
-                    .'<p>Bring bequeme Kleidung und etwas zu trinken mit. Noten stellen wir.</p>',
-                'description' => 'Beleg nach Anmeldung und Zahlung für einen Workshop.',
+                    .'<p>your place is booked. We received <strong>'
+                    .number_format(DemoData::AWKWARD_AMOUNTS['krumm'] / 100, 2, '.', ',')
+                    .'&nbsp;EUR</strong> on {{ date }}.</p>'
+                    .'<p>Bring comfortable clothes and something to drink. We provide the sheet music.</p>',
+                'description' => 'Receipt after registration and payment for a workshop.',
             ]),
 
             // Erinnerung kurz vorher. Der Fall, den ein Abo-Produkt nicht hat.
             EmailTemplateData::fromArray([
                 'slug' => 'cw-probe-erinnerung',
-                'title' => 'Erinnerung an den Probentag',
-                'subject' => 'Übermorgen, {{ contact.first_name }}',
-                'preview' => 'Kurze Erinnerung an deinen Termin.',
+                'title' => 'Rehearsal day reminder',
+                'subject' => 'The day after tomorrow, {{ contact.first_name }}',
+                'preview' => 'A short reminder of your date.',
                 'layout' => 'transactional',
-                'body' => '<p>Hallo {{ contact.first_name }},</p>'
-                    .'<p>am {{ date }} sehen wir uns. Wir fangen pünktlich an, '
-                    .'also plan ein paar Minuten Puffer ein.</p>'
-                    .'<p>Wenn du doch nicht kannst, sag kurz Bescheid. Dann rückt '
-                    .'jemand von der Warteliste nach.</p>',
-                'description' => 'Erinnerung zwei Tage vor dem Workshop.',
+                'body' => '<p>Hello {{ contact.first_name }},</p>'
+                    .'<p>we will see you on {{ date }}. We start on time, '
+                    .'so allow a few minutes of buffer.</p>'
+                    .'<p>If you cannot make it after all, let us know. Then someone '
+                    .'from the waiting list moves up.</p>',
+                'description' => 'Reminder two days before the workshop.',
             ]),
 
             // Abmeldung. Ruhig, keine Rückgewinnung, wie beim Gegenstück.
             EmailTemplateData::fromArray([
                 'slug' => 'cw-abmeldung-bestaetigt',
-                'title' => 'Abmeldung bestätigt',
-                'subject' => 'Du bist abgemeldet, {{ contact.first_name }}',
-                'preview' => 'Wir schreiben dir nicht mehr.',
+                'title' => 'Unsubscribe confirmed',
+                'subject' => 'You are unsubscribed, {{ contact.first_name }}',
+                'preview' => 'We will not write to you any more.',
                 'layout' => 'transactional',
-                'body' => '<p>Hallo {{ contact.first_name }},</p>'
-                    .'<p>deine Abmeldung ist eingegangen. Wir schreiben dir ab sofort nicht mehr.</p>'
-                    .'<p>Die Termine stehen weiter öffentlich auf unserer Seite.</p>',
-                'description' => 'Bestätigung nach der Abmeldung von der Liste.',
+                'body' => '<p>Hello {{ contact.first_name }},</p>'
+                    .'<p>we have received your request. We will not write to you from now on.</p>'
+                    .'<p>The dates stay public on our site.</p>',
+                'description' => 'Confirmation after leaving the list.',
             ]),
         ];
     }

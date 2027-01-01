@@ -67,18 +67,18 @@ class SeedsOffers
     protected function seiten(): void
     {
         DemoSeiten::seite('workshop', [
-            'title' => 'Workshop-Tag vor Ort',
+            'title' => 'On-site workshop day',
             'brand' => 'chorwerkstatt',
-            'content' => "Hierher führt der Kurzlink `/go/workshop-herbst` bis zum Stichtag.\n\n"
-                ."Ein Gutschein aus dem Link bleibt in der Adresse stehen (`?coupon=CHOR20`) und wird in der Kasse vorbelegt.\n\n"
-                .'Angebot im Control Panel: **Workshop auf Spendenbasis**. Zahl, was du willst, ab 10 EUR, nur aus Deutschland, Österreich und der Schweiz.',
+            'content' => "The short link `/go/workshop-herbst` leads here until the cut-off date.\n\n"
+                ."A coupon from the link stays in the address (`?coupon=CHOR20`) and is pre-filled at checkout.\n\n"
+                .'Offer in the Control Panel: **Pay-what-you-want workshop**. Pay what you like, from 10 EUR, only from Germany, Austria and Switzerland.',
         ]);
 
         DemoSeiten::seite('warteliste', [
-            'title' => 'Warteliste Workshop-Tag',
+            'title' => 'Workshop day waiting list',
             'brand' => 'chorwerkstatt',
-            'content' => "Hierher führt derselbe Kurzlink nach dem Stichtag oder wenn der Workshop ausverkauft ist.\n\n"
-                .'Der Link auf dem Flyer bleibt gleich, nur sein Ziel wechselt.',
+            'content' => "The same short link leads here after the cut-off date or when the workshop is sold out.\n\n"
+                .'The link on the flyer stays the same, only its target changes.',
         ]);
     }
 
@@ -87,7 +87,7 @@ class SeedsOffers
         // O1 + O3 + O5
         Offer::query()->withoutGlobalScopes()->updateOrCreate(['handle' => 'cw-workshop-spende'], [
             'brand_id' => $marke,
-            'name' => 'Workshop auf Spendenbasis',
+            'name' => 'Pay-what-you-want workshop',
             'product' => 'cw-workshop',
             'slot' => Offer::SLOT_STANDALONE,
             'active' => true,
@@ -96,8 +96,8 @@ class SeedsOffers
             'pwyw_suggested_cent' => 2500,
             'pwyw_max_cent' => 20000,
             'pwyw_thanks' => [
-                ['from_cent' => 0, 'text' => 'Danke, dass du dabei bist.'],
-                ['from_cent' => 5000, 'text' => 'Danke, du trägst den Workshop für andere mit.'],
+                ['from_cent' => 0, 'text' => 'Thanks for being part of it.'],
+                ['from_cent' => 5000, 'text' => 'Thanks, you help carry the workshop for others.'],
             ],
             'country_mode' => 'only',
             'countries' => ['DE', 'AT', 'CH'],
@@ -110,20 +110,20 @@ class SeedsOffers
         // O2
         Offer::query()->withoutGlobalScopes()->updateOrCreate(['handle' => 'cw-mitglied-monatlich'], [
             'brand_id' => $marke,
-            'name' => 'Mitgliedschaft monatlich',
+            'name' => 'Monthly membership',
             'product' => 'cw-mitgliedschaft',
             'slot' => Offer::SLOT_STANDALONE,
             'active' => true,
             'amount_cent' => 2900,
             'interval' => '1 month',
             'setup_fee_cent' => 4900,
-            'setup_fee_label' => 'Aufnahmegespräch',
+            'setup_fee_label' => 'Admission interview',
         ]);
 
         // O7
         Offer::query()->withoutGlobalScopes()->updateOrCreate(['handle' => 'cw-stimmgruppe'], [
             'brand_id' => $marke,
-            'name' => 'Workshop für die Stimmgruppe (10 Plätze)',
+            'name' => 'Section workshop (10 seats)',
             'product' => 'cw-workshop',
             'slot' => Offer::SLOT_STANDALONE,
             'active' => true,
@@ -136,7 +136,7 @@ class SeedsOffers
     protected function gutschein(): void
     {
         Coupon::updateOrCreate(['code' => 'CHOR20'], [
-            'name' => 'Chorrabatt Herbst',
+            'name' => 'Autumn choir discount',
             'percent' => 20,
             'active' => true,
             'duration' => 'repeating',
@@ -213,7 +213,7 @@ class SeedsOffers
                 'payment_id' => $id,
                 'product' => 'offer:cw-stimmgruppe',
                 'offer' => 'cw-stimmgruppe',
-                'name' => 'Workshop für die Stimmgruppe (10 Plätze)',
+                'name' => 'Section workshop (10 seats)',
                 'amount_cent' => 39000,
                 'quantity' => 1,
                 'kind' => 'primary',

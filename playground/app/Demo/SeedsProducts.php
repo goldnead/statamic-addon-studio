@@ -61,7 +61,7 @@ class SeedsProducts
             // die Kursseite — was der Kurs *zeigt*, ist Sache der Website,
             // hier steht nur, dass es ihn gibt und was er kostet.
             'nl-fruehlingskurs' => [
-                'name' => 'Frühlingskurs für Chorleitende',
+                'name' => 'Spring course for choir directors',
                 'type' => Product::TYPE_ACCESS,
                 'ref' => '8f3a41d7-2c95-4e18-b6a3-51d09c7fe210',
                 'amount_cent' => 24900,
@@ -70,7 +70,7 @@ class SeedsProducts
                 'active' => true,
             ],
             'nl-arbeitsbuch' => [
-                'name' => 'Arbeitsbuch zum Frühlingskurs',
+                'name' => 'Spring course workbook',
                 'type' => Product::TYPE_DOWNLOAD,
                 'ref' => null,
                 'amount_cent' => 3900,
@@ -94,7 +94,7 @@ class SeedsProducts
             // bekommt den Schatten-Badge — genau der Fall, den das Addon
             // sichtbar machen will, statt ihn still aufzulösen.
             'cw-kurs' => [
-                'name' => 'Frühlingskurs für Chorleitende',
+                'name' => 'Spring course for choir directors',
                 'type' => Product::TYPE_ACCESS,
                 'ref' => 'c7a4b134-3c48-5107-a0c2-8be2bc6cc9e7',
                 // 24900 und nicht 25900: der Handle stand bis zum 09.09.2026
@@ -109,7 +109,7 @@ class SeedsProducts
                 'active' => true,
             ],
             'cw-wochenende' => [
-                'name' => 'Wochenende in der Alten Schmiede',
+                'name' => 'Weekend at the Alte Schmiede',
                 'type' => Product::TYPE_EVENT,
                 'ref' => $wochenende,
                 'amount_cent' => 45000,
@@ -120,7 +120,7 @@ class SeedsProducts
                 'active' => true,
             ],
             'cw-einblick' => [
-                'name' => 'Beiträge im Volltext',
+                'name' => 'Full-text articles',
                 'type' => Product::TYPE_FEED,
                 'ref' => 'posts',
                 'amount_cent' => 900,
@@ -132,7 +132,7 @@ class SeedsProducts
             // Jahrgang verkauft wurde und ein gelöschter Handle die Geschichte
             // dieser Verkäufe verstummen ließe.
             'cw-jahrgang-2024' => [
-                'name' => 'Chorleiter-Ausbildung, Jahrgang 2024',
+                'name' => 'Choir director training, class of 2024',
                 'type' => Product::TYPE_COHORT,
                 'ref' => 'c7a4b134-3c48-5107-a0c2-8be2bc6cc9e7',
                 'amount_cent' => 39900,
@@ -152,7 +152,7 @@ class SeedsProducts
 
         return [
             'hm-tour-ticket' => [
-                'name' => 'Ticket, Tour-Auftakt',
+                'name' => 'Ticket, tour opening',
                 'type' => Product::TYPE_EVENT,
                 'ref' => $tour,
                 'amount_cent' => 1800,
@@ -171,7 +171,7 @@ class SeedsProducts
             // damit der Handle dasselbe kostet und denselben Rhythmus hat wie
             // vorher: 500 statt 5900, `interval`, `digital` false.
             'hm-fanclub' => [
-                'name' => 'Fanclub-Mitgliedschaft',
+                'name' => 'Fan club membership',
                 'type' => Product::TYPE_ACCESS,
                 'ref' => '0f6593db-7557-5a3b-ac31-6952de6a74fc',
                 'amount_cent' => 500,
@@ -192,7 +192,7 @@ class SeedsProducts
     {
         return [
             'lh-erstgespraech' => [
-                'name' => 'Erstgespräch, 30 Minuten',
+                'name' => 'Intro call, 30 minutes',
                 'type' => Product::TYPE_SESSIONS,
                 'ref' => 'beratung',
                 'amount_cent' => 0,
@@ -207,7 +207,7 @@ class SeedsProducts
                 'active' => true,
             ],
             'lh-block-von-fuenf' => [
-                'name' => 'Fünf Sprechstunden im Block',
+                'name' => 'Block of five consultation hours',
                 'type' => Product::TYPE_SESSIONS,
                 'ref' => 'beratung',
                 'amount_cent' => 35000,
@@ -230,7 +230,7 @@ class SeedsProducts
             // gezählt. (Wäre events nicht installiert, stünde hier
             // "nicht prüfbar" — auch das ist ein Zustand, nur kein Fehler.)
             'sz-phantom' => [
-                'name' => 'Konzert, das keiner angelegt hat',
+                'name' => 'Concert nobody created',
                 'type' => Product::TYPE_EVENT,
                 'ref' => $this->uuid('sz-phantom-1'),
                 'amount_cent' => 1500,
@@ -258,7 +258,7 @@ class SeedsProducts
         );
 
         if ($event === null) {
-            throw new \RuntimeException("SeedsProducts: kein Event mit Slug '{$slug}'. Läuft SeedsProducts vor SeedsEvents?");
+            throw new \RuntimeException("SeedsProducts: no event with slug '{$slug}'. Is SeedsProducts running before SeedsEvents?");
         }
 
         return (string) $event->uuid;

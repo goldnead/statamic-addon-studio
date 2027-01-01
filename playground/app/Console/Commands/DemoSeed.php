@@ -72,16 +72,16 @@ class DemoSeed extends Command
 
         $marken = [];
 
-        $this->components->task('Marken', function () use (&$marken) {
+        $this->components->task('Brands', function () use (&$marken) {
             $marken = (new SeedsBrands)->run();
             $this->zahl = count($marken);
 
             return true;
         });
 
-        $this->components->task('Katalog in die Konfiguration', fn () => $this->katalogSchreiben());
+        $this->components->task('Catalogue into the configuration',fn () => $this->katalogSchreiben());
 
-        $this->components->task('Handel: Angebote, Gutscheine, Zahlungen, Abos', function () use (&$marken) {
+        $this->components->task('Commerce: offers, coupons, payments, subscriptions', function () use (&$marken) {
             $this->ergebnis = (new SeedsCommerce)->run($marken);
 
             return true;
@@ -90,13 +90,13 @@ class DemoSeed extends Command
         // Vor den Leuten: SeedsCrm weist Kontakte an CP-Konten zu, und in einem
         // frischen Klon gibt es noch keins. Genau darauf ist der erste Aufbau
         // aus einem Klon gelaufen.
-        $this->components->task('Team: fünf Konten, drei Rollen, vier Markenzuordnungen', function () {
+        $this->components->task('Team: five accounts, three roles, four brand assignments', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsTeam)->run());
 
             return true;
         });
 
-        $this->components->task('Leute: Kontakte, Listen, Sperren, Freebies, Zugänge', function () use (&$marken) {
+        $this->components->task('People: contacts, lists, suppressions, freebies, access', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, array_filter(
                 (new SeedsCrm)->run($marken),
                 fn ($k) => ! str_starts_with($k, '_'),
@@ -106,13 +106,13 @@ class DemoSeed extends Command
             return true;
         });
 
-        $this->components->task('Wege: Funnels, einer davon absichtlich krumm', function () {
+        $this->components->task('Paths: funnels, one of them deliberately broken', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsFunnels)->run());
 
             return true;
         });
 
-        $this->components->task('Termine: Tour, Kurs, Sprechstunde', function () use (&$marken) {
+        $this->components->task('Dates: tour, course, consultation hour', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, array_filter(
                 (new SeedsEvents)->run($marken),
                 fn ($k) => ! str_starts_with($k, '_'),
@@ -125,20 +125,20 @@ class DemoSeed extends Command
         // Nach den Terminen: die Hälfte der Zeiger geht auf Event-uuids, und
         // ein Zeiger auf einen Termin, den es nicht gibt, soll als fehlend
         // erkannt werden — vorher wäre er nur nicht prüfbar.
-        $this->components->task('Produkte: elf Zeilen, zwei absichtlich krumm', function () {
+        $this->components->task('Products: eleven rows, two deliberately broken', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsProducts)->run());
 
             return true;
         });
 
-        $this->components->task('Mailvorlagen: vier, eine mit unbekanntem Platzhalter', function () {
+        $this->components->task('Email templates: four, one with an unknown placeholder', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsEmailTemplates)->run());
 
             return true;
         });
 
         // Muss nach SeedsCrm laufen: die Akteure sind die dortigen Kontakte.
-        $this->components->task('Identität: wer was getan hat', function () {
+        $this->components->task('Identity: who did what', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsIdentity)->run());
 
             return true;
@@ -147,13 +147,13 @@ class DemoSeed extends Command
         // Reihenfolge ist bindend: die aus der Vorlage installierte Automation
         // hängt am Auslöser `webhook_manager.outbound_failed` und muss stehen,
         // bevor der tote Empfänger feuert.
-        $this->components->task('Automationen: sechs Rezepte, davon eines absichtlich rot', function () {
+        $this->components->task('Automations: six recipes, one of them deliberately red', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsAutomations)->run());
 
             return true;
         });
 
-        $this->components->task('Webhooks: sechs Eingänge, ein toter Empfänger', function () {
+        $this->components->task('Webhooks: six inbound, one dead receiver', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsWebhooks)->run());
 
             return true;
@@ -162,14 +162,14 @@ class DemoSeed extends Command
         // Buchungen und Einwilligungs-Nachweise. Beide gab es im gepflegten
         // Stand, aber nur weil jemand geklickt hatte — ein Klon-Aufbau fand
         // beide Tabellen leer.
-        $this->components->task('Belege: Termine und Einwilligungen', function () {
+        $this->components->task('Records: bookings and consents', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsProof)->run());
 
             return true;
         });
 
         // Nach den Belegen, weil die Erstattung eine Stornorechnung ausloest.
-        $this->components->task('Rechnungen: und die, die keine bekommen', function () {
+        $this->components->task('Invoices: and those that get none', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsInvoices)->run());
 
             return true;
@@ -179,7 +179,7 @@ class DemoSeed extends Command
         // jeder bezahlten Zahlung eine Rechnung, und dreihundert Demo-
         // Rechnungen unter einer Marke waeren eine Nummernreihe, die niemand
         // bestellt hat.
-        $this->components->task('Menge: achtzehn Monate Handel fuer die Berichte', function () use (&$marken) {
+        $this->components->task('Volume: eighteen months of commerce for the reports', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsInsights)->run($marken));
 
             return true;
@@ -188,7 +188,7 @@ class DemoSeed extends Command
         // Nach der Menge, damit der LeadHub-Listener die Antwort einem
         // vorhandenen Kontakt zuordnen kann. `submit()` setzt `contact_id`
         // selbst nicht.
-        $this->components->task('Fragebögen: zwei veröffentlicht, einer im Entwurf', function () use (&$marken) {
+        $this->components->task('Questionnaires: two published, one in draft', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsAssessments)->run($marken));
 
             return true;
@@ -196,7 +196,7 @@ class DemoSeed extends Command
 
         // Nach SeedsTeam und SeedsCrm: die Eigentuemer sind CP-Konten, und der
         // Klient wird ueber seine Adresse im CRM nachgeschlagen.
-        $this->components->task('Klientenräume: sechs, mit offener Arbeit darin', function () use (&$marken) {
+        $this->components->task('Client rooms: six, with open work in them', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsClientRooms)->run($marken));
 
             return true;
@@ -213,7 +213,7 @@ class DemoSeed extends Command
         // ersten Aufbau. Bausteine, Drip-Varianten, Zielgruppen, Quiz- und
         // Teamfelder fehlten dann im Formular, obwohl der Seeder sie füllt.
         // `--merge` fügt nur Fehlendes hinzu und ändert nichts anderes.
-        $this->components->task('Kurse: zwei, fünf Lernende, Baukasten, Quiz, Team', function () {
+        $this->components->task('Courses: two, five learners, blocks, quiz, team', function () {
             $this->callSilently('courses:install', ['--merge' => true]);
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsCourses)->run());
 
@@ -235,50 +235,50 @@ class DemoSeed extends Command
 
         // Vor allem, was Suite-Ereignisse wirft (Plätze, Pause, Einschreibung):
         // die Ausgänge sollen deren Zustellungen mitschreiben.
-        $this->components->task('Webhooks: drei Ausgänge auf Suite-Momente', function () {
+        $this->components->task('Webhooks: three outbound on suite moments', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsSuiteWebhooks)->run());
 
             return true;
         });
 
-        $this->components->task('Abos: 58 mit Verlauf, Pause, Wechsel, Gutschein', function () use (&$marken) {
+        $this->components->task('Subscriptions: 58 with history, pause, switch, coupon', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsAbos)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Kundenkonto: Pausieren, Wechseln, Sperrliste', function () use (&$marken) {
+        $this->components->task('Customer account: pause, switch, blocklist', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsKundenkonto)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Steuermonat: fünf Belege für den Rechnungsexport', function () use (&$marken) {
+        $this->components->task('Tax month: five documents for the invoice export', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsInvoiceExports)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Angebote: Spendenpreis, Aufnahmegebühr, Kurzlink, Plätze', function () use (&$marken) {
+        $this->components->task('Offers: pay-what-you-want, setup fee, short link, seats', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsOffers)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Kasse: Funnel suite-kasse mit A/B, Bump-Regeln, Einbetten', function () use (&$marken) {
+        $this->components->task('Checkout: funnel suite-kasse with A/B, bump rules, embedding', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsSuiteKasse)->run($marken));
 
             return true;
         });
 
         // Nach SeedsOffers: die Partner-Verkäufe gehen auf `cw-stimmgruppe`.
-        $this->components->task('Partner: fünf, sieben Verkäufe, eine Auszahlung', function () use (&$marken) {
+        $this->components->task('Partners: five, seven sales, one payout', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsAffiliates)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Abläufe: elf neue Auslöser, vier Durchläufe', function () {
+        $this->components->task('Workflows: eleven new triggers, four runs', function () {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsSuiteAutomations)->run());
 
             return true;
@@ -286,13 +286,13 @@ class DemoSeed extends Command
 
         // statamic-inbox. Kein echtes Postfach: die Mails gehen durch einen
         // Server im Speicher und den echten Abrufer (App\Demo\Postfach).
-        $this->components->task('Postfach: fünf Gespräche, eines ungelesen, keins echt', function () use (&$marken) {
+        $this->components->task('Inbox: five conversations, one unread, none real', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsInbox)->run($marken));
 
             return true;
         });
 
-        $this->components->task('Kampagne: einmal wirklich senden', function () use (&$marken) {
+        $this->components->task('Campaign: really send once', function () use (&$marken) {
             $this->ergebnis = array_merge($this->ergebnis, (new SeedsCampaign)->run($marken));
 
             return true;
@@ -308,7 +308,7 @@ class DemoSeed extends Command
         // Chorfinder (directory, Ansprueche, messaging, community, Zusagen,
         // verzoegerte Meldungen). Nach den Terminen: die Zusagen haengen an
         // deren Ereignissen. Raeumt seine eigenen Tabellen selbst auf.
-        $this->components->task('Chorfinder: Chöre, Ansprüche, Gespräche, Community, Zusagen', function () {
+        $this->components->task('Chorfinder: choirs, claims, conversations, community, RSVPs', function () {
             $this->ergebnis = array_merge(
                 $this->ergebnis,
                 (new SeedsChorfinder)->run(),
@@ -319,14 +319,14 @@ class DemoSeed extends Command
         });
 
         $this->newLine();
-        $this->components->twoColumnDetail('Marken', (string) $this->zahl);
+        $this->components->twoColumnDetail('Brands', (string) $this->zahl);
 
         foreach ($this->ergebnis ?? [] as $was => $wie_viele) {
             $this->components->twoColumnDetail(ucfirst($was), (string) $wie_viele);
         }
 
         $this->newLine();
-        $this->components->info('Fertig. Der Katalog liegt in config/statamic-payments.php, die Produktdaten in der Tabelle.');
+        $this->components->info('Done. The catalogue is in config/statamic-payments.php, the product data in the table.');
 
         return self::SUCCESS;
     }
@@ -349,7 +349,7 @@ class DemoSeed extends Command
         $pfad = config_path('statamic-payments.php');
 
         if (! File::exists($pfad)) {
-            $this->error('config/statamic-payments.php fehlt. Erst `php artisan vendor:publish` laufen lassen.');
+            $this->error('config/statamic-payments.php is missing. Run `php artisan vendor:publish` first.');
 
             return false;
         }
@@ -372,7 +372,7 @@ class DemoSeed extends Command
         // Gezaehlt, nicht verglichen: ein zweiter Lauf findet den Block und
         // schreibt denselben Katalog noch einmal.
         if ($neu === null || $gefunden === 0) {
-            $this->error('Der products-Block in der Konfiguration war nicht zu finden.');
+            $this->error('The products block in the configuration was not found.');
 
             return false;
         }
