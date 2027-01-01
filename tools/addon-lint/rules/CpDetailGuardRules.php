@@ -18,7 +18,8 @@ use StatamicAddonStudio\Lint\Severity;
  *
  * MINOR on purpose: addon CI runs with `--fail-on=major`, and this reads routes
  * statically, so a human judges the finding. Not read: invokable controllers,
- * `Route::match`, and guards or queries more than one helper deep.
+ * `Route::match`, guards or queries more than one helper deep, and queries through
+ * injected services.
  */
 final class CpDetailSetupGuardRule extends AbstractRule
 {
@@ -27,7 +28,7 @@ final class CpDetailSetupGuardRule extends AbstractRule
     private const GUARD = '/Setup::guard\s*\(|hasTable\s*\(/';
 
     /** Shapes of a query in a method body. Statamic's flat-file facades need no table. */
-    private const QUERY = '/\b(?!(?:User|StatamicUser|Entry|Collection|Asset|AssetContainer|Term|Taxonomy|Form|Site|GlobalSet|Blueprint|Fieldset|Nav|Role|UserGroup)::)[A-Z]\w*::(query|all|where|whereKey|find\w*|firstWhere|count|latest|orderBy|with|withCount)\s*\(|\bDB::(table|select)\s*\(|->(findOrFail|firstOrFail)\s*\(/';
+    private const QUERY = '/\b(?!(?:User|Users|StatamicUser|Entry|Collection|Asset|AssetContainer|Term|Taxonomy|Form|Site|GlobalSet|Blueprint|Fieldset|Nav|Role|UserGroup)::)[A-Z]\w*::(query|all|where|whereKey|find\w*|firstWhere|count|latest|orderBy|with|withCount)\s*\(|\bDB::(table|select)\s*\(|->(findOrFail|firstOrFail)\s*\(/';
 
     public function id(): string
     {

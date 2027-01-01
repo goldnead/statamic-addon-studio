@@ -512,7 +512,8 @@ check('a loop key is not taken for a guard variable', fires($detail("foreach (['
 check('a controller from ->controller() is followed',fires($detail("Route::controller(ThingController::class)->group(function () {\nRoute::get('{thing}/edit', 'edit');\n});", $bound), 'code.cp-detail-setup-guard'));
 check('a brace inside a string does not end the method', fires($detail($route, "public function edit(int \$thing) { \$x = '}'; return Thing::query()->findOrFail(\$thing); }"), 'code.cp-detail-setup-guard'));
 check('a very long method is still read', fires($detail($route, "public function edit(int \$thing) { ".str_repeat("\$a = ['b' => fn () => 1];\n", 2000)."return Thing::query()->findOrFail(\$thing); }"), 'code.cp-detail-setup-guard'));
-check('a flat-file facade is not a query', ! fires($detail($route, "public function edit(string \$thing) { return User::find(\$thing); }"), 'code.cp-detail-setup-guard'));
+check('a Users wrapper over the user facade is not a query', ! fires($detail($route, "public function edit(string \$thing) { return Users::find(\$thing); }"), 'code.cp-detail-setup-guard'));
+check('a flat-file facade is not a query',! fires($detail($route, "public function edit(string \$thing) { return User::find(\$thing); }"), 'code.cp-detail-setup-guard'));
 
 $report = lint($linter, [
     'composer.json' => $goodComposer,
