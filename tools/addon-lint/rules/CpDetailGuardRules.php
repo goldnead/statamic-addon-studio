@@ -67,7 +67,8 @@ final class CpDetailSetupGuardRule extends AbstractRule
 
         foreach ($this->routeFiles($addon) as $file) {
             $source = $this->withoutComments($addon->read($file) ?? '');
-            preg_match_all('/\$(\w+)\s*=\s*[^;]*(?:'.self::MIDDLEWARE.')/', $source, $vars);
+            // `=(?![=>])` and no `{`: the `$path => …` of a loop is not a guard variable.
+            preg_match_all('/\$(\w+)\s*=(?![=>])[^;{]*(?:'.self::MIDDLEWARE.')/', $source, $vars);
             $guard = '/'.self::MIDDLEWARE.($vars[1] === [] ? '' : '|\$(?:'.implode('|', array_unique($vars[1])).')\b').'/';
 
             foreach ($this->getRoutes($source) as [$line, $uri, $statement, $groups]) {
@@ -141,8 +142,15 @@ final class CpDetailSetupGuardRule extends AbstractRule
                 array_pop($heads);
                 $statement = '';
             } elseif ($text === ';') {
-                if (preg_match('/(?:Route::|->)get\(\s*[\'"]([^\'"]*\{[^\'"]*)[\'"]/', $statement, $match) === 1) {
-                    $routes[] = [$startLine, $match[1], $statement, implode("\n", $heads)];
+                if (preg_match('/(?:Route::|->)get\(\s*[\'"]([^\'"]*)[\'"]/', $statement, $match) === 1) {
+                    $groups = implode("\n", $heads);
+                    // The parameter may be declared on a group: `prefix('things/{thing}')`.
+                    preg_match_all('/(?:\bprefix\(|[\'"]prefix[\'"]\s*=>)\s*[\'"]([^\'"]*)[\'"]/', $groups."\n".$statement, $prefixes);
+                    $uri = $prefixes[1] === [] ? $match[1] : trim(implode('/', $prefixes[1]).'/'.trim($match[1], '/'), '/');
+
+                    if (str_contains($uri, '{')) {
+                        $routes[] = [$startLine, $uri, $statement, $groups];
+                    }
                 }
                 $statement = '';
             } else {
