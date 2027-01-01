@@ -478,6 +478,30 @@ $report = lint($linter, [
 ]);
 check('Setup::guard() whose own class logs is accepted', ! fires($report, 'code.cp-index-setup-guard'));
 
+// --- code.cp-detail-setup-guard --------------------------------------------
+// Ticket backlog-cp-detailseiten-ohne-leerzustand, Teil 3: index() was guarded,
+// the page one click further still answered 500.
+
+$detail = fn (string $routes, string $method) => lint($linter, [
+    'composer.json' => $goodComposer,
+    'routes/cp.php' => "<?php\nuse Acme\\Thing\\Http\\Controllers\\Cp\\ThingController;\n{$routes}\n",
+    'src/Http/Controllers/Cp/ThingController.php' => "<?php\nnamespace Acme\\Thing\\Http\\Controllers\\Cp;\nclass ThingController { {$method} }\n",
+]);
+$bound = "public function edit(Request \$request, Thing \$thing) { return \$thing; }";
+$byId = "public function edit(int \$thing) { \$t = Thing::query()->findOrFail(\$thing); return \$t; }";
+$route = "Route::get('things/{thing}/edit', [ThingController::class, 'edit'])->name('thing.edit');";
+
+check('a bound detail route without middleware is reported', fires($detail($route, $bound), 'code.cp-detail-setup-guard'));
+check('a querying detail method without a guard is reported', fires($detail($route, $byId), 'code.cp-detail-setup-guard'));
+check('a guard in the body does not help a bound model', fires($detail($route, str_replace('{ return', "{ if (\$s = Setup::guard('T', 'things')) { return \$s; } return", $bound)), 'code.cp-detail-setup-guard'));
+check('Setup::guard() before the query is accepted for a plain id', ! fires($detail($route, str_replace('{ $t', "{ if (\$s = Setup::guard('T', 'things')) { return \$s; } \$t", $byId)), 'code.cp-detail-setup-guard'));
+check('middleware on the route is accepted', ! fires($detail("\$guard = GuardSetup::using(Setup::class, 'T', 'things');\n".str_replace("->name", "->middleware(\$guard)->name", $route), $bound), 'code.cp-detail-setup-guard'));
+check('middleware on the group is accepted', ! fires($detail("\$guard = GuardSetup::using(Setup::class, 'T', 'things');\nRoute::middleware(\$guard)->group(function () {\n{$route}\n});", $bound), 'code.cp-detail-setup-guard'));
+check('a group that has closed no longer covers', fires($detail("Route::middleware(Setup::detailGuard('T', 'things'))->group(function () {\n});\n{$route}", $bound), 'code.cp-detail-setup-guard'));
+check('a detail method that reads no database is left alone', ! fires($detail($route, "public function edit(string \$thing) { return \$thing; }"), 'code.cp-detail-setup-guard'));
+check('a query one find() helper away is reported', fires($detail($route, "public function edit(int \$thing) { return \$this->find(\$thing); } private function find(int \$id) { return Thing::query()->findOrFail(\$id); }"), 'code.cp-detail-setup-guard'));
+check('a find() helper over flat files is left alone', ! fires($detail($route, "public function edit(string \$thing) { return \$this->find(\$thing); } private function find(string \$id) { return \$this->roles[\$id]; }"), 'code.cp-detail-setup-guard'));
+
 // --- code.unescaped-template-variables -------------------------------------
 // Shape of statamic-payments/src/Support/AbandonedReminder.php before 02.09.2026:
 // the name from the checkout went raw into an HTML mail. Note the e() further up

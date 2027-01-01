@@ -590,6 +590,12 @@ server contract:
   had to be found by reading. A green line here means "nothing obvious is missing", not "this page
   is safe".
 
+  The pages behind the listing need the same: put `GuardSetup::using()` (brand-context) or
+  `Setup::detailGuard()` on every GET route with a parameter, because route model binding queries
+  before the method body. `code.cp-detail-setup-guard` (minor) reads `routes/cp*.php` and utility
+  routes and reports detail routes with neither that middleware nor a `Setup::guard()` before the
+  first query.
+
 **Disagreement — Blade vs Inertia CP pages.** `simple-commerce` (R1) and `logbook` (R6, R10) build CP
 screens as Blade views extending `statamic::layout` with `<ui-*>` elements. `advanced-seo`, `runway`,
 `seo-pro` and `importer` build them as Inertia pages. **The studio picks Inertia pages.** Reasons: core
@@ -600,7 +606,7 @@ analysis concedes it is "outside the path core itself uses". `ui.legacy-blade-sh
 
 **Checkable**
 - `bootstrap.cp-authorization`, `ui.legacy-blade-shell`, `ui.cp-route-helper`, `ui.listing-component`,
-  `ui.inertia-navigation`, `code.cp-index-setup-guard`
+  `ui.inertia-navigation`, `code.cp-index-setup-guard`, `code.cp-detail-setup-guard`
 - No `$request->validate(` in `src/Http/Controllers/CP/` — *(manual)*
 - Every non-scalar `{param}` in `routes/cp.php` has a `Route::bind(` — *(manual)*
 - No `can(` in `resources/js/` — *(manual)*
